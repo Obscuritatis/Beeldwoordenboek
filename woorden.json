@@ -1866,5 +1866,15 @@
       "fr": "Sacs",
       "en": "Bags"
     }
+  ],
+  "contacts": [
+    {
+      "name": "Johan Wyns",
+      "email": ""
+    },
+    {
+      "name": "Katrien Lauwereys",
+      "email": ""
+    }
   ]
 }
