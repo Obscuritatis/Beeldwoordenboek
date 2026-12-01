@@ -327,7 +327,7 @@
       "word": "scheermesje",
       "article": "het",
       "theme": "alledaags",
-      "sentence": "Meneer scheert zich zelf met het scheermesje.",
+      "sentence": "Meneer scheert zichzelf met het scheermesje.",
       "wordFr": "le rasoir",
       "sentenceFr": "Monsieur se rase lui-même avec le rasoir.",
       "wordEn": "razor",
@@ -425,9 +425,9 @@
           "s": "Doe een beetje ___ op de tandenborstel.",
           "t": "vul",
           "x": {
-            "en": "On the toothbrush you put toothpaste (tandpasta), not shampoo.",
-            "fr": "Sur la brosse à dents, on met du dentifrice (tandpasta), pas du shampooing.",
-            "nl": "Op de tandenborstel doe je tandpasta, geen shampoo."
+            "en": "On the toothbrush you put toothpaste (tandpasta).",
+            "fr": "Sur la brosse à dents, on met du dentifrice (tandpasta).",
+            "nl": "Op de tandenborstel doe je tandpasta."
           }
         }
       ],
@@ -511,9 +511,9 @@
           "s": "Ik was mijn handen met water en ___.",
           "t": "vul",
           "x": {
-            "en": "You wash your hands with soap and water (zeep). A comb or a book does not fit here.",
-            "fr": "On se lave les mains avec de l'eau et du savon (zeep). Un peigne ou un livre ne convient pas ici.",
-            "nl": "Je wast je handen met water en zeep. Een kam of een boek past hier niet."
+            "en": "You wash your hands with soap and water (zeep).",
+            "fr": "On se lave les mains avec de l'eau et du savon (zeep).",
+            "nl": "Je wast je handen met water en zeep."
           }
         }
       ],
@@ -697,7 +697,7 @@
       "theme": "keuken",
       "sentence": "Ik ga de soep koken.",
       "wordFr": "cuisiner",
-      "sentenceFr": "Je vais cuisiner la soupe.",
+      "sentenceFr": "Je vais préparer la soupe.",
       "wordEn": "cooking",
       "sentenceEn": "I'm going to cook the soup.",
       "oef": [
@@ -961,14 +961,14 @@
       "image": "media/wmuwtzo6fje0l.jpg"
     },
     {
-      "word": "CO2 brandblusser",
+      "word": "CO2-brandblusser",
       "article": "de",
       "theme": "brand",
-      "sentence": "Met de CO² brandblusser blus je kleine elektrische toestellen.",
+      "sentence": "Met de CO2-brandblusser blus je kleine branden van elektrische toestellen.",
       "wordFr": "l'extincteur CO2",
-      "sentenceFr": "Avec l'extincteur CO2, on éteint les petits appareils électriques.",
+      "sentenceFr": "Avec l'extincteur CO2, on éteint les petits feux d'appareils électriques.",
       "wordEn": "CO2 fire extinguisher",
-      "sentenceEn": "You use the CO2 fire extinguisher on small electrical devices.",
+      "sentenceEn": "You use the CO2 fire extinguisher to put out small fires in electrical devices.",
       "group": "Blusmiddelen",
       "id": "wmuwu2whzyxte",
       "createdAt": 1791300521735,
@@ -1048,7 +1048,7 @@
       "word": "rolstoel",
       "article": "de",
       "theme": "zorg",
-      "sentence": "De bewoner zit in een rolstoel",
+      "sentence": "De bewoner zit in een rolstoel.",
       "wordFr": "le fauteuil roulant",
       "sentenceFr": "Le résident est dans un fauteuil roulant.",
       "wordEn": "wheelchair",
@@ -2311,8 +2311,8 @@
       "article": "de",
       "theme": "onderhoud",
       "sentence": "De dikke grijze mop is voor de vloer.",
-      "wordFr": "le mop épais gris",
-      "sentenceFr": "Le mop épais gris est pour le sol.",
+      "wordFr": "le mop gris épais",
+      "sentenceFr": "Le mop gris épais est pour le sol.",
       "wordEn": "thick grey mop",
       "sentenceEn": "The thick grey mop is for the floor.",
       "group": "Doeken",

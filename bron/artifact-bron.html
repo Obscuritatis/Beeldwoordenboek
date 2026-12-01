@@ -1462,6 +1462,7 @@ const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 function oeLwX(r) {
   const w = r.word, W = w.charAt(0).toUpperCase() + w.slice(1);
   if (r.article === "het" && /je$/.test(w)) return L3(`${W} eindigt op -je. Verkleinwoorden krijgen altijd het.`, `${W} se termine par -je. Les diminutifs prennent toujours het.`, `${W} ends in -je. Diminutives always take het.`);
+  if (r.article === "de" && /^les /i.test(r.wordFr || "")) return L3(`${W} is meervoud. Meervoud krijgt altijd de.`, `${W} est au pluriel. Le pluriel prend toujours de.`, `${W} is plural. Plurals always take de.`);
   if (r.article === "de") return L3(`${W} is een de-woord, zoals de meeste woorden.`, `${W} est un mot en de, comme la plupart des mots.`, `${W} is a de-word, like most words.`);
   return L3(`${W} is een het-woord. Leer het lidwoord samen met het woord.`, `${W} est un mot en het. Apprends l'article avec le mot.`, `${W} is a het-word. Learn the article together with the word.`);
 }

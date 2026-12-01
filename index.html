@@ -2,7 +2,7 @@
 <html lang="nl" data-site="1">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2dDd3diLXjuYelq1527k71ChUT1lOql8EDs5gl9xVnE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hG6M0N37YiZ9u3LClnjBhz4ECUwXuIitvmb40IuL3Qc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A32035">
@@ -1477,6 +1477,7 @@ const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 function oeLwX(r) {
   const w = r.word, W = w.charAt(0).toUpperCase() + w.slice(1);
   if (r.article === "het" && /je$/.test(w)) return L3(`${W} eindigt op -je. Verkleinwoorden krijgen altijd het.`, `${W} se termine par -je. Les diminutifs prennent toujours het.`, `${W} ends in -je. Diminutives always take het.`);
+  if (r.article === "de" && /^les /i.test(r.wordFr || "")) return L3(`${W} is meervoud. Meervoud krijgt altijd de.`, `${W} est au pluriel. Le pluriel prend toujours de.`, `${W} is plural. Plurals always take de.`);
   if (r.article === "de") return L3(`${W} is een de-woord, zoals de meeste woorden.`, `${W} est un mot en de, comme la plupart des mots.`, `${W} is a de-word, like most words.`);
   return L3(`${W} is een het-woord. Leer het lidwoord samen met het woord.`, `${W} est un mot en het. Apprends l'article avec le mot.`, `${W} is a het-word. Learn the article together with the word.`);
 }
