@@ -13,25 +13,25 @@
         {
           "t": "lw",
           "x": {
-            "nl": "Boek is een het-woord. Daar is geen regel voor: leer het lidwoord samen met het woord.",
+            "en": "Boek is a het-word. There is no rule for it: learn the article together with the word.",
             "fr": "Boek est un mot en het. Il n'y a pas de règle : apprends l'article avec le mot.",
-            "en": "Boek is a het-word. There is no rule for it: learn the article together with the word."
+            "nl": "Boek is een het-woord. Daar is geen regel voor: leer het lidwoord samen met het woord."
           }
         },
         {
-          "t": "ww",
-          "x": {
-            "nl": "Ik → alleen de stam. Lezen → lees: je schrijft ee, zodat de klank lang blijft. Voorlezen is scheidbaar: 'voor' gaat naar het einde.",
-            "fr": "Ik (je) → seulement le radical. Lezen → lees : on écrit ee pour garder le son long. Voorlezen (lire à voix haute) est séparable : « voor » va à la fin.",
-            "en": "Ik (I) → only the stem. Lezen → lees: you write ee to keep the long sound. Voorlezen (to read aloud) is separable: 'voor' moves to the end."
-          },
-          "s": "Ik ___ de bewoner een boek voor.",
           "ans": "lees",
           "opts": [
             "lees",
             "leest",
             "lezen"
-          ]
+          ],
+          "s": "Ik ___ de bewoner een boek voor.",
+          "t": "ww",
+          "x": {
+            "en": "Ik (I) → only the stem. Lezen → lees: you write ee to keep the long sound. Voorlezen (to read aloud) is separable: 'voor' moves to the end.",
+            "fr": "Ik (je) → seulement le radical. Lezen → lees : on écrit ee pour garder le son long. Voorlezen (lire à voix haute) est séparable : « voor » va à la fin.",
+            "nl": "Ik → alleen de stam. Lezen → lees: je schrijft ee, zodat de klank lang blijft. Voorlezen is scheidbaar: 'voor' gaat naar het einde."
+          }
         }
       ],
       "id": "wallegboek",
@@ -49,28 +49,28 @@
       "sentenceEn": "The lady knits a scarf with the knitting needles.",
       "oef": [
         {
+          "s": "Mevrouw breit een sjaal.",
           "t": "zin",
           "x": {
-            "nl": "Onderwerp: Mevrouw. Werkwoord op plaats 2: breit. Daarna wat ze breit: een sjaal.",
+            "en": "Subject: Mevrouw (the lady). Verb in 2nd place: breit (knits). Then what she knits: een sjaal (a scarf).",
             "fr": "Sujet : Mevrouw (madame). Verbe en 2e position : breit (tricote). Puis ce qu'elle tricote : een sjaal (une écharpe).",
-            "en": "Subject: Mevrouw (the lady). Verb in 2nd place: breit (knits). Then what she knits: een sjaal (a scarf)."
-          },
-          "s": "Mevrouw breit een sjaal."
+            "nl": "Onderwerp: Mevrouw. Werkwoord op plaats 2: breit. Daarna wat ze breit: een sjaal."
+          }
         },
         {
-          "t": "ww",
-          "x": {
-            "nl": "Mevrouw = zij (één persoon). Stam + t: brei + t = breit.",
-            "fr": "Mevrouw (madame) = zij (elle, une personne). Radical + t : brei + t = breit.",
-            "en": "Mevrouw (the lady) = zij (she, one person). Stem + t: brei + t = breit."
-          },
-          "s": "Mevrouw ___ een sjaal.",
           "ans": "breit",
           "opts": [
             "brei",
             "breit",
             "breien"
-          ]
+          ],
+          "s": "Mevrouw ___ een sjaal.",
+          "t": "ww",
+          "x": {
+            "en": "Mevrouw (the lady) = zij (she, one person). Stem + t: brei + t = breit.",
+            "fr": "Mevrouw (madame) = zij (elle, une personne). Radical + t : brei + t = breit.",
+            "nl": "Mevrouw = zij (één persoon). Stam + t: brei + t = breit."
+          }
         }
       ],
       "id": "wallegbreinaalden",
@@ -114,13 +114,13 @@
       "sentenceEn": "In the afternoon, the residents play a board game.",
       "oef": [
         {
+          "s": "We spelen een spel.",
           "t": "zin",
           "x": {
-            "nl": "We (= wij) is meervoud. Daarom gebruik je het hele werkwoord: spelen.",
+            "en": "We (= wij) is plural. So you use the full verb: spelen.",
             "fr": "We (= wij, nous) est au pluriel. On utilise donc le verbe entier : spelen.",
-            "en": "We (= wij) is plural. So you use the full verb: spelen."
-          },
-          "s": "We spelen een spel."
+            "nl": "We (= wij) is meervoud. Daarom gebruik je het hele werkwoord: spelen."
+          }
         }
       ],
       "id": "wallegezelschapsspel",
@@ -138,20 +138,20 @@
       "sentenceEn": "I dry the resident well with the towel.",
       "oef": [
         {
+          "s": "Ik droog de bewoner af.",
           "t": "zin",
           "x": {
-            "nl": "Afdrogen is een scheidbaar werkwoord. In de zin gaat 'af' naar het einde: ik droog … af.",
+            "en": "Afdrogen (to dry off) is a separable verb. In the sentence, 'af' moves to the end: ik droog … af.",
             "fr": "Afdrogen (essuyer) est un verbe séparable. Dans la phrase, « af » va à la fin : ik droog … af.",
-            "en": "Afdrogen (to dry off) is a separable verb. In the sentence, 'af' moves to the end: ik droog … af."
-          },
-          "s": "Ik droog de bewoner af."
+            "nl": "Afdrogen is een scheidbaar werkwoord. In de zin gaat 'af' naar het einde: ik droog … af."
+          }
         },
         {
           "t": "lw",
           "x": {
-            "nl": "Handdoek is samengesteld: hand + doek. Het laatste deel telt: de doek → de handdoek.",
+            "en": "Handdoek is a compound: hand + doek. The last part decides: de doek → de handdoek.",
             "fr": "Handdoek est un mot composé : hand + doek. La dernière partie compte : de doek → de handdoek.",
-            "en": "Handdoek is a compound: hand + doek. The last part decides: de doek → de handdoek."
+            "nl": "Handdoek is samengesteld: hand + doek. Het laatste deel telt: de doek → de handdoek."
           }
         }
       ],
@@ -183,13 +183,13 @@
       "sentenceEn": "I dry the resident's hair with the hair dryer.",
       "oef": [
         {
+          "s": "Na het wassen droog ik het haar met de ___.",
           "t": "vul",
           "x": {
-            "nl": "Haar drogen doe je met de haardroger: haar + drogen.",
+            "en": "You dry hair with the hair dryer (haardroger = haar + drogen).",
             "fr": "On sèche les cheveux avec le sèche-cheveux (haardroger = haar + drogen).",
-            "en": "You dry hair with the hair dryer (haardroger = haar + drogen)."
-          },
-          "s": "Na het wassen droog ik het haar met de ___."
+            "nl": "Haar drogen doe je met de haardroger: haar + drogen."
+          }
         }
       ],
       "id": "wallegharoger",
@@ -207,13 +207,13 @@
       "sentenceEn": "May I comb your hair with the comb?",
       "oef": [
         {
+          "s": "Ik kam het haar van mevrouw met de ___.",
           "t": "vul",
           "x": {
-            "nl": "Haar kammen doe je met de kam. Kammen en kam horen bij elkaar.",
+            "en": "You comb hair with the comb (de kam). Kammen (to comb) and kam (comb) belong together.",
             "fr": "On coiffe les cheveux avec le peigne (de kam). Kammen (coiffer) et kam (peigne) vont ensemble.",
-            "en": "You comb hair with the comb (de kam). Kammen (to comb) and kam (comb) belong together."
-          },
-          "s": "Ik kam het haar van mevrouw met de ___."
+            "nl": "Haar kammen doe je met de kam. Kammen en kam horen bij elkaar."
+          }
         }
       ],
       "id": "wallegkam",
@@ -231,13 +231,13 @@
       "sentenceEn": "Would you like to read the newspaper, sir?",
       "oef": [
         {
+          "s": "Meneer leest de krant.",
           "t": "zin",
           "x": {
-            "nl": "Onderwerp: Meneer. Werkwoord op plaats 2: leest (hij → stam + t).",
+            "en": "Subject: Meneer (the gentleman). Verb in 2nd place: leest (he → stem + t).",
             "fr": "Sujet : Meneer (monsieur). Verbe en 2e position : leest (hij → radical + t).",
-            "en": "Subject: Meneer (the gentleman). Verb in 2nd place: leest (he → stem + t)."
-          },
-          "s": "Meneer leest de krant."
+            "nl": "Onderwerp: Meneer. Werkwoord op plaats 2: leest (hij → stam + t)."
+          }
         }
       ],
       "id": "wallegkrant",
@@ -281,19 +281,19 @@
       "sentenceEn": "I do a jigsaw puzzle together with the resident.",
       "oef": [
         {
-          "t": "ww",
-          "x": {
-            "nl": "De bewoners = zij (meervoud). Dan gebruik je het hele werkwoord: maken.",
-            "fr": "De bewoners (les résidents) = zij (ils, pluriel). On utilise alors le verbe entier : maken.",
-            "en": "De bewoners (the residents) = zij (they, plural). Then you use the full verb: maken."
-          },
-          "s": "De bewoners ___ samen een puzzel.",
           "ans": "maken",
           "opts": [
             "maakt",
             "maak",
             "maken"
-          ]
+          ],
+          "s": "De bewoners ___ samen een puzzel.",
+          "t": "ww",
+          "x": {
+            "en": "De bewoners (the residents) = zij (they, plural). Then you use the full verb: maken.",
+            "fr": "De bewoners (les résidents) = zij (ils, pluriel). On utilise alors le verbe entier : maken.",
+            "nl": "De bewoners = zij (meervoud). Dan gebruik je het hele werkwoord: maken."
+          }
         }
       ],
       "id": "wallegpuzzel",
@@ -313,9 +313,9 @@
         {
           "t": "lw",
           "x": {
-            "nl": "Scheerapparaat is samengesteld: scheer + apparaat. Het laatste deel telt: het apparaat → het scheerapparaat.",
+            "en": "Scheerapparaat is a compound: scheer + apparaat. The last part decides: het apparaat → het scheerapparaat.",
             "fr": "Scheerapparaat est un mot composé : scheer + apparaat. La dernière partie compte : het apparaat → het scheerapparaat.",
-            "en": "Scheerapparaat is a compound: scheer + apparaat. The last part decides: het apparaat → het scheerapparaat."
+            "nl": "Scheerapparaat is samengesteld: scheer + apparaat. Het laatste deel telt: het apparaat → het scheerapparaat."
           }
         }
       ],
@@ -347,19 +347,19 @@
       "sentenceEn": "I wash the resident's hair with shampoo.",
       "oef": [
         {
-          "t": "ww",
-          "x": {
-            "nl": "Jij → stam + t: was + t = wast. Let op: in een vraag met jij na het werkwoord valt de t weg: Was jij het haar?",
-            "fr": "Jij (tu) → radical + t : was + t = wast. Attention : dans une question avec jij après le verbe, le t disparaît : Was jij het haar ?",
-            "en": "Jij (you) → stem + t: was + t = wast. Note: in a question with jij after the verb, the t drops: Was jij het haar?"
-          },
-          "s": "Jij ___ het haar van meneer.",
           "ans": "wast",
           "opts": [
             "was",
             "wast",
             "wassen"
-          ]
+          ],
+          "s": "Jij ___ het haar van meneer.",
+          "t": "ww",
+          "x": {
+            "en": "Jij (you) → stem + t: was + t = wast. Note: in a question with jij after the verb, the t drops: Was jij het haar?",
+            "fr": "Jij (tu) → radical + t : was + t = wast. Attention : dans une question avec jij après le verbe, le t disparaît : Was jij het haar ?",
+            "nl": "Jij → stam + t: was + t = wast. Let op: in een vraag met jij na het werkwoord valt de t weg: Was jij het haar?"
+          }
         }
       ],
       "id": "wallegshampoo",
@@ -390,20 +390,20 @@
       "sentenceEn": "I brush the resident's teeth with the toothbrush.",
       "oef": [
         {
+          "s": "Ik poets de tanden van de bewoner.",
           "t": "zin",
           "x": {
-            "nl": "Onderwerp: Ik. Werkwoord op plaats 2: poets. Daarna de rest: de tanden van de bewoner.",
+            "en": "Subject: Ik. Verb in 2nd place: poets. Then the rest: de tanden van de bewoner (the resident's teeth).",
             "fr": "Sujet : Ik. Verbe en 2e position : poets. Puis le reste : de tanden van de bewoner (les dents du résident).",
-            "en": "Subject: Ik. Verb in 2nd place: poets. Then the rest: de tanden van de bewoner (the resident's teeth)."
-          },
-          "s": "Ik poets de tanden van de bewoner."
+            "nl": "Onderwerp: Ik. Werkwoord op plaats 2: poets. Daarna de rest: de tanden van de bewoner."
+          }
         },
         {
           "t": "lw",
           "x": {
-            "nl": "Tandenborstel is samengesteld: tanden + borstel. Het laatste deel telt: de borstel → de tandenborstel.",
+            "en": "Tandenborstel is a compound: tanden + borstel. The last part decides: de borstel → de tandenborstel.",
             "fr": "Tandenborstel est un mot composé : tanden + borstel. La dernière partie compte : de borstel → de tandenborstel.",
-            "en": "Tandenborstel is a compound: tanden + borstel. The last part decides: de borstel → de tandenborstel."
+            "nl": "Tandenborstel is samengesteld: tanden + borstel. Het laatste deel telt: de borstel → de tandenborstel."
           }
         }
       ],
@@ -422,13 +422,13 @@
       "sentenceEn": "I put a little toothpaste on the resident's toothbrush.",
       "oef": [
         {
+          "s": "Doe een beetje ___ op de tandenborstel.",
           "t": "vul",
           "x": {
-            "nl": "Op de tandenborstel doe je tandpasta, geen shampoo.",
+            "en": "On the toothbrush you put toothpaste (tandpasta), not shampoo.",
             "fr": "Sur la brosse à dents, on met du dentifrice (tandpasta), pas du shampooing.",
-            "en": "On the toothbrush you put toothpaste (tandpasta), not shampoo."
-          },
-          "s": "Doe een beetje ___ op de tandenborstel."
+            "nl": "Op de tandenborstel doe je tandpasta, geen shampoo."
+          }
         }
       ],
       "id": "wallegtandpasta",
@@ -448,9 +448,9 @@
         {
           "t": "lw",
           "x": {
-            "nl": "Tijdschrift is samengesteld: tijd + schrift. Het laatste deel telt: het schrift → het tijdschrift.",
+            "en": "Tijdschrift is a compound: tijd + schrift. The last part decides: het schrift → het tijdschrift.",
             "fr": "Tijdschrift est un mot composé : tijd + schrift. La dernière partie compte : het schrift → het tijdschrift.",
-            "en": "Tijdschrift is a compound: tijd + schrift. The last part decides: het schrift → het tijdschrift."
+            "nl": "Tijdschrift is samengesteld: tijd + schrift. Het laatste deel telt: het schrift → het tijdschrift."
           }
         }
       ],
@@ -508,13 +508,13 @@
       "sentenceEn": "Wash your hands with soap and water before you help the resident.",
       "oef": [
         {
+          "s": "Ik was mijn handen met water en ___.",
           "t": "vul",
           "x": {
-            "nl": "Je wast je handen met water en zeep. Een kam of een boek past hier niet.",
+            "en": "You wash your hands with soap and water (zeep). A comb or a book does not fit here.",
             "fr": "On se lave les mains avec de l'eau et du savon (zeep). Un peigne ou un livre ne convient pas ici.",
-            "en": "You wash your hands with soap and water (zeep). A comb or a book does not fit here."
-          },
-          "s": "Ik was mijn handen met water en ___."
+            "nl": "Je wast je handen met water en zeep. Een kam of een boek past hier niet."
+          }
         }
       ],
       "id": "wallegzeep",
@@ -575,6 +575,23 @@
       "wordEn": "evacuating",
       "sentenceEn": "In case of fire, we evacuate calmly through the emergency exit.",
       "group": "Alarm en evacuatie",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "Bij brand ___ we rustig via de nooduitgang.",
+          "ans": "evacueren",
+          "opts": [
+            "evacueer",
+            "evacueert",
+            "evacueren"
+          ],
+          "x": {
+            "nl": "Bij wij, we, jullie of meer personen gebruik je het hele werkwoord: we evacueren.",
+            "fr": "Avec wij, we (nous), jullie (vous) ou plusieurs personnes, on utilise le verbe entier : we evacueren (nous évacuons).",
+            "en": "With wij, we, jullie or more people, you use the full verb: we evacueren (we evacuate)."
+          }
+        }
+      ],
       "soort": "handeling",
       "id": "wbrandevacueren",
       "createdAt": 1795684774398,
@@ -605,6 +622,23 @@
       "wordEn": "pressing the manual call point",
       "sentenceEn": "Do you see a fire? Press the manual call point to raise the alarm.",
       "group": "Alarm en evacuatie",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "Zie je brand? ___ de handbrandmelder in.",
+          "ans": "Duw",
+          "opts": [
+            "Duw",
+            "Duwt",
+            "Duwen"
+          ],
+          "x": {
+            "nl": "Dit is een opdracht. Dan gebruik je alleen de stam, zonder onderwerp: induwen → duw … in.",
+            "fr": "C'est un ordre. On utilise alors seulement le radical, sans sujet : induwen → duw … in.",
+            "en": "This is an instruction. Then you use only the stem, with no subject: induwen → duw … in."
+          }
+        }
+      ],
       "soort": "handeling",
       "id": "wbrandhbmindrukken",
       "createdAt": 1795686490105,
@@ -620,6 +654,23 @@
       "wordEn": "hearing the siren",
       "sentenceEn": "Do you hear the siren? Stay calm and follow the instructions.",
       "group": "Alarm en evacuatie",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "___ je de sirene?",
+          "ans": "Hoor",
+          "opts": [
+            "Hoor",
+            "Hoort",
+            "Horen"
+          ],
+          "x": {
+            "nl": "Staat je (jij) na het werkwoord? Dan valt de t weg: hoor je?",
+            "fr": "Quand je (tu) vient après le verbe, le t disparaît : hoor je? (entends-tu ?)",
+            "en": "When je (you) comes after the verb, the t drops: hoor je? (do you hear?)"
+          }
+        }
+      ],
       "soort": "handeling",
       "id": "wbrandsirene",
       "createdAt": 1795686421317,
@@ -649,6 +700,23 @@
       "sentenceFr": "Je vais cuisiner la soupe.",
       "wordEn": "cooking",
       "sentenceEn": "I'm going to cook the soup.",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "Jij ___ de soep.",
+          "ans": "kookt",
+          "opts": [
+            "kook",
+            "kookt",
+            "koken"
+          ],
+          "x": {
+            "nl": "Bij jij gebruik je de stam + t. De lange o schrijf je met twee letters: koken → kook + t = kookt.",
+            "fr": "Avec jij (tu), on utilise le radical + t. Le o long s'écrit avec deux lettres : koken → kook + t = kookt.",
+            "en": "With jij (you), you use the stem + t. The long o is written with two letters: koken → kook + t = kookt."
+          }
+        }
+      ],
       "soort": "handeling",
       "id": "wkeuken01koken",
       "createdAt": 1795680775999,
@@ -663,6 +731,23 @@
       "sentenceFr": "Je cuis des petits pains au four.",
       "wordEn": "baking",
       "sentenceEn": "I'm baking rolls in the oven.",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "De kok ___ broodjes in de oven.",
+          "ans": "bakt",
+          "opts": [
+            "bak",
+            "bakt",
+            "bakken"
+          ],
+          "x": {
+            "nl": "Bij hij, zij of een persoon gebruik je de stam + t: bakken → bak + t = bakt.",
+            "fr": "Avec hij, zij (il, elle) ou une personne, on utilise le radical + t : bakken → bak + t = bakt.",
+            "en": "With hij, zij (he, she) or one person, you use the stem + t: bakken → bak + t = bakt."
+          }
+        }
+      ],
       "soort": "handeling",
       "id": "wkeuken02bakken",
       "createdAt": 1795680776000,
@@ -733,6 +818,23 @@
       "sentenceFr": "Je coupe le poivron en dés.",
       "wordEn": "cutting",
       "sentenceEn": "I'm cutting the pepper into cubes.",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "Ik ___ de paprika in blokjes.",
+          "ans": "snijd",
+          "opts": [
+            "snijd",
+            "snijdt",
+            "snijden"
+          ],
+          "x": {
+            "nl": "Bij ik gebruik je alleen de stam: snijden → snijd. Je hoort een t, maar je schrijft een d.",
+            "fr": "Avec ik (je), on utilise seulement le radical : snijden → snijd. On entend un t, mais on écrit un d.",
+            "en": "With ik (I), you use only the stem: snijden → snijd. You hear a t, but you write a d."
+          }
+        }
+      ],
       "soort": "handeling",
       "id": "wkeuken07snijden",
       "createdAt": 1795681410686,
@@ -747,6 +849,23 @@
       "sentenceFr": "J'épluche les pommes de terre.",
       "wordEn": "peeling",
       "sentenceEn": "I'm peeling the potatoes.",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "Wij ___ de aardappelen.",
+          "ans": "schillen",
+          "opts": [
+            "schil",
+            "schilt",
+            "schillen"
+          ],
+          "x": {
+            "nl": "Bij wij, we, jullie of meer personen gebruik je het hele werkwoord: wij schillen.",
+            "fr": "Avec wij, we (nous), jullie (vous) ou plusieurs personnes, on utilise le verbe entier : wij schillen (nous épluchons).",
+            "en": "With wij, we, jullie or more people, you use the full verb: wij schillen (we peel)."
+          }
+        }
+      ],
       "soort": "handeling",
       "id": "wkeuken08schillen",
       "createdAt": 1795681410687,
@@ -804,6 +923,23 @@
       "wordEn": "foam fire extinguisher",
       "sentenceEn": "You put out small fires with the foam fire extinguisher.",
       "group": "Blusmiddelen",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "Met de schuimbrandblusser ___ je kleine branden.",
+          "ans": "blus",
+          "opts": [
+            "blus",
+            "blust",
+            "blussen"
+          ],
+          "x": {
+            "nl": "Je staat na het werkwoord, dus de t valt weg. blussen → blus: twee s'en worden er één.",
+            "fr": "Je (tu) vient après le verbe, donc le t disparaît. blussen → blus : les deux s deviennent un seul.",
+            "en": "Je (you) comes after the verb, so the t drops. blussen → blus: the two s's become one."
+          }
+        }
+      ],
       "id": "wmuwpwg7g5gk1",
       "createdAt": 1791293502221,
       "image": "media/wmuwpwg7g5gk1.jpg",
@@ -946,6 +1082,23 @@
       "wordEn": "thermometer",
       "sentenceEn": "You measure someone's temperature with the thermometer.",
       "group": "Medische hulpmiddelen",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "De verpleegkundige ___ de temperatuur.",
+          "ans": "meet",
+          "opts": [
+            "meet",
+            "meett",
+            "meten"
+          ],
+          "x": {
+            "nl": "Bij hij of zij komt er normaal een t bij. Maar de stam eindigt al op t (meten → meet), dus je zet er geen tweede t bij.",
+            "fr": "Avec hij ou zij, on ajoute normalement un t. Mais le radical se termine déjà par t (meten → meet), donc on n'ajoute pas de deuxième t.",
+            "en": "With hij or zij you normally add a t. But the stem already ends in t (meten → meet), so you do not add a second t."
+          }
+        }
+      ],
       "id": "wmuxosyj9h33i",
       "createdAt": 1791352125909,
       "image": "media/wmuxosyj9h33i.jpg"
@@ -960,6 +1113,23 @@
       "wordEn": "face mask",
       "sentenceEn": "Wear a face mask when you are ill.",
       "group": "Medicatie en wondverzorging",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "Meneer ___ een mondmasker op.",
+          "ans": "zet",
+          "opts": [
+            "zet",
+            "zett",
+            "zetten"
+          ],
+          "x": {
+            "nl": "Bij een persoon komt er normaal een t bij. Maar de stam eindigt al op t (zetten → zet), dus je zet er geen tweede t bij.",
+            "fr": "Avec une personne, on ajoute normalement un t. Mais le radical se termine déjà par t (zetten → zet), donc pas de deuxième t.",
+            "en": "With one person you normally add a t. But the stem already ends in t (zetten → zet), so there is no second t."
+          }
+        }
+      ],
       "id": "wmuxov6gj6l9y",
       "createdAt": 1791352229491,
       "image": "media/wmuxov6gj6l9y.jpg"
@@ -988,6 +1158,23 @@
       "wordEn": "plaster",
       "sentenceEn": "Put a plaster on the wound.",
       "group": "Medicatie en wondverzorging",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "Ik ___ een pleister op de wonde.",
+          "ans": "plak",
+          "opts": [
+            "plak",
+            "plakt",
+            "plakken"
+          ],
+          "x": {
+            "nl": "Bij ik gebruik je alleen de stam: plakken → plak.",
+            "fr": "Avec ik (je), on utilise seulement le radical : plakken → plak.",
+            "en": "With ik (I), you use only the stem: plakken → plak."
+          }
+        }
+      ],
       "id": "wmuxppfm5ysm4",
       "createdAt": 1791353641037,
       "image": "media/wmuxppfm5ysm4.jpg"
@@ -1045,6 +1232,23 @@
       "wordEn": "hungry",
       "sentenceEn": "Are you hungry?",
       "group": "Hoe voel je je?",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "___ u honger?",
+          "ans": "Heeft",
+          "opts": [
+            "Heb",
+            "Heeft",
+            "Hebben"
+          ],
+          "x": {
+            "nl": "Hebben is onregelmatig. Bij u zeg je heeft (of hebt). Bij u blijft de t ook in een vraag staan.",
+            "fr": "Hebben (avoir) est irrégulier. Avec u (vous), on dit heeft (ou hebt). Avec u, le t reste aussi dans une question.",
+            "en": "Hebben (to have) is irregular. With u you say heeft (or hebt). With u, the t also stays in a question."
+          }
+        }
+      ],
       "soort": "gevoel",
       "id": "wmuxqmp88ft0v",
       "createdAt": 1791355193144,
@@ -1075,6 +1279,23 @@
       "wordEn": "tired",
       "sentenceEn": "Are you tired?",
       "group": "Hoe voel je je?",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "Meneer ___ moe.",
+          "ans": "is",
+          "opts": [
+            "ben",
+            "is",
+            "zijn"
+          ],
+          "x": {
+            "nl": "Zijn is een onregelmatig werkwoord: ik ben, jij bent, hij is. Meneer = hij, dus: is.",
+            "fr": "Zijn (être) est irrégulier : ik ben, jij bent, hij is. Meneer = hij (il), donc : is.",
+            "en": "Zijn (to be) is irregular: ik ben, jij bent, hij is. Meneer = hij (he), so: is."
+          }
+        }
+      ],
       "soort": "gevoel",
       "id": "wmuxr4dp8pzor",
       "createdAt": 1791356018012,
@@ -1121,19 +1342,19 @@
       "sentenceEn": "I help the resident sit down on the chair.",
       "oef": [
         {
-          "t": "ww",
-          "x": {
-            "nl": "Ik → alleen de stam: helpen → help.",
-            "fr": "Ik (je) → seulement le radical : helpen → help.",
-            "en": "Ik (I) → only the stem: helpen → help."
-          },
-          "s": "Ik ___ de bewoner op de stoel.",
           "ans": "help",
           "opts": [
             "help",
             "helpt",
             "helpen"
-          ]
+          ],
+          "s": "Ik ___ de bewoner op de stoel.",
+          "t": "ww",
+          "x": {
+            "en": "Ik (I) → only the stem: helpen → help.",
+            "fr": "Ik (je) → seulement le radical : helpen → help.",
+            "nl": "Ik → alleen de stam: helpen → help."
+          }
         }
       ],
       "id": "wmuxsqb811lkn",
@@ -1218,13 +1439,13 @@
       "sentenceEn": "I knock on the door before I enter the resident's room.",
       "oef": [
         {
+          "s": "Ik klop op de deur.",
           "t": "zin",
           "x": {
-            "nl": "Kloppen gaat samen met 'op': je klopt op de deur.",
+            "en": "Kloppen (to knock) goes with 'op': to knock on the door = op de deur kloppen.",
             "fr": "Kloppen (frapper) va avec « op » : frapper à la porte = op de deur kloppen.",
-            "en": "Kloppen (to knock) goes with 'op': to knock on the door = op de deur kloppen."
-          },
-          "s": "Ik klop op de deur."
+            "nl": "Kloppen gaat samen met 'op': je klopt op de deur."
+          }
         }
       ],
       "id": "wmuxt7bzruml7",
@@ -1500,6 +1721,23 @@
       "wordEn": "writing",
       "sentenceEn": "Would you like to write something?",
       "group": "Activiteiten en ontspanning",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "Mevrouw ___ een brief.",
+          "ans": "schrijft",
+          "opts": [
+            "schrijf",
+            "schrijft",
+            "schrijven"
+          ],
+          "x": {
+            "nl": "Bij hij, zij of een persoon gebruik je de stam + t: schrijven → schrijf (v wordt f) + t = schrijft.",
+            "fr": "Avec hij, zij (il, elle) ou une personne, on utilise le radical + t : schrijven → schrijf (v devient f) + t = schrijft.",
+            "en": "With hij, zij (he, she) or one person, you use the stem + t: schrijven → schrijf (v becomes f) + t = schrijft."
+          }
+        }
+      ],
       "soort": "handeling",
       "id": "wmww7xah9gjkm",
       "createdAt": 1795616873037,
@@ -1560,6 +1798,23 @@
       "wordEn": "singing",
       "sentenceEn": "Shall we sing together?",
       "group": "Activiteiten en ontspanning",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "Wij ___ samen een lied.",
+          "ans": "zingen",
+          "opts": [
+            "zing",
+            "zingt",
+            "zingen"
+          ],
+          "x": {
+            "nl": "Bij wij, we, jullie of meer personen gebruik je het hele werkwoord: wij zingen.",
+            "fr": "Avec wij, we (nous), jullie (vous) ou plusieurs personnes, on utilise le verbe entier : wij zingen (nous chantons).",
+            "en": "With wij, we, jullie or more people, you use the full verb: wij zingen (we sing)."
+          }
+        }
+      ],
       "soort": "handeling",
       "id": "wmww7xdkdot5p",
       "createdAt": 1795616877037,
@@ -1575,6 +1830,23 @@
       "wordEn": "dancing",
       "sentenceEn": "Shall we dance together?",
       "group": "Activiteiten en ontspanning",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "Jullie ___ graag.",
+          "ans": "dansen",
+          "opts": [
+            "dans",
+            "danst",
+            "dansen"
+          ],
+          "x": {
+            "nl": "Bij wij, we, jullie of meer personen gebruik je het hele werkwoord: jullie dansen.",
+            "fr": "Avec wij, we (nous), jullie (vous) ou plusieurs personnes, on utilise le verbe entier : jullie dansen (vous dansez).",
+            "en": "With wij, we, jullie or more people, you use the full verb: jullie dansen (you all dance)."
+          }
+        }
+      ],
       "soort": "handeling",
       "id": "wmww81xzt8d3n",
       "createdAt": 1795617090137,
@@ -1740,6 +2012,23 @@
       "wordEn": "being weighed",
       "sentenceEn": "Could you step on the scales?",
       "group": "Medische en verpleegkundige handelingen",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "Mevrouw ___ gewogen.",
+          "ans": "wordt",
+          "opts": [
+            "word",
+            "wordt",
+            "worden"
+          ],
+          "x": {
+            "nl": "Bij een persoon gebruik je de stam + t: worden → word + t = wordt. Je hoort het niet, maar je schrijft dt.",
+            "fr": "Avec une personne, on utilise le radical + t : worden → word + t = wordt. On ne l'entend pas, mais on écrit dt.",
+            "en": "With one person you use the stem + t: worden → word + t = wordt. You cannot hear it, but you write dt."
+          }
+        }
+      ],
       "soort": "handeling",
       "id": "wmww8alihadw6",
       "createdAt": 1795617493865,
@@ -1800,6 +2089,23 @@
       "wordEn": "being examined",
       "sentenceEn": "The doctor is going to examine you.",
       "group": "Medische en verpleegkundige handelingen",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "De dokter ___ meneer.",
+          "ans": "onderzoekt",
+          "opts": [
+            "onderzoek",
+            "onderzoekt",
+            "onderzoeken"
+          ],
+          "x": {
+            "nl": "Bij hij, zij of een persoon gebruik je de stam + t: onderzoeken → onderzoek + t = onderzoekt.",
+            "fr": "Avec hij, zij (il, elle) ou une personne, on utilise le radical + t : onderzoeken → onderzoek + t = onderzoekt.",
+            "en": "With hij, zij (he, she) or one person, you use the stem + t: onderzoeken → onderzoek + t = onderzoekt."
+          }
+        }
+      ],
       "soort": "handeling",
       "id": "wmww8h8tzdxms",
       "createdAt": 1795617804023,
@@ -2115,6 +2421,23 @@
       "wordEn": "floor polisher",
       "sentenceEn": "Use the floor polisher to polish the floor.",
       "group": "Boenmachine",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "Mijn collega ___ de vloer met de boenmachine.",
+          "ans": "boent",
+          "opts": [
+            "boen",
+            "boent",
+            "boenen"
+          ],
+          "x": {
+            "nl": "Bij hij, zij of een persoon gebruik je de stam + t: boenen → boen + t = boent.",
+            "fr": "Avec hij, zij (il, elle) ou une personne, on utilise le radical + t : boenen → boen + t = boent.",
+            "en": "With hij, zij (he, she) or one person, you use the stem + t: boenen → boen + t = boent."
+          }
+        }
+      ],
       "order": 20,
       "id": "wonderh20",
       "createdAt": 1794922539666,
@@ -2235,6 +2558,23 @@
       "wordEn": "hand brush",
       "sentenceEn": "Sweep up the dirt with the hand brush and dustpan.",
       "group": "Materiaal",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "___ het vuil op met de handveger.",
+          "ans": "Veeg",
+          "opts": [
+            "Veeg",
+            "Veegt",
+            "Vegen"
+          ],
+          "x": {
+            "nl": "Dit is een opdracht: alleen de stam, zonder onderwerp. vegen → veeg (lange e met twee letters).",
+            "fr": "C'est un ordre : seulement le radical, sans sujet. vegen → veeg (e long avec deux lettres).",
+            "en": "This is an instruction: only the stem, with no subject. vegen → veeg (long e with two letters)."
+          }
+        }
+      ],
       "order": 28,
       "id": "wonderh28",
       "createdAt": 1794922539674,
@@ -2355,6 +2695,23 @@
       "wordEn": "window squeegee",
       "sentenceEn": "Dry the window with the window squeegee.",
       "group": "Materiaal",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "Wij ___ het raam droog.",
+          "ans": "trekken",
+          "opts": [
+            "trek",
+            "trekt",
+            "trekken"
+          ],
+          "x": {
+            "nl": "Bij wij, we, jullie of meer personen gebruik je het hele werkwoord: wij trekken.",
+            "fr": "Avec wij, we (nous), jullie (vous) ou plusieurs personnes, on utilise le verbe entier : wij trekken (nous tirons).",
+            "en": "With wij, we, jullie or more people, you use the full verb: wij trekken (we pull)."
+          }
+        }
+      ],
       "order": 36,
       "id": "wonderh36",
       "createdAt": 1794922539682,
@@ -2625,6 +2982,23 @@
       "wordEn": "work shoes",
       "sentenceEn": "Always wear your work shoes.",
       "group": "Materiaal",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "Jij ___ altijd je werkschoenen.",
+          "ans": "draagt",
+          "opts": [
+            "draag",
+            "draagt",
+            "dragen"
+          ],
+          "x": {
+            "nl": "Bij jij gebruik je de stam + t: dragen → draag + t = draagt.",
+            "fr": "Avec jij (tu), on utilise le radical + t : dragen → draag + t = draagt.",
+            "en": "With jij (you), you use the stem + t: dragen → draag + t = draagt."
+          }
+        }
+      ],
       "order": 54,
       "id": "wonderh54",
       "createdAt": 1794922539700,
@@ -2910,6 +3284,23 @@
       "wordEn": "vacuum cleaner",
       "sentenceEn": "Vacuum the floor with the vacuum cleaner.",
       "group": "Materiaal",
+      "oef": [
+        {
+          "t": "ww",
+          "s": "Ik ___ de vloer met de stofzuiger.",
+          "ans": "zuig",
+          "opts": [
+            "zuig",
+            "zuigt",
+            "zuigen"
+          ],
+          "x": {
+            "nl": "Bij ik gebruik je alleen de stam: zuigen → zuig.",
+            "fr": "Avec ik (je), on utilise seulement le radical : zuigen → zuig.",
+            "en": "With ik (I), you use only the stem: zuigen → zuig."
+          }
+        }
+      ],
       "order": 73,
       "id": "wonderh73",
       "createdAt": 1794922539719,
