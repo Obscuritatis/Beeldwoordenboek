@@ -1427,7 +1427,7 @@ function oeShow() {
   } else if (it.t === "lw") {
     h += `<div class="oe-pic">${img(r)}</div><p class="oe-q"><span class="oe-gap">…</span> ${esc(r.word)}</p><div class="oe-opts two">${["de", "het"].map((o) => `<button class="oe-opt" data-v="${o}">${o}</button>`).join("")}</div>`;
   } else if (it.t === "vul") {
-    const pool = userWords.filter((x) => oeHasPic(x) && x.id !== r.id && x.word !== r.word && x.imageId !== r.imageId);
+    const rImg = store.imageUrl(r), pool = userWords.filter((x) => oeHasPic(x) && x.id !== r.id && x.word !== r.word && store.imageUrl(x) !== rImg);
     const same = shuffle(pool.filter((x) => x.theme === r.theme)), rest = shuffle(pool.filter((x) => x.theme !== r.theme));
     const opts = shuffle([r, ...same.concat(rest).slice(0, 2)]);
     h += `<p class="oe-q">${gap(it.s)}</p><div class="oe-opts pics">${opts.map((x) => `<button class="oe-opt" data-v="${esc(x.id)}">${img(x)}<span>${esc(x.word)}</span></button>`).join("")}</div>`;

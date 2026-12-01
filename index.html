@@ -2,7 +2,7 @@
 <html lang="nl" data-site="1">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Qb6pwYZi6vJoPMCQY2V7Xc53LhDkRSNo+FXHD5tPv6c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YO0ex9gRYY0aFNzH22wZ33BNM30kYyL7sCycJKBPSI8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A32035">
@@ -1442,7 +1442,7 @@ function oeShow() {
   } else if (it.t === "lw") {
     h += `<div class="oe-pic">${img(r)}</div><p class="oe-q"><span class="oe-gap">…</span> ${esc(r.word)}</p><div class="oe-opts two">${["de", "het"].map((o) => `<button class="oe-opt" data-v="${o}">${o}</button>`).join("")}</div>`;
   } else if (it.t === "vul") {
-    const pool = userWords.filter((x) => oeHasPic(x) && x.id !== r.id && x.word !== r.word && x.imageId !== r.imageId);
+    const rImg = store.imageUrl(r), pool = userWords.filter((x) => oeHasPic(x) && x.id !== r.id && x.word !== r.word && store.imageUrl(x) !== rImg);
     const same = shuffle(pool.filter((x) => x.theme === r.theme)), rest = shuffle(pool.filter((x) => x.theme !== r.theme));
     const opts = shuffle([r, ...same.concat(rest).slice(0, 2)]);
     h += `<p class="oe-q">${gap(it.s)}</p><div class="oe-opts pics">${opts.map((x) => `<button class="oe-opt" data-v="${esc(x.id)}">${img(x)}<span>${esc(x.word)}</span></button>`).join("")}</div>`;
