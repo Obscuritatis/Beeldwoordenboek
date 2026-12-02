@@ -2,7 +2,7 @@
 <html lang="nl" data-site="1">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2+5OVrxC/SHyeRYi/SXiZn+fLDKKlf5JE10X2RW4VRE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bf7lIDGfx3HpOUt6oX02NQ6kQfkAHud/6xnLtysmEY0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A32035">
@@ -348,6 +348,7 @@ html body .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0
 .oe-quiz{border:0;border-radius:var(--card-r,14px);background:var(--rood);color:#fff;text-align:left;padding:16px;cursor:pointer;display:grid;gap:4px;font:inherit}
 .oe-quiz b{font:800 1.2rem var(--font-display)}.oe-quiz .oe-tr,.oe-quiz small{color:#fbe3e7}
 .oe-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.oe-langs{flex-direction:column;align-items:stretch;gap:8px;margin:24px 0 8px;padding-top:16px;border-top:1px solid var(--line)}.oe-langs p{margin:0;font-weight:700;font-size:.95rem}.oe-langs>div{display:flex;gap:6px}
 .oe-lv{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px}.oe-lv>span{font-weight:700}.oe-lv>div{display:flex;gap:6px;flex-wrap:wrap}.oe-lv button{font:inherit;font-weight:700;min-width:44px;min-height:40px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}.oe-lv button[aria-pressed="true"]{background:var(--rood);border-color:var(--rood);color:#fff}.oe-lv small{flex-basis:100%;color:var(--muted)}
 .oe-grp{margin:10px 0 0;font:700 .95rem var(--font-display);color:var(--rood)}.oe-lvp{display:inline-block;margin-left:8px;font-style:normal;font-size:.75rem;padding:1px 8px;border-radius:99px;background:var(--line);color:var(--ink)}
 .oe-tile{border:1px solid var(--line);background:var(--surface);border-radius:var(--card-r,14px);padding:14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;color:var(--ink);font:inherit}
@@ -620,6 +621,7 @@ html body .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0
     <p class="ab-lead" id="ab-lead">Het Beeldwoordenboek helpt collega's die Nederlands leren. Je ziet een foto, leest het woord en hoort hoe je het uitspreekt.</p>
     <div class="ab-card" id="ab-contact" hidden><h3 id="ab-c-h">Contact</h3><p id="ab-c-p">Zie je een fout of mis je een woord? Neem contact op met:</p><ul class="ab-people" id="ab-people"></ul><p class="ab-empty" id="ab-empty" hidden>Nog geen contactpersonen. Voeg ze hieronder toe.</p><div id="ab-edit" hidden></div><button type="button" class="btn" id="ab-edit-btn" hidden>Contactpersonen aanpassen</button></div>
     <div id="ab-static"></div>
+    <div id="ab-langs"></div>
     <p class="ab-foot">© 2026 Alexianen Zorggroep Tienen · Beeldwoordenboek</p>
   </div>
 </section>
@@ -1271,6 +1273,7 @@ const OE_UI = {
   done: L3("Klaar", "Terminé", "Done"), again: L3("Opnieuw", "Recommencer", "Again"), other: L3("Andere oefening", "Autre exercice", "Other exercise"),
   allOk: L3("Alles juist, knap gedaan!", "Tout est correct, bravo !", "All correct, well done!"), okish: L3("Goed bezig!", "Bon travail !", "Good job!"), keep: L3("Blijf oefenen, het lukt!", "Continue, tu vas y arriver !", "Keep practising, you can do it!"),
   word: L3("Oefen dit woord", "Exercer ce mot", "Practise this word"), les: (i, n) => L3(`Les ${i} van ${n}`, `Leçon ${i} sur ${n}`, `Lesson ${i} of ${n}`),
+  help: L3("Uitleg ook in het Frans of Engels?", "Explication aussi en français ou en anglais ?", "Explanation also in French or English?"),
   lvl: L3("Niveau", "Niveau", "Level"), lvAll: L3("Alles", "Tout", "All"),
   lvD: { 1: L3("Start: voor wie net begint.", "Début : pour ceux qui commencent.", "Start: for beginners."), 2: L3("Verder: je kent de basis.", "Suite : tu connais les bases.", "Further: you know the basics."), 3: L3("Gevorderd: je schrijft ook.", "Avancé : tu écris aussi.", "Advanced: you also write.") },
   grp: { tijden: L3("Werkwoordstijden: nu, vroeger, later", "Les temps du verbe : maintenant, avant, plus tard", "Verb tenses: now, before, later") },
@@ -1765,8 +1768,12 @@ function oeItems(words) {
   return out;
 }
 function openOefen() { $("oefen").hidden = false; document.body.style.overflow = "hidden"; oeHub(); syncTabs(); }
-function oeSet(html, back) { oeBack = back || null; $("oe-back").hidden = !back; $("oe-body").innerHTML = html; $("oefen").scrollTop = 0; }
+// Taalkeuze onderaan elke pagina (Oefenen, Over deze app): de uitleg verschijnt dan ook in het Frans of Engels.
+const langBar = () => `<div class="langs oe-langs" role="group" aria-label="Vertaling tonen"><p>${bi(OE_UI.help)}</p><div>${[["nl", "Nederlands"], ["fr", "Français"], ["en", "English"]].map(([k, n]) => `<button data-help="${k}" lang="${k}" aria-pressed="${helpLang === k}">${n}</button>`).join("")}</div></div>`;
+let oeRedo = null;
+function oeSet(html, back) { oeBack = back || null; $("oe-back").hidden = !back; $("oe-body").innerHTML = html + langBar(); $("oefen").scrollTop = 0; }
 function oeHub() {
+  oeRedo = oeHub;
   oeRun = null;
   const themes = THEMES.filter((x) => !x.hidden && userWords.some((r) => r.theme === x.id && oeHasPic(r)));
   if (oeTheme !== "all" && !themes.some((x) => x.id === oeTheme)) oeTheme = "all";
@@ -1802,6 +1809,7 @@ function oeStart(type, words, back, tag, lvf) {
   oeShow();
 }
 function oeShow() {
+  oeRedo = oeRedoShow;
   const run = oeRun, it = run.items[run.i], n = run.items.length, r = it.r;
   const img = (x) => `<img src="${esc(store.imageUrl(x))}" alt="">`;
   const gap = (s) => esc(s).replace("___", '<span class="oe-gap">…</span>');
@@ -1832,10 +1840,11 @@ function oeShow() {
     const line = $("oe-line"), pool = $("oe-pool"), chk = $("oe-check");
     const move = (e) => { const b = e.target.closest(".oe-w"); if (!b || run.done) return; (b.parentNode === pool ? line : pool).appendChild(b); chk.disabled = !!pool.querySelector(".oe-w:not(.oe-p)") || !line.querySelector(".oe-p"); };
     line.onclick = move; pool.onclick = move;
-    chk.onclick = () => { const got = [...line.children].map((b) => b.textContent).join(" ").replace(/ ([.?!])/g, "$1"); const ok = got === it.s; line.querySelectorAll(".oe-w").forEach((b) => b.classList.add(ok ? "ok" : "bad")); chk.remove(); oeAnswer(ok, it.s); };
+    chk.onclick = () => { run.pick = [...line.children].map((b) => b.textContent); const got = [...line.children].map((b) => b.textContent).join(" ").replace(/ ([.?!])/g, "$1"); const ok = got === it.s; line.querySelectorAll(".oe-w").forEach((b) => b.classList.add(ok ? "ok" : "bad")); chk.remove(); oeAnswer(ok, it.s); };
   } else {
     $("oe-card").querySelectorAll(".oe-opt").forEach((b) => (b.onclick = () => {
       if (run.done) return;
+      run.pick = b.dataset.v;
       const right = it.t === "lw" ? r.article : it.t === "vul" ? r.id : it.ans;
       const full = it.t === "lw" ? `${r.article} ${r.word}` : it.t === "vul" ? it.s.replace("___", r.word) : it.s.replace("___", it.ans);
       $("oe-card").querySelectorAll(".oe-opt").forEach((o) => { o.disabled = true; if (o.dataset.v === right) o.classList.add("ok"); else if (o === b) o.classList.add("bad"); });
@@ -1844,7 +1853,7 @@ function oeShow() {
   }
 }
 function oeAnswer(ok, full) {
-  const run = oeRun, it = run.items[run.i]; run.done = true; if (ok) run.score++;
+  const run = oeRun, it = run.items[run.i]; run.done = true; run.lastOk = ok; if (ok) run.score++;
   const last = run.i === run.items.length - 1;
   const fb = document.createElement("div"); fb.className = "oe-fb " + (ok ? "ok" : "bad");
   fb.innerHTML = `<p>${bi(ok ? OE_UI.good : OE_UI.almost)}<span class="oe-say">${esc(full)}</span></p><button class="oe-listen" aria-label="${esc(t("listen"))}">${OE_SPK}</button>`;
@@ -1855,9 +1864,24 @@ function oeAnswer(ok, full) {
   why.innerHTML = `<p class="oe-lbl">${bi(it.x ? OE_UI.why : OE_UI.rule)}</p>${zk ? `<p>${bi(zk)}</p>` : ""}${main ? `<p>${bi(main)}</p>` : ""}`;
   const nx = document.createElement("button"); nx.className = "btn primary huge"; nx.textContent = (last ? OE_UI.score : OE_UI.next).nl;
   nx.onclick = () => { if (last) oeEnd(); else { run.i++; oeShow(); } };
-  $("oe-card").append(fb, why, nx); speak(full, false, "nl"); nx.focus({ preventScroll: true });
+  $("oe-card").append(fb, why, nx); if (!run.silent) { speak(full, false, "nl"); nx.focus({ preventScroll: true }); }
+}
+// Andere taal gekozen tijdens een vraag: teken de vraag opnieuw en zet het gegeven antwoord terug, zonder dubbel te tellen.
+function oeRedoShow() {
+  const run = oeRun; if (!run) return;
+  const pick = run.done ? run.pick : null;
+  if (run.done && run.lastOk) run.score--;
+  oeShow();
+  if (pick == null) return;
+  run.silent = true;
+  if (Array.isArray(pick)) {
+    for (const w of pick) { const b = [...$("oe-pool").children].find((x) => x.textContent === w); if (b) b.click(); }
+    const c = $("oe-check"); if (c) { c.disabled = false; c.click(); }
+  } else { const b = [...$("oe-card").querySelectorAll(".oe-opt")].find((x) => x.dataset.v === pick); if (b) b.click(); }
+  run.silent = false;
 }
 function oeEnd() {
+  oeRedo = oeEnd;
   const run = oeRun, n = run.items.length, k = run.score;
   oeSet(`<div class="oe-bar"><i style="width:100%"></i></div><section class="oe-card oe-end"><p class="oe-kind">${esc(OE_UI.done.nl)}</p><p class="oe-score">${k} / ${n}</p>
     <p class="oe-q">${bi(k === n ? OE_UI.allOk : k >= n / 2 ? OE_UI.okish : OE_UI.keep)}</p>
@@ -1866,6 +1890,7 @@ function oeEnd() {
   $("oe-other").onclick = () => run.back();
 }
 function oeLesson(i, back) {
+  oeRedo = () => oeLesson(i, back);
   const l = OE_LES[i]; if (!l) return;
   const ex = (e) => { const w = e.img && oeById(e.img); return `<div class="oe-exr">${w && oeHasPic(w) ? `<img src="${esc(store.imageUrl(w))}" alt="">` : ""}<p><b>${esc(e.nl)}</b>${helpLang !== "nl" ? `<span class="oe-tr" lang="${helpLang}">${esc(e[helpLang])}</span>` : ""}</p><button class="oe-listen" data-say="${esc(e.nl)}" aria-label="${esc(t("listen"))}">${OE_SPK}</button></div>`; };
   let h = `<article class="oe-card oe-les"><p class="oe-kind">${bi(OE_UI.les(i + 1, OE_LES.length))} · ${esc(OE_UI.lvl.nl)} ${l.lv}</p><h3 class="oe-q">${bi(l.title)}</h3>`;
@@ -1997,9 +2022,16 @@ function renderAbout() {
   $("ab-c-h").innerHTML = bi(AB_TX.cH); $("ab-c-p").innerHTML = bi(AB_TX.cP);
   $("ab-static").innerHTML = AB_TX.cards.map(([h, ps]) => `<div class="ab-card"><h3>${bi(h)}</h3>${ps.map((x) => `<p>${bi(x)}</p>`).join("")}</div>`).join("");
   setLabel($("ab-close"), t("back"));
+  $("ab-langs").innerHTML = langBar();
 }
 $("about-link").addEventListener("click", () => { contactsEditing = false; renderContacts(); renderAbout(); });
 $("ab-close").addEventListener("click", () => closeOverlay("about"));
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".oe-langs [data-help]"); if (!b || b.dataset.help === helpLang) return;
+  helpLang = b.dataset.help; prefs.set("help", helpLang); renderAll();
+  if (!$("oefen").hidden && oeRedo) { const y = $("oefen").scrollTop; oeRedo(); $("oefen").scrollTop = y; }
+  if (!$("about").hidden) renderAbout();
+});
 /* ---------- vertalen (proef, alleen op de website): op het toestel zelf, zonder tekst naar het internet ---------- */
 let vtBusy = false, vtLang = "fr";
 // Online vertaaldienst (DeepL, met Microsoft als reserve). Leeg = vertaaltab verborgen.
