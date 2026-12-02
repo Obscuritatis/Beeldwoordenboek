@@ -248,11 +248,11 @@
       "word": "lijm",
       "article": "de",
       "theme": "alledaags",
-      "sentence": "Bij de knutselactiviteit helpt de bewoner met de lijm.",
+      "sentence": "Ik help de bewoner met de lijm bij de knutselactiviteit.",
       "wordFr": "la colle",
-      "sentenceFr": "Pendant l'atelier bricolage, le résident aide avec la colle.",
+      "sentenceFr": "J'aide le résident avec la colle pendant l'atelier bricolage.",
       "wordEn": "glue",
-      "sentenceEn": "During the craft activity, the resident helps with the glue.",
+      "sentenceEn": "I help the resident with the glue during the craft activity.",
       "id": "walleglijm",
       "createdAt": 1795688530587,
       "image": "media/walleglijm.jpg"
@@ -1076,11 +1076,11 @@
       "word": "thermometer",
       "article": "de",
       "theme": "zorg",
-      "sentence": "Met de thermometer meet je de temperatuur van iemand.",
+      "sentence": "Met de thermometer meet ik de temperatuur van de bewoner.",
       "wordFr": "le thermomètre",
-      "sentenceFr": "Avec le thermomètre, on mesure la température de quelqu'un.",
+      "sentenceFr": "Avec le thermomètre, je mesure la température du résident.",
       "wordEn": "thermometer",
-      "sentenceEn": "You measure someone's temperature with the thermometer.",
+      "sentenceEn": "With the thermometer, I take the resident's temperature.",
       "group": "Medische hulpmiddelen",
       "oef": [
         {
@@ -1189,6 +1189,16 @@
       "wordEn": "medication",
       "sentenceEn": "Always take any medication you find back to the nurses' station.",
       "group": "Medicatie en wondverzorging",
+      "oef": [
+        {
+          "t": "lw",
+          "x": {
+            "nl": "Medicatie eindigt op -tie. Woorden op -tie krijgen altijd de.",
+            "fr": "Medicatie se termine par -tie. Les mots en -tie prennent toujours de.",
+            "en": "Medicatie ends in -tie. Words ending in -tie always take de."
+          }
+        }
+      ],
       "id": "wmuxpxsvf9347",
       "createdAt": 1791354031467,
       "image": "media/wmuxpxsvf9347.jpg"
@@ -2645,8 +2655,8 @@
       "article": "de",
       "theme": "onderhoud",
       "sentence": "Klik de mop vast aan de kleine stok.",
-      "wordFr": "le petit manche",
-      "sentenceFr": "Fixe le mop sur le petit manche.",
+      "wordFr": "le petit support",
+      "sentenceFr": "Fixe le mop sur le petit support.",
       "wordEn": "small mop frame",
       "sentenceEn": "Clip the mop onto the small mop frame.",
       "group": "Materiaal",
@@ -3179,6 +3189,16 @@
       "wordEn": "safety glasses",
       "sentenceEn": "Wear safety glasses with dangerous products.",
       "group": "Materiaal",
+      "oef": [
+        {
+          "t": "lw",
+          "x": {
+            "nl": "Veiligheidsbril is samengesteld: veiligheid + bril. Het laatste deel telt: de bril → de veiligheidsbril.",
+            "fr": "Veiligheidsbril est un mot composé : veiligheid + bril. La dernière partie compte : de bril → de veiligheidsbril.",
+            "en": "Veiligheidsbril is a compound: veiligheid + bril. The last part decides: de bril → de veiligheidsbril."
+          }
+        }
+      ],
       "order": 66,
       "id": "wonderh66",
       "createdAt": 1794922539712,
@@ -3342,7 +3362,7 @@
       "theme": "onderhoud",
       "sentence": "Klik de groengestreepte pads onder de stok.",
       "wordFr": "les pads à rayures vertes",
-      "sentenceFr": "Fixe les pads à rayures vertes sous le manche.",
+      "sentenceFr": "Fixe les pads à rayures vertes sous le support.",
       "wordEn": "green striped pads",
       "sentenceEn": "Attach the green striped pads under the frame.",
       "group": "Materiaal",
@@ -3357,7 +3377,7 @@
       "theme": "onderhoud",
       "sentence": "Klik de witte schuursponsjes onder de stok.",
       "wordFr": "les petites éponges blanches",
-      "sentenceFr": "Fixe les petites éponges blanches sous le manche.",
+      "sentenceFr": "Fixe les petites éponges blanches sous le support.",
       "wordEn": "white scouring pads",
       "sentenceEn": "Attach the white scouring pads under the frame.",
       "group": "Materiaal",
@@ -3371,8 +3391,8 @@
       "article": "de",
       "theme": "onderhoud",
       "sentence": "Haal het sterretje uit de stok.",
-      "wordFr": "le manche sans étoile",
-      "sentenceFr": "Enlève l'étoile du manche.",
+      "wordFr": "le support sans étoile",
+      "sentenceFr": "Enlève l'étoile du support.",
       "wordEn": "frame: star taken out",
       "sentenceEn": "Take the star out of the frame.",
       "group": "Materiaal",
@@ -3387,7 +3407,7 @@
       "theme": "onderhoud",
       "sentence": "Dit is het sterretje van de stok.",
       "wordFr": "l'étoile",
-      "sentenceFr": "Voici l'étoile du manche.",
+      "sentenceFr": "Voici l'étoile du support.",
       "wordEn": "star",
       "sentenceEn": "This is the star from the frame.",
       "group": "Materiaal",
@@ -3401,8 +3421,8 @@
       "article": "de",
       "theme": "onderhoud",
       "sentence": "Steek de sterretjes in de stok.",
-      "wordFr": "le manche avec étoiles",
-      "sentenceFr": "Remets les étoiles dans le manche.",
+      "wordFr": "le support avec étoiles",
+      "sentenceFr": "Remets les étoiles dans le support.",
       "wordEn": "frame: stars put in",
       "sentenceEn": "Put the stars into the frame.",
       "group": "Materiaal",
@@ -3416,8 +3436,8 @@
       "article": "het",
       "theme": "onderhoud",
       "sentence": "Het pinnetje ligt naast de stok.",
-      "wordFr": "la petite pièce à côté du manche",
-      "sentenceFr": "La petite pièce est à côté du manche.",
+      "wordFr": "la petite pièce à côté du support",
+      "sentenceFr": "La petite pièce est à côté du support.",
       "wordEn": "peg next to the frame",
       "sentenceEn": "The peg is next to the frame.",
       "group": "Materiaal",

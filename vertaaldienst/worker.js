@@ -37,7 +37,7 @@ async function viaDeepL(env, from, to, text) {
   if (!env.DEEPL_KEY) throw new Error("geen DeepL-sleutel");
   const host = env.DEEPL_KEY.endsWith(":fx") ? "api-free.deepl.com" : "api.deepl.com";
   const body = { text: [text], source_lang: from.toUpperCase(), target_lang: DEEPL_TARGET[to] };
-  if (to === "fr" || to === "nl") body.formality = "prefer_less"; // "tu" en "je" in plaats van "vous" en "u"
+  if (to === "fr" || to === "nl") body.formality = "prefer_more"; // "vous" en "u": zo spreek je een bewoner aan
   const r = await fetch(`https://${host}/v2/translate`, {
     method: "POST",
     headers: { Authorization: "DeepL-Auth-Key " + env.DEEPL_KEY, "Content-Type": "application/json" },
