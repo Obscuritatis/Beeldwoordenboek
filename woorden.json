@@ -2454,13 +2454,13 @@
       "image": "media/wonderh20.jpg"
     },
     {
-      "word": "schijven",
+      "word": "schijf",
       "article": "de",
       "theme": "onderhoud",
       "sentence": "Onder de boenmachine zit een schijf.",
-      "wordFr": "les disques",
+      "wordFr": "le disque",
       "sentenceFr": "Sous la monobrosse, il y a un disque.",
-      "wordEn": "pads",
+      "wordEn": "pad",
       "sentenceEn": "There is a pad under the floor polisher.",
       "group": "Boenmachine",
       "order": 21,
@@ -2953,13 +2953,13 @@
       "image": "media/wonderh51.jpg"
     },
     {
-      "word": "schorten",
+      "word": "schort",
       "article": "de",
       "theme": "onderhoud",
       "sentence": "Doe een propere schort aan.",
-      "wordFr": "les tabliers",
+      "wordFr": "le tablier",
       "sentenceFr": "Mets un tablier propre.",
-      "wordEn": "work coats",
+      "wordEn": "work coat",
       "sentenceEn": "Put on a clean work coat.",
       "group": "Materiaal",
       "order": 52,

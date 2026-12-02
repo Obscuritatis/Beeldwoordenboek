@@ -284,6 +284,7 @@ html body .ab-card{background:#fff;border-radius:16px;box-shadow:0 1px 6px rgba(
 html body .ab-card h3{font:800 1rem var(--font-display);color:var(--rood);margin:0 0 6px}
 html body .ab-card p{margin:0 0 8px;line-height:1.5;font-size:.95rem}
 html body .ab-card p:last-child{margin-bottom:0}
+html body .ab-card h3 .oe-tr,html body .about h2 .oe-tr{font-size:.78em;font-weight:600}
 html body .ab-foot{text-align:center;color:var(--muted);font-size:.8rem;margin:18px 0 0}
 html body .ab-people{list-style:none;margin:6px 0 4px;padding:0;display:grid;gap:8px}
 html body .ab-people li{display:grid;gap:1px;font-size:.95rem}
@@ -599,12 +600,9 @@ html body .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0
   <div class="inner about">
     <div class="bar"><button class="btn" id="ab-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Terug</button></div>
     <h2 id="ab-title">Over deze app</h2>
-    <p class="ab-lead">Het Beeldwoordenboek helpt collega's die Nederlands leren. Je ziet een foto, leest het woord en hoort hoe je het uitspreekt.</p>
-    <div class="ab-card" id="ab-contact" hidden><h3>Contact</h3><p>Zie je een fout of mis je een woord? Neem contact op met:</p><ul class="ab-people" id="ab-people"></ul><p class="ab-empty" id="ab-empty" hidden>Nog geen contactpersonen. Voeg ze hieronder toe.</p><div id="ab-edit" hidden></div><button type="button" class="btn" id="ab-edit-btn" hidden>Contactpersonen aanpassen</button></div>
-    <div class="ab-card"><h3>Privacy</h3><p>De app vraagt geen naam, e-mailadres of andere gegevens. Er zijn geen cookies, geen reclame en niemand volgt wat je doet.</p><p>Je favorieten en instellingen (taal, stem, snelheid) worden alleen op je eigen gsm bewaard. Wis je de gegevens van je browser, dan zijn ze weg.</p><p>De app staat op GitHub Pages. Zoals elke website verwerkt die technische gegevens, zoals je IP-adres, om de pagina te kunnen tonen.</p></div>
-    <div class="ab-card"><h3>Uitspraak</h3><p>De stem komt van je eigen gsm of computer. Op sommige toestellen is dat een online stem van bijvoorbeeld Google, Apple of Microsoft. Dan gaat het woord naar die dienst om het uit te spreken.</p></div>
-    <div class="ab-card"><h3>Let op</h3><p>Deze app is een leerhulp. Voor brandveiligheid, zorg en het gebruik van producten volg je altijd de officiële procedures, opleidingen en de instructies van je leidinggevende.</p></div>
-    <div class="ab-card"><h3>Foto's en teksten</h3><p>De foto's en teksten zijn gemaakt door of voor Alexianen Zorggroep Tienen. Je mag ze niet zonder toestemming gebruiken buiten deze app.</p></div>
+    <p class="ab-lead" id="ab-lead">Het Beeldwoordenboek helpt collega's die Nederlands leren. Je ziet een foto, leest het woord en hoort hoe je het uitspreekt.</p>
+    <div class="ab-card" id="ab-contact" hidden><h3 id="ab-c-h">Contact</h3><p id="ab-c-p">Zie je een fout of mis je een woord? Neem contact op met:</p><ul class="ab-people" id="ab-people"></ul><p class="ab-empty" id="ab-empty" hidden>Nog geen contactpersonen. Voeg ze hieronder toe.</p><div id="ab-edit" hidden></div><button type="button" class="btn" id="ab-edit-btn" hidden>Contactpersonen aanpassen</button></div>
+    <div id="ab-static"></div>
     <p class="ab-foot">© 2026 Alexianen Zorggroep Tienen · Beeldwoordenboek</p>
   </div>
 </section>
@@ -1746,7 +1744,32 @@ $("inst-link").addEventListener("click", doInstall);
 $("about-link").addEventListener("click", () => { $("about").hidden = false; document.body.style.overflow = "hidden"; $("about").scrollTop = 0; });
 $("s-about").addEventListener("click", () => { closeOverlay("settings"); $("about-link").click(); });
 $("ab-edit-btn").addEventListener("click", openContactEdit);
-$("about-link").addEventListener("click", () => { contactsEditing = false; renderContacts(); });
+const AB_TX = {
+  title: L3("Over deze app", "À propos de cette app", "About this app"),
+  lead: L3("Het Beeldwoordenboek helpt collega's die Nederlands leren. Je ziet een foto, leest het woord en hoort hoe je het uitspreekt.", "Le Beeldwoordenboek aide les collègues qui apprennent le néerlandais. Tu vois une photo, tu lis le mot et tu entends comment le prononcer.", "The Beeldwoordenboek helps colleagues who are learning Dutch. You see a photo, read the word and hear how to pronounce it."),
+  cH: L3("Contact", "Contact", "Contact"),
+  cP: L3("Zie je een fout of mis je een woord? Neem contact op met:", "Tu vois une erreur ou il manque un mot ? Contacte :", "Do you see a mistake or is a word missing? Contact:"),
+  cards: [
+    [L3("Privacy", "Vie privée", "Privacy"), [
+      L3("De app vraagt geen naam, e-mailadres of andere gegevens. Er zijn geen cookies, geen reclame en niemand volgt wat je doet.", "L'app ne demande ni nom, ni adresse e-mail, ni autres données. Il n'y a pas de cookies, pas de publicité et personne ne suit ce que tu fais.", "The app does not ask for your name, email address or any other data. There are no cookies, no ads and nobody tracks what you do."),
+      L3("Je favorieten en instellingen (taal, stem, snelheid) worden alleen op je eigen gsm bewaard. Wis je de gegevens van je browser, dan zijn ze weg.", "Tes favoris et tes réglages (langue, voix, vitesse) sont enregistrés uniquement sur ton propre téléphone. Si tu effaces les données de ton navigateur, ils disparaissent.", "Your favourites and settings (language, voice, speed) are only stored on your own phone. If you clear your browser data, they are gone."),
+      L3("De app staat op GitHub Pages. Zoals elke website verwerkt die technische gegevens, zoals je IP-adres, om de pagina te kunnen tonen.", "L'app est hébergée sur GitHub Pages. Comme tout site web, ce service traite des données techniques, comme ton adresse IP, pour pouvoir afficher la page.", "The app is hosted on GitHub Pages. Like any website, it processes technical data, such as your IP address, to show the page.")]],
+    [L3("Uitspraak", "Prononciation", "Pronunciation"), [
+      L3("De stem komt van je eigen gsm of computer. Op sommige toestellen is dat een online stem van bijvoorbeeld Google, Apple of Microsoft. Dan gaat het woord naar die dienst om het uit te spreken.", "La voix vient de ton propre téléphone ou ordinateur. Sur certains appareils, c'est une voix en ligne, par exemple de Google, Apple ou Microsoft. Le mot est alors envoyé à ce service pour être prononcé.", "The voice comes from your own phone or computer. On some devices this is an online voice from, for example, Google, Apple or Microsoft. The word is then sent to that service to be spoken.")]],
+    [L3("Let op", "Attention", "Please note"), [
+      L3("Deze app is een leerhulp. Voor brandveiligheid, zorg en het gebruik van producten volg je altijd de officiële procedures, opleidingen en de instructies van je leidinggevende.", "Cette app est une aide à l'apprentissage. Pour la sécurité incendie, les soins et l'utilisation des produits, suis toujours les procédures officielles, les formations et les instructions de ton responsable.", "This app is a learning aid. For fire safety, care and the use of products, always follow the official procedures, training and the instructions of your manager.")]],
+    [L3("Foto's en teksten", "Photos et textes", "Photos and texts"), [
+      L3("De foto's en teksten zijn gemaakt door of voor Alexianen Zorggroep Tienen. Je mag ze niet zonder toestemming gebruiken buiten deze app.", "Les photos et les textes ont été réalisés par ou pour Alexianen Zorggroep Tienen. Tu ne peux pas les utiliser en dehors de cette app sans autorisation.", "The photos and texts were made by or for Alexianen Zorggroep Tienen. You may not use them outside this app without permission.")]],
+  ],
+};
+function renderAbout() {
+  $("about").lang = "nl";
+  $("ab-title").innerHTML = bi(AB_TX.title); $("ab-lead").innerHTML = bi(AB_TX.lead);
+  $("ab-c-h").innerHTML = bi(AB_TX.cH); $("ab-c-p").innerHTML = bi(AB_TX.cP);
+  $("ab-static").innerHTML = AB_TX.cards.map(([h, ps]) => `<div class="ab-card"><h3>${bi(h)}</h3>${ps.map((x) => `<p>${bi(x)}</p>`).join("")}</div>`).join("");
+  setLabel($("ab-close"), t("back"));
+}
+$("about-link").addEventListener("click", () => { contactsEditing = false; renderContacts(); renderAbout(); });
 $("ab-close").addEventListener("click", () => closeOverlay("about"));
 /* ---------- vertalen (proef, alleen op de website): op het toestel zelf, zonder tekst naar het internet ---------- */
 let vtBusy = false, vtLang = "fr";
