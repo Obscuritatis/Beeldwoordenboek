@@ -7,7 +7,7 @@
 :root{
   --bg:#f3f5f7; --surface:#ffffff; --surface-2:#e8ecf0; --ink:#17212b; --muted:#5a6876; --line:#d3dae1;
   --accent:#1f4e79; --accent-ink:#ffffff; --focus:#e0a100;
-  --fire:#c8202f; --exit:#00804a; --care:#0e7470; --daily:#b9862a; --maint:#6a4c9c; --prac:#2f7d9a; --kitchen:#c8642b; --other:#56606b;
+  --fire:#c8202f; --exit:#00804a; --care:#0e7470; --daily:#b9862a; --maint:#6a4c9c; --prac:#2f7d9a; --kitchen:#c8642b; --dict:#3f6e8f; --other:#56606b;
   --font-display:"Lexend","Segoe UI",system-ui,sans-serif;
   --font-body:"Atkinson Hyperlegible","Segoe UI",system-ui,-apple-system,sans-serif;
   --r:14px;
@@ -317,6 +317,7 @@ html body .vt-out .btn svg{width:18px;height:18px}
 html body .vt-via{margin:-6px 0 10px;color:var(--muted);font-size:.78rem}
 html body .vt-note{margin:4px 0 0;color:var(--muted);font-size:.82rem;line-height:1.45}
 html body .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.card .pic .wtile,#v-pic .wtile{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;text-align:center;background:color-mix(in srgb,var(--dict) 12%,#fff);border-radius:inherit}.wtile b{font:700 clamp(1.1rem,13cqi,2.6rem)/1.1 var(--font-display);color:var(--dict);overflow-wrap:anywhere;hyphens:auto}.wtile small{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}#v-pic{position:relative}
 .badge.soort{background:var(--rood-zacht);color:var(--rood);border-color:transparent;z-index:1}
 .v-tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .soort-tag{display:inline-block;background:var(--rood-zacht);color:var(--rood);font:700 .8rem var(--font-display);padding:4px 10px;border-radius:99px;white-space:pre-line}
@@ -351,6 +352,7 @@ html body .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0
 .oe-kind{margin:0;font:700 .75rem var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--rood)}
 .oe-kind .oe-tr{text-transform:none;letter-spacing:0}
 .oe-q{margin:0;font:700 1.2rem var(--font-display);text-wrap:balance}
+.oe-betq{display:flex;align-items:center;justify-content:center;gap:12px;padding:18px 0 4px}.oe-betq .oe-q{font-size:1.8rem;color:var(--dict)}
 .oe-pic{width:100%;max-width:220px;aspect-ratio:1;margin:0 auto;border-radius:12px;overflow:hidden;background:#fff}
 .oe-pic img{width:100%;height:100%;object-fit:contain;display:block}
 .oe-gap{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--rood);text-align:center;color:var(--rood)}
@@ -657,6 +659,7 @@ const THEMES = [
   { id: "brand", name: "Brand en veiligheid", c: "var(--fire)" },
   { id: "onderhoud", name: "Onderhoud", c: "var(--maint)" },
   { id: "zorg", name: "Zorg", c: "var(--care)" },
+  { id: "woordenboek", name: "Woordenboek", c: "var(--dict)" }, // woorden zonder foto (verbindingswoorden, voornaamwoorden …)
   { id: "overig", name: "Overig", c: "var(--other)", hidden: true }, // alleen nog als terugval voor oude woorden
 ];
 const themeOf = (id) => THEMES.find((t) => t.id === id) || THEMES.find((t) => t.id === "overig");
@@ -982,6 +985,7 @@ function allWords() {
 function picHtml(rec) {
   if (rec.starter) return PICTOS[rec.word] || "";
   const u = store.imageUrl(rec);
+  if (!u && posOf(rec)) return `<div class="wtile"><b lang="nl">${esc(rec.word)}</b><small>${esc(POS[rec.pos].nl)}</small></div>`;
   return u ? `<img src="${esc(u)}" alt="" loading="lazy">` : `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="var(--surface-2)"/><text x="50" y="58" text-anchor="middle" font-size="30" fill="var(--muted)">?</text></svg>`;
 }
 function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -1085,9 +1089,9 @@ function openView(i) {
   $("v-edit").hidden = !store.canWrite;
   $("v-edit").textContent = r.starter ? "Verwijderen" : "Bewerken";
   $("v-hide-confirm").hidden = true;
-  { const s = soortOf(r); $("v-soort").hidden = !!r.starter || s === "woord"; $("v-soort").textContent = flat(both(SOORT[s].nl, SOORT[s][helpLang])); }
+  { const s = soortOf(r), ps = posOf(r); $("v-soort").hidden = !!r.starter || (s === "woord" && !ps); $("v-soort").textContent = ps ? flat(both(POS[ps].nl, POS[ps][helpLang])) : flat(both(SOORT[s].nl, SOORT[s][helpLang])); }
   { const tip = oeWordTip(r); $("v-tip").innerHTML = tip ? bi(tip) : ""; $("v-tip").hidden = !tip;
-    $("v-oef").hidden = !(oeHasPic(r) && oeItems([r]).length); }
+    $("v-oef").hidden = !(oeOk(r) && oeItems([r]).length); }
   $("v-prev").disabled = i <= 0; $("v-next").disabled = i >= list.length - 1;
   $("view").hidden = false; document.body.style.overflow = "hidden";
 }
@@ -1110,7 +1114,7 @@ function closeOverlay(id) { $(id).hidden = true; if ($("view").hidden && $("quiz
 /* ---------- interface in de gekozen taal (de woorden zelf blijven Nederlands) ---------- */
 const UI = {
   nl: { sub: "Kijk, lees en luister", search: "Zoek een woord", settings: "Instellingen voor de stem", themes: "Thema's", all: "Alles",
-    th: { praktisch: "Praktisch", alledaags: "Alledaags", keuken: "Keuken", brand: "Brand en veiligheid", onderhoud: "Onderhoud", zorg: "Zorg", overig: "Overig", fav: "Favorieten" },
+    th: { praktisch: "Praktisch", alledaags: "Alledaags", keuken: "Keuken", brand: "Brand en veiligheid", onderhoud: "Onderhoud", zorg: "Zorg", woordenboek: "Woordenboek", overig: "Overig", fav: "Favorieten" },
     tapCard: "Tik op een kaart om het woord te horen.", noFav: "Nog geen favorieten. Tik op het hartje bij een woord om het hier te bewaren.", notFound: (q) => `Geen woord gevonden voor “${q}”.`, emptyTheme: "Nog geen woorden in dit thema.",
     example: "Voorbeeld", video: "Filmpje", listenTo: (w) => `Luister naar ${w}`, favAdd: "Zet bij favorieten", favRemove: "Verwijder uit favorieten", favAdded: "Bij favorieten gezet", favRemoved: "Uit favorieten gehaald",
     back: "Terug", listen: "Luister", slow: "Langzaam", sentence: "Zin", prev: "Vorige", next: "Volgende",
@@ -1123,7 +1127,7 @@ const UI = {
     stepsIos: [`Zet het volume hoger en controleer dat de stille modus uit staat.`, `Op iPhone: Instellingen, Toegankelijkheid, Gesproken materiaal, Stemmen, en download een Nederlandse stem.`],
     stop: "Stoppen", ask: "Wat hoort bij de foto?", good: "Goed zo!", wrong: "Jammer. Het juiste woord is groen.", score: (a, b) => `${a} van ${b} juist`, need3: "Voor de quiz zijn minstens drie woorden nodig." },
   fr: { sub: "Regarde, lis et écoute", search: "Cherche un mot", settings: "Réglages de la voix", themes: "Thèmes", all: "Tout",
-    th: { praktisch: "Pratique", alledaags: "Quotidien", keuken: "Cuisine", brand: "Incendie et sécurité", onderhoud: "Entretien", zorg: "Soins", overig: "Autre", fav: "Favoris" },
+    th: { praktisch: "Pratique", alledaags: "Quotidien", keuken: "Cuisine", brand: "Incendie et sécurité", onderhoud: "Entretien", zorg: "Soins", woordenboek: "Dictionnaire", overig: "Autre", fav: "Favoris" },
     tapCard: "Touche une carte pour entendre le mot en néerlandais.", noFav: "Pas encore de favoris. Touche le cœur d'un mot pour le garder ici.", notFound: (q) => `Aucun mot trouvé pour « ${q} ».`, emptyTheme: "Pas encore de mots dans ce thème.",
     example: "Exemple", video: "Vidéo", listenTo: (w) => `Écouter ${w}`, favAdd: "Ajouter aux favoris", favRemove: "Retirer des favoris", favAdded: "Ajouté aux favoris", favRemoved: "Retiré des favoris",
     back: "Retour", listen: "Écouter", slow: "Lentement", sentence: "Phrase", prev: "Précédent", next: "Suivant",
@@ -1136,7 +1140,7 @@ const UI = {
     stepsIos: [`Monte le volume et vérifie que le mode silencieux est désactivé.`, `Sur iPhone : Réglages, Accessibilité, Contenu énoncé, Voix, puis télécharge une voix néerlandaise.`],
     stop: "Arrêter", ask: "Qu'est-ce qui correspond à la photo ?", good: "Bravo !", wrong: "Dommage. Le bon mot est en vert.", score: (a, b) => `${a} sur ${b} correct${a > 1 ? "s" : ""}`, need3: "Il faut au moins trois mots pour le quiz." },
   en: { sub: "Look, read and listen", search: "Search for a word", settings: "Voice settings", themes: "Themes", all: "All",
-    th: { praktisch: "Practical", alledaags: "Everyday", keuken: "Kitchen", brand: "Fire and safety", onderhoud: "Maintenance", zorg: "Care", overig: "Other", fav: "Favourites" },
+    th: { praktisch: "Practical", alledaags: "Everyday", keuken: "Kitchen", brand: "Fire and safety", onderhoud: "Maintenance", zorg: "Care", woordenboek: "Dictionary", overig: "Other", fav: "Favourites" },
     tapCard: "Tap a card to hear the word in Dutch.", noFav: "No favourites yet. Tap the heart on a word to keep it here.", notFound: (q) => `No word found for “${q}”.`, emptyTheme: "No words in this theme yet.",
     example: "Example", video: "Video", listenTo: (w) => `Listen to ${w}`, favAdd: "Add to favourites", favRemove: "Remove from favourites", favAdded: "Added to favourites", favRemoved: "Removed from favourites",
     back: "Back", listen: "Listen", slow: "Slowly", sentence: "Sentence", prev: "Previous", next: "Next",
@@ -1209,6 +1213,15 @@ $("q-close").onclick = () => { stopAudio(); synth && synth.cancel(); closeOverla
 /* ---------- soort: woord, handeling of gevoel ---------- */
 const SOORT = { woord: { nl: "Woord", fr: "Mot", en: "Word" }, handeling: { nl: "Handeling", fr: "Action", en: "Action" }, gevoel: { nl: "Gevoel", fr: "Ressenti", en: "Feeling" } };
 const soortOf = (r) => (r && SOORT[r.soort] ? r.soort : "woord");
+// Woordsoort voor het thema Woordenboek (veld pos).
+const POS = {
+  vw: { nl: "Verbindingswoord", fr: "Mot de liaison", en: "Linking word" }, bw: { nl: "Bijwoord", fr: "Adverbe", en: "Adverb" },
+  vrw: { nl: "Vraagwoord", fr: "Mot interrogatif", en: "Question word" }, vnw: { nl: "Voornaamwoord", fr: "Pronom", en: "Pronoun" },
+  vz: { nl: "Voorzetsel", fr: "Préposition", en: "Preposition" }, tw: { nl: "Telwoord", fr: "Nombre", en: "Number" },
+  hv: { nl: "Hoeveelheid", fr: "Quantité", en: "Quantity" }, bn: { nl: "Bijvoeglijk naamwoord", fr: "Adjectif", en: "Adjective" },
+  ww: { nl: "Werkwoord", fr: "Verbe", en: "Verb" }, zn: { nl: "Zelfstandig naamwoord", fr: "Nom", en: "Noun" }, uit: { nl: "Uitdrukking", fr: "Expression", en: "Phrase" },
+};
+const posOf = (r) => (r && POS[r.pos] ? r.pos : "");
 /* ---------- oefenen: oefeningen en grammaticales ---------- */
 // Oefeningen worden gemaakt uit de woorden zelf (lidwoord, voorbeeldzin). Extra oefeningen met uitleg staan per woord in het veld "oef".
 const L3 = (nl, fr, en) => ({ nl, fr, en });
@@ -1226,9 +1239,13 @@ const OE_T = {
   mv: { lv: 1, name: L3("Eén of meer?", "Un ou plusieurs ?", "One or more?"), d: L3("Kies het juiste meervoud.", "Choisis le bon pluriel.", "Choose the right plural.") },
   bn: { lv: 2, name: L3("Hoe is het?", "Comment est-ce ?", "What is it like?"), d: L3("Kies de juiste vorm van het bijvoeglijk naamwoord.", "Choisis la bonne forme de l'adjectif.", "Choose the right form of the adjective.") },
   tijden: { lv: 2, name: L3("Werkwoordstijden", "Les temps du verbe", "Verb tenses"), d: L3("Nu, vroeger of later: kies de juiste vorm.", "Maintenant, avant ou plus tard : choisis la bonne forme.", "Now, before or later: choose the right form.") },
+  bet: { lv: 1, name: L3("Wat betekent het?", "Que veut dire ce mot ?", "What does it mean?"), d: L3("Kies de juiste vertaling. Woorden uit het Woordenboek.", "Choisis la bonne traduction. Mots du Dictionnaire.", "Choose the right translation. Words from the Dictionary.") },
+  wb: { lv: 1, name: L3("Welk woordje past?", "Quel petit mot convient ?", "Which little word fits?"), d: L3("Kies het woord dat in de zin past. Woorden uit het Woordenboek.", "Choisis le mot qui va dans la phrase. Mots du Dictionnaire.", "Choose the word that fits in the sentence. Words from the Dictionary.") },
   tijd: { lv: 1, name: L3("Hoe laat?", "Quelle heure ?", "What time?"), d: L3("Lees de klok en kies om, op of in.", "Lis l'heure et choisis om, op ou in.", "Read the clock and choose om, op or in.") },
 };
 const OE_G = {
+  bet: L3("Woorden zoals maar, omdat, hier en straks kan je niet tekenen. Leer ze samen met een voorbeeldzin. Luister naar het woord en kies wat het betekent.", "Des mots comme maar, omdat, hier et straks ne se dessinent pas. Apprends-les avec une phrase d'exemple. Écoute le mot et choisis ce qu'il veut dire.", "Words like maar, omdat, hier and straks cannot be drawn. Learn them with an example sentence. Listen to the word and choose what it means."),
+  wb: L3("Lees de hele zin. Kijk welk soort woord ontbreekt: een verbindingswoord (maar, omdat), een woord voor tijd of plaats (straks, hier), een voorzetsel (op, naast) of een voornaamwoord (hem, u). Maar één woord past.", "Lis toute la phrase. Regarde quelle sorte de mot manque : un mot de liaison (maar, omdat), un mot de temps ou de lieu (straks, hier), une préposition (op, naast) ou un pronom (hem, u). Un seul mot convient.", "Read the whole sentence. See what kind of word is missing: a linking word (maar, omdat), a word for time or place (straks, hier), a preposition (op, naast) or a pronoun (hem, u). Only one word fits."),
   bn: L3("Na is, wordt of blijft: geen -e (de handdoek is nat). Vóór het woord: -e (de natte handdoek). Geen -e bij een het-woord met een, geen of zonder lidwoord (een warm bad, warm water). Woorden op -en krijgen nooit -e (de open deur). Vergelijken: + er (groter), het meest: + st (grootst).", "Après is, wordt ou blijft : pas de -e (de handdoek is nat). Devant le mot : -e (de natte handdoek). Pas de -e avec un mot en het précédé de een, geen ou sans article (een warm bad, warm water). Les mots en -en ne prennent jamais de -e (de open deur). Comparer : + er (groter), le plus : + st (grootst).", "After is, wordt or blijft: no -e (de handdoek is nat). Before the word: -e (de natte handdoek). No -e with a het-word after een, geen or without an article (een warm bad, warm water). Words ending in -en never get -e (de open deur). Comparing: + er (groter), most: + st (grootst)."),
   tijden: L3("Kijk eerst wanneer het gebeurt: nu, vroeger of later. Woorden zoals gisteren, vroeger, morgen en straks helpen je. Zoek dan wie het doet: één persoon of meer personen. Bij jij na het werkwoord valt de t weg, bij u niet. Zou krijgt nooit een t.", "Regarde d'abord quand cela se passe : maintenant, avant ou plus tard. Des mots comme gisteren (hier), vroeger (autrefois), morgen (demain) et straks (tout à l'heure) t'aident. Regarde ensuite le sujet : singulier ou pluriel. Avec jij après le verbe, le t tombe, mais pas avec u. Zou ne prend jamais de t.", "First look at when it happens: now, in the past or later. Words like gisteren (yesterday), vroeger (in the past), morgen (tomorrow) and straks (later) help you. Then look at the subject: singular or plural. With jij after the verb the t drops, but not with u. Zou never gets a t."),
   ng: L3("Geen gebruik je vóór een zelfstandig naamwoord met een of zonder lidwoord (geen handdoek, geen dorst). In alle andere gevallen gebruik je niet: bij een werkwoord, een bijvoeglijk naamwoord of een woord met de of het (niet moe, de lift niet).", "On utilise geen devant un nom avec een (un) ou sans article (geen handdoek, geen dorst). Dans tous les autres cas, on utilise niet : avec un verbe, un adjectif ou un mot avec de ou het (niet moe, de lift niet).", "You use geen before a noun with een (a) or without an article (geen handdoek, geen dorst). In all other cases you use niet: with a verb, an adjective or a word with de or het (niet moe, de lift niet)."),
@@ -1248,6 +1265,7 @@ const OE_UI = {
   quiz: L3("Quiz", "Quiz", "Quiz"), quizD: L3("Wat hoort bij de foto?", "Qu'est-ce qui correspond à la photo ?", "What goes with the photo?"),
   ex: L3("Oefeningen", "Exercices", "Exercises"), mix: L3("Alles door elkaar", "Tout mélangé", "All mixed"), mixD: L3("10 vragen", "10 questions", "10 questions"),
   gram: L3("Grammatica", "Grammaire", "Grammar"), gramD: L3("Korte lessen over het maken van zinnen.", "Courtes leçons pour faire des phrases.", "Short lessons on making sentences."),
+  betQ: L3("Wat betekent dit woord?", "Que veut dire ce mot ?", "What does this word mean?"),
   none: L3("Nog geen oefeningen in dit thema.", "Pas encore d'exercices dans ce thème.", "No exercises in this theme yet."),
   q: (a, b) => L3(`Vraag ${a} van ${b}`, `Question ${a} sur ${b}`, `Question ${a} of ${b}`),
   right: (a) => L3(`${a} juist`, `${a} correct${a > 1 ? "s" : ""}`, `${a} correct`),
@@ -1609,7 +1627,9 @@ const oeLvOf = (it) => it.t === "zin" ? (it.s.split(" ").length <= 5 ? 1 : 2) : 
 const oeLvOk = (it) => oeLvl === "all" || oeLvOf(it) === +oeLvl;
 const oeHasPic = (r) => !r.starter && !!store.imageUrl(r);
 const oeById = (id) => userWords.find((r) => r.id === id);
-const oePool = () => userWords.filter((r) => oeHasPic(r) && (oeTheme === "all" || r.theme === oeTheme));
+// Woorden zonder foto oefen je ook, als ze een woordsoort hebben (thema Woordenboek).
+const oeOk = (r) => oeHasPic(r) || (!r.starter && !!posOf(r));
+const oePool = () => userWords.filter((r) => oeOk(r) && (oeTheme === "all" || r.theme === oeTheme));
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 function oeLwX(r) {
   const w = r.word, W = w.charAt(0).toUpperCase() + w.slice(1);
@@ -1741,12 +1761,37 @@ const OE_BN = [
   { s: "Dit is de ___ koffie van de dag.", ans: "beste", opts: ["beste", "goedste", "bestere"], img: "wmuxszpb0a2zh", x: L3("Goed is onregelmatig: goed, beter, best. Vóór het woord: beste.", "Goed (bon) est irrégulier : goed, beter, best. Devant le mot : beste.", "Goed (good) is irregular: goed, beter, best. Before the word: beste.") },
 ].map((o) => ({ ...o, t: "bn" }));
 const oeDtItems = () => OE_DT.concat(OE_EX, OE_TT, OE_BN).map((o) => ({ ...o, r: o.img ? oeById(o.img) || null : null }));
+// Woordenboek: vertaling kiezen. Foute keuzes hebben geen enkel vertaalwoord gemeen met het juiste woord (dus nooit twee keer "quand").
+const OE_STOP = new Set("le la les l de du des d un une et ou à a an the to of in on for with word mot en het".split(" "));
+const oeTok = (r) => new Set(((r.wordFr || "") + " " + (r.wordEn || "")).toLowerCase().split(/[^\p{L}]+/u).filter((w) => w.length > 1 && !OE_STOP.has(w)));
+function oeBet(r) {
+  if (!r.wordFr && !r.wordEn) return null;
+  const mine = oeTok(r);
+  const pool = userWords.filter((x) => posOf(x) && x.id !== r.id && x.word !== r.word && (x.wordFr || x.wordEn) && ![...oeTok(x)].some((w) => mine.has(w)));
+  const same = shuffle(pool.filter((x) => x.group && x.group === r.group)), rest = shuffle(pool.filter((x) => !(x.group && x.group === r.group)));
+  const opts = same.slice(0, 1).concat(rest).slice(0, 2);
+  return opts.length < 2 ? null : { t: "bet", r, opts: [r.id, ...opts.map((x) => x.id)] };
+}
+// Woordenboek: welk woordje past in de zin? Foute keuzes komen uit een heel andere woordsoort, zodat er maar één past.
+// Nooit als foute keuze: bijwoorden, bijvoeglijke naamwoorden, werkwoorden en getallen (die passen bijna overal), bezittelijke woorden (mijn, uw …), dagen en woorden met twee betekenissen (dat, zijn …). Op het einde van de zin ook geen voorzetsel, vraagwoord of zelfstandig naamwoord.
+const OE_FAM = { bw: "a", bn: "a", tw: "b", hv: "b", vnw: "c", zn: "d", vw: "e", vz: "f", vrw: "g", ww: "h" };
+const OE_NOFOUT = /^(Mijn, uw|Iemand, iets|Dagen)/;
+function oeWb(r) {
+  const p = posOf(r); if (!p || p === "uit") return null;
+  const g = oeGap(r); if (!g) return null;
+  const atEnd = /___[.?!]?$/.test(g), cap = g.startsWith("___");
+  const pool = userWords.filter((x) => { const q = posOf(x); return q && x.id !== r.id && x.word.toLowerCase() !== r.word.toLowerCase() && !x.word.includes(" ") && ["vnw", "vw", "vz", "vrw", "zn"].includes(q) && OE_FAM[q] !== OE_FAM[p] && !(x.group && x.group === r.group) && !OE_NOFOUT.test(x.group || "") && !/^(u|dat|die|zijn|haar|fout|dag|voor|na|tijd)$/i.test(x.word) && !(atEnd && (q === "vz" || q === "vrw" || q === "zn")); });
+  const pick = shuffle(pool).slice(0, 2); if (pick.length < 2) return null;
+  const C = (w) => (cap ? w.charAt(0).toUpperCase() + w.slice(1) : w);
+  return { t: "wb", r, s: g, ans: C(r.word), opts: [C(r.word), ...pick.map((x) => C(x.word))] };
+}
 function oeItems(words) {
   const out = [];
   for (const r of words) {
     const hand = Array.isArray(r.oef) ? r.oef : [];
     if ((r.article === "de" || r.article === "het") && soortOf(r) === "woord") { const h = hand.find((o) => o.t === "lw"); out.push({ t: "lw", r, x: h && h.x ? h.x : oeLwX(r) }); }
-    const hv = hand.filter((o) => o.t === "vul"); if (hv.length) hv.forEach((o) => out.push({ t: "vul", r, s: o.s, x: o.x })); else { const g = oeGap(r); if (g) out.push({ t: "vul", r, s: g }); }
+    if (posOf(r)) { const b = oeBet(r); if (b) out.push(b); const w = hand.find((o) => o.t === "wb"); if (w) out.push({ t: "wb", r, s: w.s, ans: w.ans, opts: w.opts, x: w.x }); else { const g = oeWb(r); if (g) out.push(g); } }
+    const hv = hand.filter((o) => o.t === "vul"); if (!oeHasPic(r)) {} else if (hv.length) hv.forEach((o) => out.push({ t: "vul", r, s: o.s, x: o.x })); else { const g = oeGap(r); if (g) out.push({ t: "vul", r, s: g }); }
     const hz = hand.filter((o) => o.t === "zin"); if (hz.length) hz.forEach((o) => out.push({ t: "zin", r, s: o.s, x: o.x })); else if (oeZinOk(r.sentence)) out.push({ t: "zin", r, s: r.sentence });
     hand.filter((o) => o.t === "ww" && o.s && o.ans).forEach((o) => out.push({ t: "ww", r, s: o.s, ans: o.ans, opts: o.opts || [o.ans], x: o.x }));
   }
@@ -1760,7 +1805,7 @@ function oeSet(html, back) { oeBack = back || null; $("oe-back").hidden = !back;
 function oeHub() {
   oeRedo = oeHub;
   oeRun = null;
-  const themes = THEMES.filter((x) => !x.hidden && userWords.some((r) => r.theme === x.id && oeHasPic(r)));
+  const themes = THEMES.filter((x) => !x.hidden && userWords.some((r) => r.theme === x.id && oeOk(r)));
   if (oeTheme !== "all" && !themes.some((x) => x.id === oeTheme)) oeTheme = "all";
   const items = oeItems(oePool()).concat(oeDtItems()).filter(oeLvOk), n = (t) => items.filter((i) => i.t === t).length, all = oeLvl === "all";
   const lesIdx = OE_LES.map((l, i) => i).filter((i) => all || OE_LES[i].lv === +oeLvl);
@@ -1805,10 +1850,13 @@ function oeShow() {
     const words = it.s.replace(/[.?!]$/, "").split(" "); let sh = words.slice(), k = 0;
     do { shuffle(sh); } while (sh.join(" ") === words.join(" ") && ++k < 20);
     const marks = /!$/.test(it.s) ? [".", "?", "!"] : [".", "?"];
-    h += `<div class="oe-pic">${img(r)}</div><p class="oe-q">${bi(OE_UI.make)}</p><div class="oe-line" id="oe-line" data-hint="${esc(flat(both(OE_UI.tapHint.nl, OE_UI.tapHint[helpLang])))}"></div>
+    h += `${oeHasPic(r) ? `<div class="oe-pic">${img(r)}</div>` : ""}<p class="oe-q">${bi(OE_UI.make)}</p><div class="oe-line" id="oe-line" data-hint="${esc(flat(both(OE_UI.tapHint.nl, OE_UI.tapHint[helpLang])))}"></div>
       <div class="oe-pool" id="oe-pool">${sh.map((w) => `<button class="oe-w">${esc(w)}</button>`).join("")}${marks.map((m) => `<button class="oe-w oe-p">${m}</button>`).join("")}</div><button class="btn primary huge" id="oe-check" disabled>${esc(OE_UI.check.nl)}</button>`;
   } else if (it.t === "lw") {
-    h += `<div class="oe-pic">${img(r)}</div><p class="oe-q"><span class="oe-gap">…</span> ${esc(r.word)}</p><div class="oe-opts two">${["de", "het"].map((o) => `<button class="oe-opt" data-v="${o}">${o}</button>`).join("")}</div>`;
+    h += `${oeHasPic(r) ? `<div class="oe-pic">${img(r)}</div>` : ""}<p class="oe-q"><span class="oe-gap">…</span> ${esc(r.word)}</p><div class="oe-opts two">${["de", "het"].map((o) => `<button class="oe-opt" data-v="${o}">${o}</button>`).join("")}</div>`;
+  } else if (it.t === "bet") {
+    const lab = (x) => (helpLang === "nl" ? [x.wordFr, x.wordEn].filter(Boolean).join(" · ") : trWord(x, helpLang) || [x.wordFr, x.wordEn].filter(Boolean).join(" · "));
+    h += `<div class="oe-betq"><p class="oe-q" lang="nl">${esc(spoken(r))}</p><button class="oe-listen" id="oe-bet-say" aria-label="${esc(t("listen"))}">${OE_SPK}</button></div><p class="oe-muted">${bi(OE_UI.betQ)}</p><div class="oe-opts">${shuffle(it.opts.slice()).map((id) => oeById(id)).filter(Boolean).map((x) => `<button class="oe-opt" data-v="${esc(x.id)}">${esc(lab(x))}</button>`).join("")}</div>`;
   } else if (it.t === "vul") {
     const rImg = store.imageUrl(r), pool = userWords.filter((x) => oeHasPic(x) && x.id !== r.id && x.word !== r.word && store.imageUrl(x) !== rImg);
     const ok = pool.filter((x) => oeKind(x) !== oeKind(r) && oeKind(x) !== "-" && !(r.group && x.group === r.group) && oeGap(x) !== it.s && it.s.replace("___", x.word) !== x.sentence);
@@ -1820,6 +1868,7 @@ function oeShow() {
   }
   oeSet(h + `</section>`, () => run.back());
   run.done = false;
+  const bs = $("oe-bet-say"); if (bs) { bs.onclick = () => speak(spoken(r), false, "nl"); if (!run.silent) speak(spoken(r), false, "nl"); }
   const tl = $("oe-toles"); if (tl) tl.onclick = () => oeLesson(oeLesOf(it), () => oeShow());
   if (it.t === "zin") {
     const line = $("oe-line"), pool = $("oe-pool"), chk = $("oe-check");
@@ -1830,8 +1879,8 @@ function oeShow() {
     $("oe-card").querySelectorAll(".oe-opt").forEach((b) => (b.onclick = () => {
       if (run.done) return;
       run.pick = b.dataset.v;
-      const right = it.t === "lw" ? r.article : it.t === "vul" ? r.id : it.ans;
-      const full = it.t === "lw" ? `${r.article} ${r.word}` : it.t === "vul" ? it.s.replace("___", r.word) : it.s.replace("___", it.ans);
+      const right = it.t === "lw" ? r.article : it.t === "vul" || it.t === "bet" ? r.id : it.ans;
+      const full = it.t === "lw" ? `${r.article} ${r.word}` : it.t === "vul" ? it.s.replace("___", r.word) : it.t === "bet" ? r.sentence || spoken(r) : it.s.replace("___", it.ans);
       $("oe-card").querySelectorAll(".oe-opt").forEach((o) => { o.disabled = true; if (o.dataset.v === right) o.classList.add("ok"); else if (o === b) o.classList.add("bad"); });
       oeAnswer(b.dataset.v === right, full);
     }));
@@ -1844,6 +1893,7 @@ function oeAnswer(ok, full) {
   fb.innerHTML = `<p>${bi(ok ? OE_UI.good : OE_UI.almost)}<span class="oe-say">${esc(full)}</span></p><button class="oe-listen" aria-label="${esc(t("listen"))}">${OE_SPK}</button>`;
   fb.querySelector(".oe-listen").onclick = () => speak(full, false, "nl");
   const why = document.createElement("div"); why.className = "oe-why";
+  if (!it.x && (it.t === "bet" || it.t === "wb")) { const r = it.r; it.x = L3(`${spoken(r)} = ${[r.wordFr, r.wordEn].filter(Boolean).join(" · ")}. ${POS[r.pos] ? POS[r.pos].nl : ""}.`, `${spoken(r)} = ${r.wordFr || ""} (${POS[r.pos] ? POS[r.pos].fr.toLowerCase() : ""}). ${r.sentenceFr || ""}`, `${spoken(r)} = ${r.wordEn || ""} (${POS[r.pos] ? POS[r.pos].en.toLowerCase() : ""}). ${r.sentenceEn || ""}`); }
   const zk = it.t === "zin" && OE_ZK[oeZinKind(it.s, it)];
   const main = it.x || (zk ? null : OE_G[it.t]);
   why.innerHTML = `<p class="oe-lbl">${bi(it.x ? OE_UI.why : OE_UI.rule)}</p>${zk ? `<p>${bi(zk)}</p>` : ""}${main ? `<p>${bi(main)}</p>` : ""}`;
@@ -2144,7 +2194,7 @@ $("e-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const word = $("e-word").value.trim().replace(/\s+/g, " ");
   if (!word) { showErr("Vul het woord in."); $("e-word").focus(); return; }
-  if (!newImg && !(editRec && (editRec.imageId || editRec.imageData))) { showErr("Kies eerst een foto of pictogram."); return; }
+  if (!newImg && !(editRec && (editRec.imageId || editRec.imageData)) && $("e-theme").value !== "woordenboek") { showErr("Kies eerst een foto of pictogram."); return; }
   const art = document.querySelector('input[name=art]:checked').value;
   const id = editRec ? editRec.id : "w" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const rec = { ...(editRec || {}), id, word, article: art, theme: $("e-theme").value, group: $("e-group").value.trim().replace(/\s+/g, " "), sentence: $("e-sentence").value.trim(), wordFr: $("e-word-fr").value.trim(), sentenceFr: $("e-sentence-fr").value.trim(), wordEn: $("e-word-en").value.trim(), sentenceEn: $("e-sentence-en").value.trim(), createdAt: editRec ? editRec.createdAt : Date.now(), hasAudio: hasAudioNow(), hasVideo: hasVideoNow(), soort: document.querySelector('input[name=soort]:checked').value };
