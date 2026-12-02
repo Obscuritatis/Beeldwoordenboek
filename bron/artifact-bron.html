@@ -148,7 +148,8 @@ label.f .hint{font-weight:400;color:var(--muted);font-size:.85rem}
 .lg-btns{display:flex;gap:8px;flex-wrap:wrap}.lg-btns .btn{flex:1}
 .lg-test{border:2px dashed var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .lg-test p{margin:0;font-size:.9rem}
-#login-screen{display:flex;align-items:center;justify-content:center}
+#login-screen{display:flex;align-items:center;justify-content:center;z-index:100}
+html[data-site="1"]:not(.lg-ok) body > *:not(#login-screen):not(#toast){visibility:hidden}
 #login-screen[hidden]{display:none}
 .ls-box{max-width:380px;width:100%;margin:auto;background:var(--surface);border-radius:18px;padding:24px 20px;display:flex;flex-direction:column;gap:14px;text-align:center;box-shadow:0 4px 24px rgba(0,0,0,.08)}
 .ls-box h2{margin:0;color:var(--rood)}
@@ -616,7 +617,10 @@ html body .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0
 <section lang="nl" class="overlay" id="logins" hidden aria-modal="true" role="dialog" aria-labelledby="lg-title">
   <div class="inner">
     <div class="bar"><h2 id="lg-title">Logins</h2><button class="btn" id="lg-close">Klaar</button></div>
-    <p class="notice" style="margin:0"><b>Testversie.</b> Op de website verandert nog niets. Hier zie je hoe het beheer en het inlogscherm zouden werken.</p>
+    <div class="audio-box">
+      <label class="toggle"><input type="checkbox" id="lg-on"> <b>Login verplicht op de website</b></label>
+      <p id="lg-on-info"></p>
+    </div>
     <div class="audio-box">
       <strong>Nieuwe login</strong>
       <label class="f"><span>Naam of omschrijving (optioneel, alleen zichtbaar in de beheer-app)</span><input id="lg-name" maxlength="40" placeholder="bv. Katrien L. of Keuken 1"></label>
@@ -636,7 +640,7 @@ html body .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0
 
 <section lang="nl" class="overlay" id="login-screen" hidden aria-modal="true" role="dialog" aria-labelledby="ls-title">
   <form class="ls-box" id="ls-form" autocomplete="off">
-    <span class="ls-test">Test</span>
+    <span class="ls-test" id="ls-test">Test</span>
     <h2 id="ls-title">Beeldwoordenboek</h2>
     <p>Geef je logincode in.<span class="ls-tr" lang="fr">Entrez votre code de connexion.</span><span class="ls-tr" lang="en">Enter your login code.</span></p>
     <input id="ls-code" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" aria-label="Logincode" maxlength="12">
@@ -893,6 +897,8 @@ const localStore = (() => {
     async saveContacts(c) { prefs.set("contacts", c); setContacts(c); },
     async saveGroups(g) { prefs.set("groups", g); setGroups(g); },
     subscribeLogins(cb) { this._lg = cb; cb(prefs.get("logins", [])); },
+    subscribeLoginOn(cb) { cb(!!prefs.get("loginOn", false)); },
+    async saveLoginOn(v) { prefs.set("loginOn", !!v); },
     async saveLogin(r) { const l = prefs.get("logins", []).filter((x) => x.id !== r.id).concat([r]); prefs.set("logins", l); this._lg && this._lg(l); },
     async removeLogin(id) { const l = prefs.get("logins", []).filter((x) => x.id !== id); prefs.set("logins", l); this._lg && this._lg(l); },
     imageUrl: (rec) => rec.imageData || "",
@@ -940,6 +946,8 @@ function cloudStore(db, assets, canWrite) {
     async saveHidden(ids) { await db.doc("settings/app").set({ hiddenStarters: ids, groups, contacts }); },
     async saveGroups(g) { await db.doc("settings/app").set({ hiddenStarters: [...hiddenStarters], groups: g, contacts }); },
     async saveContacts(c) { await db.doc("settings/app").set({ hiddenStarters: [...hiddenStarters], groups, contacts: c }); setContacts(c); },
+    subscribeLoginOn(cb) { db.doc("settings/login").onSnapshot((s) => cb(!!(s.exists && s.data().on)), () => cb(false)); },
+    async saveLoginOn(v) { await db.doc("settings/login").set({ on: !!v }); },
     subscribeLogins(cb) { db.collection("logins").onSnapshot((snap) => cb(snap.docs.map((d) => ({ id: d.id, ...d.data() }))), () => cb([])); },
     async saveLogin(r) { const { id, ...d } = r; await db.doc("logins/" + id).set(d); },
     async removeLogin(id) { await db.doc("logins/" + id).delete(); },
@@ -958,7 +966,7 @@ function cloudStore(db, assets, canWrite) {
 const siteStore = {
   mode: "site", canWrite: false,
   subscribe(cb) {
-    fetch("woorden.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => { setGroups(d.groups); setContacts(d.contacts); setHidden(d.hiddenStarters); cb(Array.isArray(d.words) ? d.words : []); }).catch(() => cb([]));
+    fetch("woorden.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => lgGate(d.auth, () => { setGroups(d.groups); setContacts(d.contacts); setHidden(d.hiddenStarters); cb(Array.isArray(d.words) ? d.words : []); })).catch(() => { document.documentElement.classList.add("lg-ok"); cb([]); });
   },
   imageUrl: (rec) => rec.image || "",
   videoUrl: (rec) => rec.video || "",
@@ -2351,7 +2359,8 @@ const LG_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // zonder 0/O en 1/I, die lij
 const lgNorm = (c) => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 const lgFmt = (c) => lgNorm(c).replace(/^(.{4})(.+)$/, "$1-$2");
 function lgNew() { const a = crypto.getRandomValues(new Uint8Array(8)); let c = ""; for (const b of a) c += LG_ABC[b % LG_ABC.length]; return c; }
-async function lgHash(c) { const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("bwb:" + lgNorm(c))); return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join(""); }
+// Op de website staan alleen versleutelde codes (PBKDF2, 100000 rondes). tools/sync_from_artifact.py rekent op dezelfde manier.
+async function lgHash(c) { const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(lgNorm(c)), "PBKDF2", false, ["deriveBits"]); const d = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode("bwb-login-v1"), iterations: 100000 }, k, 256); return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join(""); }
 const lgDate = (t) => (t ? new Date(t).toLocaleDateString("nl-BE", { day: "numeric", month: "long", year: "numeric" }) : "");
 let lgConfirm = null;
 function renderLogins() {
@@ -2371,9 +2380,17 @@ function lgSession() { try { return JSON.parse(localStorage.getItem("bwb-test-lo
 function lgSetSession(v) { try { v ? localStorage.setItem("bwb-test-login", JSON.stringify(v)) : localStorage.removeItem("bwb-test-login"); } catch (_) {} }
 function openLogins() {
   if (!loginsSub) { loginsSub = true; store.subscribeLogins((l) => { logins = l || []; if (!$("logins").hidden) renderLogins(); }); }
+  if (!loginOnSub && store.subscribeLoginOn) { loginOnSub = true; store.subscribeLoginOn((v) => { loginOn = v; renderLoginOn(); }); }
+  renderLoginOn();
   lgConfirm = null; $("logins").hidden = false; document.body.style.overflow = "hidden"; renderLogins();
 }
 $("s-logins-open").onclick = openLogins;
+let loginOn = false, loginOnSub = false;
+function renderLoginOn() {
+  $("lg-on").checked = loginOn;
+  $("lg-on-info").textContent = loginOn ? "Aan. Na de volgende publicatie vraagt de website een code. Zet je dit uit en laat je opnieuw publiceren, dan werkt de website weer zonder code." : "Uit. De website werkt zonder code. Zet dit aan en laat publiceren om de login te starten. Maak eerst de codes voor de medewerkers.";
+}
+$("lg-on").onchange = async (e) => { const v = e.target.checked; try { await store.saveLoginOn(v); loginOn = v; renderLoginOn(); toast(v ? "Login staat aan. Laat de woorden publiceren." : "Login staat uit. Laat de woorden publiceren."); } catch (_) { e.target.checked = loginOn; toast("Opslaan lukte niet"); } };
 $("lg-close").onclick = () => closeOverlay("logins");
 $("lg-add").onclick = async () => {
   let code; do code = lgNew(); while (logins.some((x) => x.code === code));
@@ -2393,26 +2410,47 @@ $("lg-reset").onclick = () => { lgSetSession(null); renderLogins(); toast("Test-
 async function lgCheck() {
   const ses = lgSession();
   if (ses) {
-    const hashes = await Promise.all(logins.filter((x) => x.active !== false).map((x) => lgHash(x.code)));
-    if (hashes.includes(ses.h)) { const who = logins.find((x) => x.id === ses.id); if (who) lgUse(who); toast(`Je bent nog aangemeld${who && who.name ? " als " + who.name : ""}. De app opent meteen.`); return; }
+    const who0 = logins.find((x) => x.id === ses.id && x.active !== false);
+    if (who0) { const who = who0; if (who) lgUse(who); toast(`Je bent nog aangemeld${who && who.name ? " als " + who.name : ""}. De app opent meteen.`); return; }
     lgSetSession(null); lgShow("Je code werkt niet meer. Vraag een nieuwe code aan je verantwoordelijke.");
     return;
   }
   lgShow("");
 }
 function lgUse(x) { const r = { ...x, uses: (x.uses || 0) + 1, lastUsed: Date.now() }; logins = logins.map((y) => (y.id === r.id ? r : y)); store.saveLogin(r).catch(() => {}); renderLogins(); }
-function lgShow(msg) { $("ls-code").value = ""; $("ls-msg").textContent = msg; $("login-screen").hidden = false; setTimeout(() => $("ls-code").focus(), 50); }
+function lgShow(msg) { $("ls-test").hidden = $("ls-cancel").hidden = lgSite; $("ls-code").value = ""; $("ls-msg").textContent = msg; $("login-screen").hidden = false; setTimeout(() => $("ls-code").focus(), 50); }
 $("lg-try").onclick = lgCheck;
+/* Website: login controleren voor de app opent. auth = { h: [versleutelde actieve codes] } uit woorden.json. */
+let lgSite = false, lgAuth = null, lgGo = null;
+function lgSiteKey() { try { return localStorage.getItem("bwb-login") || ""; } catch (_) { return ""; } }
+function lgOpen() { document.documentElement.classList.add("lg-ok"); $("login-screen").hidden = true; document.body.style.overflow = ""; const g = lgGo; lgGo = null; if (g) g(); }
+function lgGate(auth, go) {
+  if (!auth || !Array.isArray(auth.h)) { try { localStorage.removeItem("bwb-login"); } catch (_) {} lgGo = go; return lgOpen(); }
+  lgSite = true; lgAuth = auth; lgGo = go;
+  const k = lgSiteKey();
+  if (k && auth.h.includes(k)) return lgOpen();
+  if (k) { try { localStorage.removeItem("bwb-login"); } catch (_) {} }
+  document.documentElement.classList.remove("lg-ok");
+  lgShow(k ? "Je code werkt niet meer. Vraag een nieuwe code aan je verantwoordelijke." : "");
+}
+async function lgSiteSubmit() {
+  const v = lgNorm($("ls-code").value);
+  if (v.length < 6) { $("ls-msg").textContent = "Typ je volledige code."; return; }
+  $("ls-msg").textContent = "Even controleren...";
+  const h = await lgHash(v);
+  if (!lgAuth || !lgAuth.h.includes(h)) { $("ls-msg").textContent = "Deze code is niet juist. Kijk ze na en probeer opnieuw."; return; }
+  try { localStorage.setItem("bwb-login", h); } catch (_) {}
+  lgOpen();
+}
 $("ls-cancel").onclick = () => { closeOverlay("login-screen"); renderLogins(); };
 $("ls-code").oninput = (e) => { const v = lgFmt(e.target.value); if (v !== e.target.value) e.target.value = v; };
 $("ls-form").onsubmit = async (e) => {
   e.preventDefault();
-  const h = await lgHash($("ls-code").value);
-  const hs = await Promise.all(logins.map((x) => lgHash(x.code)));
-  const i = hs.indexOf(h), x = logins[i];
+  if (lgSite) return lgSiteSubmit();
+  const x = logins.find((y) => y.code === lgNorm($("ls-code").value));
   if (!x) { $("ls-msg").textContent = "Deze code is niet juist. Kijk ze na en probeer opnieuw."; return; }
   if (x.active === false) { $("ls-msg").textContent = "Deze code is geblokkeerd."; return; }
-  lgSetSession({ id: x.id, h });
+  lgSetSession({ id: x.id });
   lgUse(x);
   closeOverlay("login-screen"); renderLogins();
   toast("Aangemeld. Vanaf nu blijft de app aangemeld op dit toestel.");

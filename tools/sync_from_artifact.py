@@ -63,5 +63,14 @@ if s.exists():
     hidden = body(s).get("hiddenStarters", []) or []
     contacts = [{"name": str(c.get("name") or "")[:80], "email": str(c.get("email") or "")[:120]} for c in (body(s).get("contacts") or []) if isinstance(c, dict) and (c.get("name") or c.get("email"))]
     groups = [{k: g[k] for k in ("nl", "fr", "en") if g.get(k)} for g in (body(s).get("groups") or []) if isinstance(g, dict) and g.get("nl")]
-(site / "woorden.json").write_text(json.dumps({"words": words, "hiddenStarters": hidden, "groups": groups, "contacts": contacts}, indent=2, ensure_ascii=False), encoding="utf-8")
+# Login voor medewerkers: alleen als settings/login.on aan staat. Op de site komen enkel versleutelde actieve codes (PBKDF2, zoals lgHash in de app), nooit namen.
+out = {"words": words, "hiddenStarters": hidden, "groups": groups, "contacts": contacts}
+lo = exp / "settings" / "login.json"
+if lo.exists() and body(lo).get("on"):
+    import hashlib
+    norm = lambda c: re.sub(r"[^A-Z0-9]", "", str(c).upper())
+    codes = [norm(body(f).get("code", "")) for f in sorted((exp / "logins").glob("*.json")) if body(f).get("active", True) is not False]
+    out["auth"] = {"h": sorted(hashlib.pbkdf2_hmac("sha256", c.encode(), b"bwb-login-v1", 100000).hex() for c in codes if len(c) >= 6)}
+    print("login aan:", len(out["auth"]["h"]), "actieve codes")
+(site / "woorden.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
 print(len(words), "woorden,", len(keep), "mediabestanden")
