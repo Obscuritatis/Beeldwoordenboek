@@ -364,6 +364,28 @@ html body .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0
 .oe-tile b{font:700 1rem var(--font-display)}.oe-tile small{color:var(--muted);font-size:.85rem}
 .oe-tile.oe-mix{grid-column:1/-1;background:var(--rood-zacht);border-color:color-mix(in srgb,var(--rood) 30%,#fff)}
 .oe-tile:disabled{opacity:.5;cursor:default}
+.lu-ctrl{display:flex;gap:8px;flex-wrap:wrap}.lu-ctrl .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}.lu-ctrl .btn.primary{flex:1 1 160px}.lu-ctrl svg,.lu-fb svg,.lu-num svg{width:18px;height:18px}
+.lu-lines{display:flex;flex-direction:column;gap:6px}
+.lu-line{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:10px;border-radius:12px;cursor:pointer;transition:background .2s}
+.lu-line.now{background:color-mix(in srgb,#f2c14e 22%,var(--surface))}
+.lu-line:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.lu-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 .9rem/1 var(--font-display)}
+.lu-b{min-width:0}.lu-who{font:700 .8rem/1.2 var(--font-display);margin-bottom:2px}
+.lu-txt{margin:0;font-size:1.12rem;line-height:1.55}
+.lu-w{border-radius:4px;padding:0 1px;transition:background .08s}
+.lu-w.on{background:#ffe58a;color:#17212b}
+.lu-lines.verborgen .lu-w{color:transparent;background:var(--line)}
+.lu-lines.verborgen .lu-w.on{background:#ffe58a}
+.lu-lines.verborgen .lu-tr{visibility:hidden}
+.lu-tr{display:block}
+.lu-q{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+.lu-qq{margin:0;font:700 1.05rem/1.35 var(--font-display)}
+.lu-qs .oe-opts{display:flex;flex-direction:column;gap:8px}.lu-qs .oe-opt{text-align:left;font-size:1rem}
+.lu-fb{display:flex;flex-direction:column;gap:8px}.lu-fb p{margin:0}.lu-fb .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.lu-good{color:var(--exit)}
+.lu-score{font:800 1.15rem/1.3 var(--font-display);text-align:center;padding:10px;border-radius:12px;background:color-mix(in srgb,var(--exit) 14%,var(--surface));margin:8px 0 0}
+.lu-num{background:var(--prac)}
+@media (prefers-reduced-motion:reduce){.lu-line,.lu-w{transition:none}}
 .oe-lessons{display:flex;flex-direction:column;gap:10px}
 .oe-lesson{display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--card-r,14px);padding:14px 16px;font:inherit;color:var(--ink);cursor:pointer}
 .oe-lesson b{display:block;font:700 1rem var(--font-display)}.oe-lesson small{display:block;color:var(--muted);font-size:.85rem;margin-top:4px}
@@ -1975,6 +1997,228 @@ const OE_GR = [
   { tt: "ind", s: "De dokter zegt: \"Geef meneer veel water.\" De dokter zegt dat we meneer veel water moeten ___.", ans: "geven", opts: ["geven", "geef", "geeft"], img: "", x: L3("Een opdracht geef je door met moeten. Na moeten komt het hele werkwoord: geven.", "Un ordre se rapporte avec moeten, suivi de l'infinitif : geven.", "An instruction is reported with moeten, followed by the infinitive: geven.") },
 ].map((o) => ({ ...o, t: "gr" }));
 
+/* ---- Luisteren: gesprekken uit het woonzorgcentrum. De woorden lichten op tijdens het voorlezen, daarna volgen vragen. ---- */
+const OE_LU = [
+  { lv: 1, title: L3("Het ontbijt", "Le petit-déjeuner", "Breakfast"), sub: L3("Een zorgkundige en een bewoner", "Une aide-soignante et une résidente", "A care assistant and a resident"),
+    sp: { Z: { n: "Zorgkundige", p: 1.08 }, P: { n: "Mevrouw Peeters", p: 0.9 } },
+    lines: [
+      ["Z", "Goedemorgen, mevrouw Peeters. Heeft u goed geslapen?", "Bonjour, madame Peeters. Avez-vous bien dormi ?", "Good morning, Mrs Peeters. Did you sleep well?"],
+      ["P", "Goedemorgen. Nee, niet zo goed. Ik had pijn in mijn rug.", "Bonjour. Non, pas très bien. J'avais mal au dos.", "Good morning. No, not very well. My back was hurting."],
+      ["Z", "Dat is vervelend. Wilt u koffie of thee bij het ontbijt?", "C'est embêtant. Voulez-vous du café ou du thé au petit-déjeuner ?", "That's a shame. Would you like coffee or tea with breakfast?"],
+      ["P", "Thee, alstublieft. Met een beetje melk, maar zonder suiker.", "Du thé, s'il vous plaît. Avec un peu de lait, mais sans sucre.", "Tea, please. With a little milk, but no sugar."],
+      ["Z", "Goed. Ik zeg het ook tegen de verpleegkundige, voor uw rug.", "Bien. Je le dis aussi à l'infirmière, pour votre dos.", "Fine. I'll tell the nurse as well, about your back."],
+    ],
+    qs: [
+      { q: L3("Wat drinkt mevrouw bij het ontbijt?", "Que boit madame au petit-déjeuner ?", "What does the lady drink with breakfast?"), o: ["Thee met melk", "Koffie met suiker", "Thee met suiker"], line: 3 },
+      { q: L3("Waarom heeft mevrouw slecht geslapen?", "Pourquoi madame a-t-elle mal dormi ?", "Why did the lady sleep badly?"), o: ["Ze had pijn in haar rug.", "Ze had dorst.", "Ze had het koud."], line: 1 },
+      { q: L3("Wat doet de zorgkundige daarna?", "Que fait l'aide-soignante ensuite ?", "What does the care assistant do next?"), o: ["Ze zegt het tegen de verpleegkundige.", "Ze belt de dokter.", "Ze geeft mevrouw een pil."], line: 4 },
+    ] },
+  { lv: 1, title: L3("Naar de eetzaal", "Vers la salle à manger", "To the dining room"), sub: L3("Een zorgkundige en een bewoner", "Une aide-soignante et une résidente", "A care assistant and a resident"),
+    sp: { Z: { n: "Zorgkundige", p: 1.08 }, S: { n: "Mevrouw De Smet", p: 0.88 } },
+    lines: [
+      ["Z", "Mevrouw, het middageten is klaar. Gaat u mee naar de eetzaal?", "Madame, le repas de midi est prêt. Vous venez à la salle à manger ?", "Madam, lunch is ready. Are you coming to the dining room?"],
+      ["S", "Ja, graag. Maar ik loop niet zo snel.", "Oui, volontiers. Mais je ne marche pas très vite.", "Yes, please. But I don't walk very fast."],
+      ["Z", "Dat is geen probleem. Neem uw rollator. Ik loop met u mee.", "Ce n'est pas un problème. Prenez votre déambulateur. Je vous accompagne.", "That's no problem. Take your walking frame. I'll walk with you."],
+      ["S", "Wat eten we vandaag?", "Qu'est-ce qu'on mange aujourd'hui ?", "What are we eating today?"],
+      ["Z", "Soep, vis met aardappelen en een appel als dessert.", "De la soupe, du poisson avec des pommes de terre et une pomme en dessert.", "Soup, fish with potatoes and an apple for dessert."],
+      ["S", "Lekker. Ik heb honger.", "Délicieux. J'ai faim.", "Lovely. I'm hungry."],
+    ],
+    qs: [
+      { q: L3("Waar gaan ze naartoe?", "Où vont-elles ?", "Where are they going?"), o: ["Naar de eetzaal", "Naar de tuin", "Naar de kapper"], line: 0 },
+      { q: L3("Wat neemt mevrouw mee?", "Que prend madame avec elle ?", "What does the lady take with her?"), o: ["Haar rollator", "Haar handtas", "Haar bril"], line: 2 },
+      { q: L3("Wat is het dessert?", "Quel est le dessert ?", "What is the dessert?"), o: ["Een appel", "Een yoghurt", "Een stuk taart"], line: 4 },
+    ] },
+  { lv: 1, title: L3("In de badkamer", "Dans la salle de bains", "In the bathroom"), sub: L3("Een zorgkundige en een bewoner", "Une aide-soignante et un résident", "A care assistant and a resident"),
+    sp: { Z: { n: "Zorgkundige", p: 1.08 }, C: { n: "Meneer Claes", p: 0.85 } },
+    lines: [
+      ["Z", "Meneer Claes, ik help u met wassen. Is het water warm genoeg?", "Monsieur Claes, je vous aide à vous laver. L'eau est-elle assez chaude ?", "Mr Claes, I'll help you wash. Is the water warm enough?"],
+      ["C", "Het is een beetje te koud.", "Elle est un peu trop froide.", "It's a bit too cold."],
+      ["Z", "Ik maak het wat warmer. Is het zo beter?", "Je la rends un peu plus chaude. C'est mieux comme ça ?", "I'll make it a little warmer. Is that better?"],
+      ["C", "Ja, nu is het goed.", "Oui, maintenant c'est bien.", "Yes, now it's fine."],
+      ["Z", "Hier is uw handdoek. Wilt u vandaag de blauwe trui of de grijze trui?", "Voici votre serviette. Vous voulez le pull bleu ou le pull gris aujourd'hui ?", "Here is your towel. Would you like the blue jumper or the grey jumper today?"],
+      ["C", "De blauwe, alstublieft.", "Le bleu, s'il vous plaît.", "The blue one, please."],
+    ],
+    qs: [
+      { q: L3("Wat is er mis met het water?", "Quel est le problème avec l'eau ?", "What is wrong with the water?"), o: ["Het is te koud.", "Het is te warm.", "Er is geen water."], line: 1 },
+      { q: L3("Wat geeft de zorgkundige aan meneer?", "Que donne l'aide-soignante à monsieur ?", "What does the care assistant give the gentleman?"), o: ["Een handdoek", "Een washandje", "Zeep"], line: 4 },
+      { q: L3("Welke trui kiest meneer?", "Quel pull monsieur choisit-il ?", "Which jumper does the gentleman choose?"), o: ["De blauwe", "De grijze", "De rode"], line: 5 },
+    ] },
+  { lv: 2, title: L3("De overdracht", "La transmission", "The handover"), sub: L3("Twee collega's bij de wissel van de dienst", "Deux collègues au changement d'équipe", "Two colleagues at the change of shift"),
+    sp: { S: { n: "Sara", p: 1.1 }, A: { n: "Ahmed", p: 0.85 } },
+    lines: [
+      ["S", "Dag Ahmed. Ik geef je de overdracht van kamer twaalf.", "Salut Ahmed. Je te fais la transmission de la chambre douze.", "Hi Ahmed. I'll give you the handover for room twelve."],
+      ["A", "Dag Sara. Is er iets bijzonders?", "Salut Sara. Il y a quelque chose de particulier ?", "Hi Sara. Anything special?"],
+      ["S", "Meneer Janssens is vannacht gevallen in de badkamer. Hij heeft een blauwe plek op zijn arm.", "Monsieur Janssens est tombé cette nuit dans la salle de bains. Il a un bleu au bras.", "Mr Janssens fell in the bathroom last night. He has a bruise on his arm."],
+      ["A", "Heeft de dokter hem al gezien?", "Le médecin l'a-t-il déjà vu ?", "Has the doctor seen him yet?"],
+      ["S", "Ja. De dokter komt om tien uur nog eens langs. Meneer mag vandaag niet alleen naar het toilet.", "Oui. Le médecin repasse à dix heures. Aujourd'hui, monsieur ne peut pas aller seul aux toilettes.", "Yes. The doctor is coming back at ten o'clock. Today the gentleman may not go to the toilet alone."],
+      ["A", "Oké. Ik zet de bel dicht bij zijn bed.", "D'accord. Je mets la sonnette près de son lit.", "Okay. I'll put the call button close to his bed."],
+    ],
+    qs: [
+      { q: L3("Wat is er gebeurd met meneer Janssens?", "Qu'est-il arrivé à monsieur Janssens ?", "What happened to Mr Janssens?"), o: ["Hij is gevallen.", "Hij is ziek geworden.", "Hij heeft niet gegeten."], line: 2 },
+      { q: L3("Wanneer komt de dokter?", "Quand vient le médecin ?", "When is the doctor coming?"), o: ["Om tien uur", "Om twaalf uur", "Vanavond"], line: 4 },
+      { q: L3("Wat mag meneer vandaag niet?", "Qu'est-ce que monsieur ne peut pas faire aujourd'hui ?", "What is the gentleman not allowed to do today?"), o: ["Alleen naar het toilet gaan", "Douchen", "In de eetzaal eten"], line: 4 },
+      { q: L3("Wat doet Ahmed?", "Que fait Ahmed ?", "What does Ahmed do?"), o: ["Hij zet de bel dicht bij het bed.", "Hij belt de dokter.", "Hij brengt meneer naar het toilet."], line: 5 },
+    ] },
+  { lv: 2, title: L3("Een telefoontje", "Un coup de téléphone", "A phone call"), sub: L3("Een zorgkundige en de dochter van een bewoner", "Une aide-soignante et la fille d'une résidente", "A care assistant and a resident's daughter"),
+    sp: { L: { n: "Lisa", p: 1.08 }, W: { n: "Ann Wouters", p: 0.92 } },
+    lines: [
+      ["L", "Woonzorgcentrum, afdeling Linde, goedemiddag. Met Lisa.", "Maison de repos, unité Linde, bonjour. Lisa à l'appareil.", "Care home, Linde ward, good afternoon. Lisa speaking."],
+      ["W", "Goedemiddag, met Ann Wouters. Ik ben de dochter van mevrouw Wouters uit kamer acht. Hoe gaat het met mijn moeder?", "Bonjour, ici Ann Wouters. Je suis la fille de madame Wouters, de la chambre huit. Comment va ma mère ?", "Good afternoon, this is Ann Wouters. I'm the daughter of Mrs Wouters in room eight. How is my mother?"],
+      ["L", "Het gaat goed met haar. Ze heeft vanmorgen goed gegeten, en deze namiddag heeft ze meegedaan met de quiz.", "Elle va bien. Elle a bien mangé ce matin, et cet après-midi elle a participé au quiz.", "She's doing well. She ate well this morning, and this afternoon she took part in the quiz."],
+      ["W", "Fijn. Ik wil morgen op bezoek komen. Kan dat om drie uur?", "Super. Je voudrais venir lui rendre visite demain. C'est possible à trois heures ?", "Great. I'd like to visit tomorrow. Is three o'clock possible?"],
+      ["L", "Ja, dat kan. Om drie uur is er koffie in de cafetaria. Dan kunt u daar samen iets drinken.", "Oui, c'est possible. À trois heures, il y a du café à la cafétéria. Vous pourrez y boire quelque chose ensemble.", "Yes, that's fine. At three o'clock there is coffee in the cafeteria. You can have a drink there together."],
+      ["W", "Super. Wilt u tegen mijn moeder zeggen dat ik kom?", "Parfait. Pouvez-vous dire à ma mère que je viens ?", "Great. Could you tell my mother that I'm coming?"],
+      ["L", "Natuurlijk. Ik zeg het haar straks.", "Bien sûr. Je le lui dis tout à l'heure.", "Of course. I'll tell her shortly."],
+    ],
+    qs: [
+      { q: L3("Wie belt er?", "Qui appelle ?", "Who is calling?"), o: ["De dochter van een bewoner", "De zoon van een bewoner", "De dokter"], line: 1 },
+      { q: L3("Wat deed mevrouw Wouters deze namiddag?", "Qu'a fait madame Wouters cet après-midi ?", "What did Mrs Wouters do this afternoon?"), o: ["Ze deed mee met de quiz.", "Ze ging wandelen.", "Ze sliep."], line: 2 },
+      { q: L3("Wanneer komt de dochter op bezoek?", "Quand la fille vient-elle en visite ?", "When is the daughter visiting?"), o: ["Morgen om drie uur", "Vandaag om drie uur", "Morgen om twee uur"], line: 3 },
+      { q: L3("Wat vraagt de dochter aan Lisa?", "Que demande la fille à Lisa ?", "What does the daughter ask Lisa?"), o: ["Om te zeggen dat ze komt", "Om haar moeder te bellen", "Om taart te kopen"], line: 5 },
+    ] },
+  { lv: 2, title: L3("Een wandeling", "Une promenade", "A walk"), sub: L3("Een zorgkundige en een bewoner", "Une aide-soignante et un résident", "A care assistant and a resident"),
+    sp: { Z: { n: "Zorgkundige", p: 1.08 }, P: { n: "Meneer Peeters", p: 0.85 } },
+    lines: [
+      ["Z", "Meneer Peeters, het is mooi weer. Zullen we na het eten een wandeling maken in de tuin?", "Monsieur Peeters, il fait beau. On fait une promenade dans le jardin après le repas ?", "Mr Peeters, the weather is lovely. Shall we go for a walk in the garden after the meal?"],
+      ["P", "Ja, graag. Gisteren regende het de hele dag, dus ik ben niet buiten geweest.", "Oui, volontiers. Hier, il a plu toute la journée, donc je ne suis pas sorti.", "Yes, please. Yesterday it rained all day, so I didn't go outside."],
+      ["Z", "Doe wel uw jas aan, want het waait een beetje.", "Mettez quand même votre manteau, car il y a un peu de vent.", "Do put your coat on, because it's a bit windy."],
+      ["P", "Mijn jas hangt in de kast, denk ik.", "Mon manteau est dans l'armoire, je crois.", "My coat is in the wardrobe, I think."],
+      ["Z", "Ik heb hem gevonden. Zal ik ook uw pet meenemen?", "Je l'ai trouvé. Je prends aussi votre casquette ?", "I've found it. Shall I bring your cap as well?"],
+      ["P", "Nee, die heb ik niet nodig. Maar mijn bril wel, dan kan ik de vogels zien.", "Non, je n'en ai pas besoin. Mais bien mes lunettes, pour voir les oiseaux.", "No, I don't need it. But I do need my glasses, so I can see the birds."],
+    ],
+    qs: [
+      { q: L3("Wanneer gaan ze wandelen?", "Quand vont-ils se promener ?", "When are they going for a walk?"), o: ["Na het eten", "Voor het eten", "Morgen"], line: 0 },
+      { q: L3("Waarom was meneer gisteren niet buiten?", "Pourquoi monsieur n'est-il pas sorti hier ?", "Why didn't the gentleman go outside yesterday?"), o: ["Het regende.", "Hij was ziek.", "Hij had bezoek."], line: 1 },
+      { q: L3("Waarom moet meneer zijn jas aandoen?", "Pourquoi monsieur doit-il mettre son manteau ?", "Why does the gentleman have to put his coat on?"), o: ["Het waait.", "Het sneeuwt.", "Het is donker."], line: 2 },
+      { q: L3("Wat neemt meneer mee?", "Que prend monsieur avec lui ?", "What does the gentleman take with him?"), o: ["Zijn bril", "Zijn pet", "Zijn wandelstok"], line: 5 },
+    ] },
+  { lv: 3, title: L3("Het brandalarm", "L'alarme incendie", "The fire alarm"), sub: L3("Een oefening met de hoofdverpleegkundige", "Un exercice avec l'infirmière en chef", "A drill with the head nurse"),
+    sp: { M: { n: "Hoofdverpleegkundige", p: 1.05 }, A: { n: "Ahmed", p: 0.85 } },
+    lines: [
+      ["M", "Opgelet, collega's. Het brandalarm gaat af in de gang van de eerste verdieping. Dit is een oefening, maar we doen alles zoals bij een echte brand.", "Attention, chers collègues. L'alarme incendie sonne dans le couloir du premier étage. C'est un exercice, mais nous faisons tout comme pour un vrai incendie.", "Attention, colleagues. The fire alarm is going off in the first-floor corridor. This is a drill, but we do everything as in a real fire."],
+      ["A", "Wat moet ik eerst doen?", "Que dois-je faire en premier ?", "What should I do first?"],
+      ["M", "Kijk of er iemand in gevaar is, en sluit de deuren van de kamers. Zo houdt de deur de rook tegen.", "Vérifie si quelqu'un est en danger et ferme les portes des chambres. Ainsi, la porte retient la fumée.", "Check whether anyone is in danger and close the doors of the rooms. That way the door keeps the smoke back."],
+      ["A", "En de bewoners die niet kunnen stappen?", "Et les résidents qui ne peuvent pas marcher ?", "And the residents who can't walk?"],
+      ["M", "Die brengen we met het bed of met de rolstoel naar de andere kant van de branddeur. We gebruiken nooit de lift.", "Nous les emmenons dans leur lit ou en fauteuil roulant de l'autre côté de la porte coupe-feu. Nous n'utilisons jamais l'ascenseur.", "We take them in their bed or wheelchair to the other side of the fire door. We never use the lift."],
+      ["A", "Begrepen. En wie belt de brandweer?", "Compris. Et qui appelle les pompiers ?", "Understood. And who calls the fire brigade?"],
+      ["M", "Dat doet de receptie. Wij blijven bij de bewoners, tot de brandweer zegt dat het veilig is.", "C'est l'accueil qui s'en charge. Nous restons auprès des résidents jusqu'à ce que les pompiers disent que c'est sûr.", "Reception does that. We stay with the residents until the fire brigade says it is safe."],
+    ],
+    qs: [
+      { q: L3("Is er echt brand?", "Y a-t-il vraiment un incendie ?", "Is there really a fire?"), o: ["Nee, het is een oefening.", "Ja, op de eerste verdieping.", "Dat weet niemand."], line: 0 },
+      { q: L3("Waarom sluit je de deuren van de kamers?", "Pourquoi ferme-t-on les portes des chambres ?", "Why do you close the doors of the rooms?"), o: ["Om de rook tegen te houden", "Om het lawaai tegen te houden", "Zodat de bewoners kunnen slapen"], line: 2 },
+      { q: L3("Wat gebeurt er met bewoners die niet kunnen stappen?", "Que fait-on des résidents qui ne peuvent pas marcher ?", "What happens to residents who can't walk?"), o: ["Ze gaan met het bed of de rolstoel naar de andere kant van de branddeur.", "Ze gaan met de lift naar beneden.", "Ze blijven in hun kamer."], line: 4 },
+      { q: L3("Wie belt de brandweer?", "Qui appelle les pompiers ?", "Who calls the fire brigade?"), o: ["De receptie", "Ahmed", "De hoofdverpleegkundige"], line: 6 },
+    ] },
+  { lv: 3, title: L3("Een onrustige nacht", "Une nuit agitée", "A restless night"), sub: L3("De nachtverpleegkundige en een collega", "L'infirmière de nuit et un collègue", "The night nurse and a colleague"),
+    sp: { K: { n: "Karin", p: 1.08 }, A: { n: "Ahmed", p: 0.85 } },
+    lines: [
+      ["K", "Ahmed, mevrouw Maes uit kamer vijf is al drie keer opgestaan. Ze zoekt haar man en ze is erg ongerust.", "Ahmed, madame Maes de la chambre cinq s'est déjà levée trois fois. Elle cherche son mari et elle est très inquiète.", "Ahmed, Mrs Maes in room five has already got up three times. She is looking for her husband and she is very anxious."],
+      ["A", "Haar man is vorig jaar overleden, toch?", "Son mari est décédé l'année dernière, non ?", "Her husband died last year, didn't he?"],
+      ["K", "Ja. Maar zeg dat niet zo direct, want dan schrikt ze. Praat rustig met haar en vraag hoe haar man heette.", "Oui. Mais ne le lui dis pas aussi directement, sinon elle va prendre peur. Parle-lui calmement et demande-lui comment s'appelait son mari.", "Yes. But don't tell her so directly, or she'll get a fright. Talk to her calmly and ask her what her husband was called."],
+      ["A", "Zal ik haar een kopje warme melk geven?", "Je lui donne une tasse de lait chaud ?", "Shall I give her a cup of warm milk?"],
+      ["K", "Goed idee. Doe ook het kleine lampje aan, zodat ze niet in het donker wakker wordt.", "Bonne idée. Allume aussi la petite lampe, pour qu'elle ne se réveille pas dans le noir.", "Good idea. Also switch on the small lamp, so that she doesn't wake up in the dark."],
+      ["A", "En als ze opnieuw opstaat?", "Et si elle se relève ?", "And if she gets up again?"],
+      ["K", "Dan bel je mij. Ik noteer het in het zorgdossier, zodat de dokter het morgen kan lezen.", "Alors tu m'appelles. Je le note dans le dossier de soins, pour que le médecin puisse le lire demain.", "Then you call me. I'll note it in the care record, so that the doctor can read it tomorrow."],
+    ],
+    qs: [
+      { q: L3("Wat doet mevrouw Maes?", "Que fait madame Maes ?", "What is Mrs Maes doing?"), o: ["Ze staat vaak op en zoekt haar man.", "Ze slaapt de hele nacht.", "Ze vraagt om eten."], line: 0 },
+      { q: L3("Wat mag Ahmed beter niet doen?", "Qu'est-ce qu'Ahmed ferait mieux de ne pas faire ?", "What should Ahmed better not do?"), o: ["Direct zeggen dat haar man overleden is", "Rustig met haar praten", "Haar warme melk geven"], line: 2 },
+      { q: L3("Waarom doet Ahmed het kleine lampje aan?", "Pourquoi Ahmed allume-t-il la petite lampe ?", "Why does Ahmed switch on the small lamp?"), o: ["Zodat mevrouw niet in het donker wakker wordt", "Om te kunnen lezen", "Omdat de grote lamp kapot is"], line: 4 },
+      { q: L3("Waarom schrijft Karin het in het zorgdossier?", "Pourquoi Karin le note-t-elle dans le dossier de soins ?", "Why does Karin write it in the care record?"), o: ["Zodat de dokter het kan lezen", "Voor de familie", "Voor de keuken"], line: 6 },
+    ] },
+  { lv: 3, title: L3("Teamoverleg", "Réunion d'équipe", "Team meeting"), sub: L3("De hoofdverpleegkundige en een collega", "L'infirmière en chef et un collègue", "The head nurse and a colleague"),
+    sp: { M: { n: "Hoofdverpleegkundige", p: 1.05 }, Y: { n: "Youssef", p: 0.85 } },
+    lines: [
+      ["M", "Goedemorgen, iedereen. Vandaag hebben we het over handhygiëne. Deze week zijn er drie bewoners ziek geworden.", "Bonjour à tous. Aujourd'hui, nous parlons de l'hygiène des mains. Cette semaine, trois résidents sont tombés malades.", "Good morning, everyone. Today we're talking about hand hygiene. This week three residents have fallen ill."],
+      ["Y", "Is het griep?", "C'est la grippe ?", "Is it flu?"],
+      ["M", "De dokter denkt van wel. Daarom is het extra belangrijk dat jullie je handen ontsmetten, voor en na elke zorg.", "Le médecin pense que oui. C'est pourquoi il est d'autant plus important de vous désinfecter les mains avant et après chaque soin.", "The doctor thinks so. That's why it is extra important that you disinfect your hands before and after every care task."],
+      ["Y", "Moeten we ook een mondmasker dragen?", "Devons-nous aussi porter un masque ?", "Do we have to wear a face mask as well?"],
+      ["M", "Ja. In de kamers van de zieke bewoners draag je een mondmasker en een schort. Die gooi je weg voordat je de kamer verlaat.", "Oui. Dans les chambres des résidents malades, tu portes un masque et un tablier. Tu les jettes avant de quitter la chambre.", "Yes. In the rooms of the sick residents you wear a face mask and an apron. You throw them away before you leave the room."],
+      ["Y", "En de bewoners die nog gezond zijn?", "Et les résidents qui sont encore en bonne santé ?", "And the residents who are still healthy?"],
+      ["M", "Zij eten deze week in hun eigen kamer, zodat het virus zich niet verder verspreidt.", "Cette semaine, ils mangent dans leur propre chambre, pour que le virus ne se propage pas davantage.", "This week they eat in their own room, so that the virus doesn't spread any further."],
+    ],
+    qs: [
+      { q: L3("Waarover gaat het overleg?", "De quoi parle la réunion ?", "What is the meeting about?"), o: ["Over handhygiëne", "Over het nieuwe menu", "Over de vakantie"], line: 0 },
+      { q: L3("Hoeveel bewoners zijn ziek?", "Combien de résidents sont malades ?", "How many residents are ill?"), o: ["Drie", "Twee", "Vijf"], line: 0 },
+      { q: L3("Wanneer ontsmet je je handen?", "Quand se désinfecte-t-on les mains ?", "When do you disinfect your hands?"), o: ["Voor en na elke zorg", "Alleen 's morgens", "Alleen na het eten"], line: 2 },
+      { q: L3("Waar eten de gezonde bewoners deze week?", "Où mangent les résidents en bonne santé cette semaine ?", "Where do the healthy residents eat this week?"), o: ["In hun eigen kamer", "In de eetzaal", "In de cafetaria"], line: 6 },
+    ] },
+];
+// In de data staat het juiste antwoord altijd eerst; bij het tonen worden de keuzes geschud.
+const LU_UI = {
+  h: L3("Luisteren", "Écouter", "Listening"), d: L3("Luister naar een gesprek. De woorden lichten op. Daarna beantwoord je vragen.", "Écoute une conversation. Les mots s'allument. Ensuite, tu réponds à des questions.", "Listen to a conversation. The words light up. Then you answer questions."),
+  play: L3("Luister", "Écouter", "Listen"), stop: L3("Stop", "Arrêter", "Stop"), slow: L3("Trager", "Plus lent", "Slower"),
+  hide: L3("Verberg de tekst (moeilijker)", "Cacher le texte (plus difficile)", "Hide the text (harder)"),
+  tap: L3("Tik op een zin om ze opnieuw te horen.", "Touche une phrase pour la réécouter.", "Tap a sentence to hear it again."),
+  qs: L3("Vragen", "Questions", "Questions"), again: L3("Luister naar de zin", "Écouter la phrase", "Listen to the sentence"),
+  bad: L3("Niet juist. Het juiste antwoord is:", "Pas correct. La bonne réponse est :", "Not correct. The right answer is:"),
+  zin: (n) => L3(`${n} zinnen`, `${n} phrases`, `${n} sentences`),
+};
+let luRun = 0, luSlow = false, luHide = false, luState = null;
+function luStop() { luRun++; try { if (synth) synth.cancel(); } catch (_) {} document.querySelectorAll(".lu-line.now").forEach((x) => x.classList.remove("now")); document.querySelectorAll(".lu-w.on").forEach((x) => x.classList.remove("on")); luSetBtn(false); }
+function oeListen(k) {
+  luStop();
+  const c = OE_LU[k]; if (!c) return;
+  if (!luState || luState.k !== k) luState = { k, ans: {}, ord: c.qs.map((q) => shuffle(q.o.map((_, j) => j))) };
+  oeRedo = () => oeListen(k);
+  const keys = Object.keys(c.sp), col = ["var(--prac)", "var(--kitchen)"];
+  let h = `<article class="oe-card oe-les lu"><p class="oe-kind">${esc(LU_UI.h.nl)} · ${esc(OE_UI.lvl.nl)} ${c.lv} · ${esc(LU_UI.zin(c.lines.length).nl)}</p><h3 class="oe-q">${bi(c.title)}</h3><p class="oe-muted">${bi(c.sub)}</p>
+    <div class="lu-ctrl"><button class="btn primary" id="lu-play">${OE_SPK}${esc(LU_UI.play.nl)}</button><button class="btn" id="lu-slow" aria-pressed="${luSlow}">${luSlow ? "✓ " : ""}${esc(LU_UI.slow.nl)}</button></div>
+    <label class="toggle"><input type="checkbox" id="lu-hide"${luHide ? " checked" : ""}> ${bi(LU_UI.hide)}</label>
+    <div class="lu-lines${luHide ? " verborgen" : ""}" id="lu-lines">${c.lines.map((l, i) => { const s = c.sp[l[0]], cc = col[keys.indexOf(l[0])] || col[0]; let pos = 0;
+      const ws = l[1].split(" ").map((w) => { const st = l[1].indexOf(w, pos); pos = st + w.length; return `<span class="lu-w" data-s="${st}" data-e="${st + w.length}">${esc(w)}</span>`; }).join(" ");
+      return `<div class="lu-line" data-i="${i}" tabindex="0" role="button"><span class="lu-av" style="background:${cc}">${esc(s.n[0])}</span><div class="lu-b"><div class="lu-who" style="color:${cc}">${esc(s.n)}</div><p class="lu-txt">${ws}</p>${helpLang !== "nl" ? `<span class="oe-tr lu-tr" lang="${helpLang}">${esc(l[helpLang === "fr" ? 2 : 3])}</span>` : ""}</div></div>`; }).join("")}</div>
+    <p class="oe-muted">${bi(LU_UI.tap)}</p></article>
+    <article class="oe-card lu-qs"><h3 class="oe-q">${bi(LU_UI.qs)}</h3>`;
+  const st = luState; let right = 0;
+  c.qs.forEach((q, i) => { const a = st.ans[i], done = a !== undefined; if (a === 0) right++;
+    h += `<div class="lu-q"><p class="lu-qq">${bi({ ...q.q, nl: `${i + 1}. ${q.q.nl}` })}</p><div class="oe-opts">${st.ord[i].map((j) => `<button class="oe-opt${done && j === 0 ? " ok" : ""}${done && j === a && a !== 0 ? " bad" : ""}" data-q="${i}" data-o="${j}"${done ? " disabled" : ""}>${esc(q.o[j])}</button>`).join("")}</div>
+    ${done ? `<div class="lu-fb">${a === 0 ? `<b class="lu-good">${bi(OE_UI.good)}</b>` : `<p>${bi(LU_UI.bad)} <b>${esc(q.o[0])}</b></p>`}<button class="btn" data-again="${q.line}">${OE_SPK}${esc(LU_UI.again.nl)}</button></div>` : ""}</div>`; });
+  if (Object.keys(st.ans).length === c.qs.length) h += `<p class="lu-score">${bi(OE_UI.right(right))} / ${c.qs.length}</p><button class="btn" id="lu-redo">${esc(OE_UI.again.nl)}</button>`;
+  h += `</article>`;
+  if (OE_LU[k + 1]) h += `<button class="btn" id="lu-next">${esc(OE_UI.next.nl)}: ${esc(OE_LU[k + 1].title.nl)}</button>`;
+  const sy = $("oefen").scrollTop;
+  oeSet(h, () => { luStop(); luState = null; oeHub(); });
+  if (luState && Object.keys(luState.ans).length) $("oefen").scrollTop = sy;
+  $("lu-play").onclick = () => ($("lu-play").dataset.on ? luStop() : luPlay(k, 0, true));
+  $("lu-slow").onclick = () => { luSlow = !luSlow; oeListen(k); };
+  $("lu-hide").onchange = (e) => { luHide = e.target.checked; $("lu-lines").classList.toggle("verborgen", luHide); };
+  $("oe-body").querySelectorAll(".lu-line").forEach((el) => { const go = () => { luStop(); luPlay(k, +el.dataset.i, false); }; el.onclick = go; el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }; });
+  $("oe-body").querySelectorAll(".lu-qs .oe-opt").forEach((b) => (b.onclick = () => { luState.ans[b.dataset.q] = +b.dataset.o; oeListen(k); }));
+  $("oe-body").querySelectorAll("[data-again]").forEach((b) => (b.onclick = () => { luStop(); luPlay(k, +b.dataset.again, false); }));
+  const r = $("lu-redo"); if (r) r.onclick = () => { luState = null; oeListen(k); $("oefen").scrollTop = 0; };
+  const nx = $("lu-next"); if (nx) nx.onclick = () => { luState = null; oeListen(k + 1); };
+}
+function luSetBtn(on) { const p = $("lu-play"); if (!p) return; if (on) p.dataset.on = "1"; else delete p.dataset.on; p.innerHTML = on ? `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>${esc(LU_UI.stop.nl)}` : `${OE_SPK}${esc(LU_UI.play.nl)}`; }
+function luPlay(k, i, all) {
+  const id = ++luRun; luSetBtn(true);
+  const step = (n) => luLine(k, n, id, () => { if (id !== luRun) return; if (all && n + 1 < OE_LU[k].lines.length) setTimeout(() => id === luRun && step(n + 1), 350); else { luSetBtn(false); document.querySelectorAll(".lu-line.now").forEach((x) => x.classList.remove("now")); } });
+  step(i);
+}
+// Woorden lichten op via de 'boundary'-melding van de stem. Geeft de stem die niet (sommige Android-toestellen), dan schat een timer het tempo.
+function luLine(k, i, id, done) {
+  document.querySelectorAll(".lu-line.now").forEach((x) => x.classList.remove("now"));
+  const row = document.querySelector(`.lu-line[data-i="${i}"]`); if (!row) { luRun++; return; }
+  row.classList.add("now"); row.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  const c = OE_LU[k], ws = [...row.querySelectorAll(".lu-w")], text = c.lines[i][1];
+  const base = Number(prefs.get("rate", 0.9)), rate = luSlow ? Math.max(0.5, base * 0.7) : base;
+  const on = (w) => ws.forEach((x) => x.classList.toggle("on", x === w));
+  let bound = false, timer = null, ended = false, est = false;
+  const total = (text.length / (13 * rate)) * 1000 + 700;
+  const finish = () => { if (ended) return; ended = true; clearTimeout(timer); on(null); if (id === luRun && document.contains(row)) done(); };
+  const estimate = () => { if (est) return; est = true; let n = 0; const tick = () => { if (id !== luRun || bound || ended || n >= ws.length) return; on(ws[n]); const w = ws[n].textContent; n++; timer = setTimeout(tick, ((w.length + 1) / (13 * rate)) * 1000 + (/[.,?!]$/.test(w) ? 260 / rate : 0)); }; tick(); };
+  if (!synth) { estimate(); setTimeout(finish, total); return; }
+  const u = new SpeechSynthesisUtterance(text), v = currentVoice("nl");
+  if (v) { u.voice = v; u.lang = v.lang; } else u.lang = LANGS.nl.tag;
+  u.rate = rate; u.pitch = c.sp[c.lines[i][0]].p || 1;
+  u.onstart = () => setTimeout(() => { if (!bound && !ended) estimate(); }, 300);
+  u.onboundary = (e) => { if (e.name && e.name !== "word") return; bound = true; clearTimeout(timer); const w = ws.find((x) => e.charIndex >= +x.dataset.s && e.charIndex < +x.dataset.e) || ws.find((x) => +x.dataset.s >= e.charIndex); if (w) on(w); };
+  u.onend = finish; u.onerror = finish;
+  lastUtterance = u;
+  try { synth.cancel(); synth.resume(); synth.speak(u); } catch (_) { estimate(); setTimeout(finish, total); return; }
+  // Start de stem niet, toon dan toch het oplichten en ga verder.
+  setTimeout(() => { if (!ended && id === luRun && !synth.speaking && !bound && !est) { estimate(); setTimeout(finish, total); } }, 2000);
+}
 const oeDtItems = () => OE_DT.concat(OE_EX, OE_TT, OE_BN, OE_GR).map((o) => ({ ...o, r: o.img ? oeById(o.img) || null : null }));
 // Woordenboek: vertaling kiezen. Foute keuzes hebben geen enkel vertaalwoord gemeen met het juiste woord (dus nooit twee keer "quand").
 const OE_STOP = new Set("le la les l de du des d un une et ou à a an the to of in on for with word mot en het".split(" "));
@@ -2018,6 +2262,7 @@ const langBar = () => `<div class="langs oe-langs" role="group" aria-label="Vert
 let oeRedo = null;
 function oeSet(html, back) { oeBack = back || null; $("oe-back").hidden = !back; $("oe-body").innerHTML = html + langBar(); $("oefen").scrollTop = 0; }
 function oeHub() {
+  luStop();
   oeRedo = oeHub;
   oeRun = null;
   const themes = THEMES.filter((x) => !x.hidden && userWords.some((r) => r.theme === x.id && oeOk(r)));
@@ -2033,13 +2278,16 @@ function oeHub() {
       <button class="oe-tile oe-mix" data-t="mix"${items.length ? "" : " disabled"}><b>${bi(OE_UI.mix)}</b><small>${bi(OE_UI.mixD)}</small></button>
       ${Object.keys(OE_T).filter((k) => all || n(k)).map((k) => `<button class="oe-tile" data-t="${k}"${n(k) ? "" : " disabled"}><b>${bi(OE_T[k].name)}</b><small>${n(k) ? bi(OE_T[k].d) : bi(OE_UI.none)}</small></button>`).join("")}
     </div>
+    <h3 class="oe-h">${bi(LU_UI.h)}</h3><p class="oe-muted">${bi(LU_UI.d)}</p>
+    <div class="oe-lessons">${OE_LU.map((c, i) => ({ c, i })).filter((x) => all || x.c.lv === +oeLvl).map(({ c, i }, j, arr) => `${all && (!j || c.lv !== arr[j - 1].c.lv) ? `<h4 class="oe-grp">${esc(OE_UI.lvl.nl)} ${c.lv}: ${bi(OE_UI.lvD[c.lv])}</h4>` : ""}<button class="oe-lesson oe-lu" data-lu="${i}"><span class="oe-num lu-num">${OE_SPK}</span><span><b>${bi(c.title)}</b><small>${esc(c.sub.nl)} · ${esc(LU_UI.zin(c.lines.length).nl)}</small></span></button>`).join("")}</div>
     <h3 class="oe-h">${bi(OE_UI.gram)}</h3><p class="oe-muted">${bi(OE_UI.gramD)}</p>
     <div class="oe-lessons">${lesIdx.map((i, j) => { const l = OE_LES[i]; return `${all && (!j || l.lv !== OE_LES[lesIdx[j - 1]].lv) ? `<h4 class="oe-grp">${esc(OE_UI.lvl.nl)} ${l.lv}: ${bi(OE_UI.lvD[l.lv])}</h4>` : ""}<button class="oe-lesson" data-l="${i}"><span class="oe-num">${i + 1}</span><span><b>${bi(l.title)}</b><small>${esc(l.sum.nl)}</small></span></button>`; }).join("")}</div>`);
   $("oe-th").onchange = (e) => { oeTheme = e.target.value; prefs.set("oeTheme", oeTheme); oeHub(); };
   $("oe-body").querySelectorAll("[data-lv]").forEach((b) => (b.onclick = () => { oeLvl = b.dataset.lv; prefs.set("oeLvl", oeLvl); oeHub(); }));
   $("oe-quiz").onclick = () => openQuiz();
   $("oe-body").querySelectorAll(".oe-tile").forEach((b) => (b.onclick = () => oeStart(b.dataset.t, null, null, null, true)));
-  $("oe-body").querySelectorAll(".oe-lesson").forEach((b) => (b.onclick = () => oeLesson(+b.dataset.l)));
+  $("oe-body").querySelectorAll(".oe-lesson[data-l]").forEach((b) => (b.onclick = () => oeLesson(+b.dataset.l)));
+  $("oe-body").querySelectorAll(".oe-lu").forEach((b) => (b.onclick = () => { luState = null; oeListen(+b.dataset.lu); }));
 }
 const oeLesOf = (it) => { const i = it.tt ? OE_LES.findIndex((l) => l.tag === it.tt) : -1; return i >= 0 ? i : OE_LES.findIndex((l) => l.oef === it.t); };
 function oeStart(type, words, back, tag, lvf) {
