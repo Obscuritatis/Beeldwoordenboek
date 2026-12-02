@@ -2,7 +2,7 @@
 <html lang="nl" data-site="1">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XFa+/tRV8n/h4FuXTt/lUfav7mLcKCsuZi3z+pjLGDM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3o5zQKjnRa1LGyptyfW9viRvlKC0ZJJesbH1/WT9YfA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A32035">
@@ -385,6 +385,7 @@ html body #oefen .tile .oe-ldot{display:grid;place-items:center;width:28px;heigh
 .oe-gtiles{margin-top:2px}
 html body .hero.oe-hero{margin:calc(-12px - env(safe-area-inset-top,0px)) 0 14px calc(50% - 50vw);width:100vw;box-sizing:border-box}
 html body .hero.oe-hero .in{padding-bottom:34px}
+.oe-hbtns{display:flex;gap:8px;flex:none}.oe-htr{display:block;font:600 1rem var(--font-body);opacity:.9;margin-top:4px}
 .oe-hclose{background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:6px 16px;font:inherit;font-weight:700;cursor:pointer;flex:none}
 .tiles.oe-sec .tile:disabled{opacity:.45;cursor:default}
 .lu-ctrl{display:flex;gap:8px;flex-wrap:wrap}.lu-ctrl .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}.lu-ctrl .btn.primary{flex:1 1 160px}.lu-ctrl svg,.lu-fb svg,.lu-num svg{width:18px;height:18px}
@@ -2288,9 +2289,9 @@ const OE_SEC = {
   sub: L3("Kies wat je wil oefenen", "Choisis ce que tu veux pratiquer", "Choose what you want to practise"),
   quiz: { c: "var(--rood)", name: L3("Quiz", "Quiz", "Quiz") },
   mix: { c: "#3FA38C", name: L3("Alles door elkaar", "Tout mélangé", "All mixed") },
-  ex: { c: "var(--prac)", name: L3("Oefeningen", "Exercices", "Exercises"), cnt: (k) => L3(`${k} soorten`, `${k} types`, `${k} types`) },
-  lu: { c: "#E0A23A", name: L3("Luisteren", "Écouter", "Listening"), cnt: (k) => L3(`${k} gesprekken`, `${k} conversations`, `${k} conversations`) },
-  gr: { c: "#7A6BC2", name: L3("Grammatica", "Grammaire", "Grammar"), cnt: (k) => L3(`${k} lessen`, `${k} leçons`, `${k} lessons`) },
+  ex: { c: "var(--prac)", name: L3("Oefeningen", "Exercices", "Exercises"), sub: L3("Kies een soort oefening", "Choisis un type d'exercice", "Choose a type of exercise"), cnt: (k) => L3(`${k} soorten`, `${k} types`, `${k} types`) },
+  lu: { c: "#E0A23A", name: L3("Luisteren", "Écouter", "Listening"), sub: L3("Kies een gesprek", "Choisis une conversation", "Choose a conversation"), cnt: (k) => L3(`${k} gesprekken`, `${k} conversations`, `${k} conversations`) },
+  gr: { c: "#7A6BC2", name: L3("Grammatica", "Grammaire", "Grammar"), sub: L3("Korte lessen over het maken van zinnen", "Courtes leçons pour faire des phrases", "Short lessons on making sentences"), cnt: (k) => L3(`${k} lessen`, `${k} leçons`, `${k} lessons`) },
 };
 function oeSet(html, back) { $("oefen").classList.remove("oe-home", "oe-wide"); oeBack = back || null; $("oe-back").hidden = !back; $("oe-body").innerHTML = html + langBar(); $("oefen").scrollTop = 0; }
 function oeHub() {
@@ -2303,7 +2304,8 @@ function oeHub() {
   const lesIdx = OE_LES.map((l, i) => i).filter((i) => all || OE_LES[i].lv === +oeLvl);
   const luIdx = OE_LU.map((c, i) => i).filter((i) => all || OE_LU[i].lv === +oeLvl);
   $("oe-title").innerHTML = bi(OE_UI.title);
-  oeSet(`${oeSec ? "" : `<div class="hero oe-hero"><div class="in"><div class="logos">${document.querySelector(".hero .logos").innerHTML}</div><div class="brand"><h1>${esc(OE_UI.title.nl)}<small>${esc(flat(both(OE_SEC.sub.nl, OE_SEC.sub[helpLang])))}</small></h1><button type="button" class="oe-hclose" id="oe-hclose">${esc(OE_UI.close.nl)}</button></div></div><svg class="golf" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,120 L0,96 C320,40 760,0 1440,64 L1440,120 Z"/></svg></div>`}${oeSec && oeSec !== "ex" ? "" : `<label class="f oe-th"><span>${bi(OE_UI.theme)}</span><select id="oe-th"><option value="all">${esc(flat(both(OE_UI.allTh.nl, OE_UI.allTh[helpLang])))}</option>${themes.map((x) => `<option value="${x.id}"${x.id === oeTheme ? " selected" : ""}>${esc(flat(themeName(x.id)))}</option>`).join("")}</select></label>`}
+  const hT = oeSec ? OE_SEC[oeSec].name : OE_UI.title, hS = oeSec ? OE_SEC[oeSec].sub : OE_SEC.sub;
+  oeSet(`${`<div class="hero oe-hero"><div class="in"><div class="logos">${document.querySelector(".hero .logos").innerHTML}</div><div class="brand"><h1>${esc(hT.nl)}${helpLang !== "nl" && hT[helpLang] && hT[helpLang] !== hT.nl ? ` <span class="oe-htr" lang="${helpLang}">${esc(hT[helpLang])}</span>` : ""}<small>${esc(flat(both(hS.nl, hS[helpLang])))}</small></h1><div class="oe-hbtns">${oeSec ? `<button type="button" class="oe-hclose" id="oe-hback">${esc(OE_UI.back.nl)}</button>` : ""}<button type="button" class="oe-hclose" id="oe-hclose">${esc(OE_UI.close.nl)}</button></div></div></div><svg class="golf" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,120 L0,96 C320,40 760,0 1440,64 L1440,120 Z"/></svg></div>`}${oeSec && oeSec !== "ex" ? "" : `<label class="f oe-th"><span>${bi(OE_UI.theme)}</span><select id="oe-th"><option value="all">${esc(flat(both(OE_UI.allTh.nl, OE_UI.allTh[helpLang])))}</option>${themes.map((x) => `<option value="${x.id}"${x.id === oeTheme ? " selected" : ""}>${esc(flat(themeName(x.id)))}</option>`).join("")}</select></label>`}
     <div class="oe-lv" role="group" aria-label="${esc(OE_UI.lvl.nl)}"><span>${bi(OE_UI.lvl)}</span><div>${["1", "2", "3", "all"].map((v) => `<button data-lv="${v}" aria-pressed="${oeLvl === v}">${v === "all" ? esc(OE_UI.lvAll.nl) : v}</button>`).join("")}</div>${all ? "" : `<small>${bi(OE_UI.lvD[oeLvl])}</small>`}</div>
     ${!oeSec ? `<div class="tiles oe-sec">${["quiz", "mix", "ex", "lu", "gr"].map((k) => { const x = OE_SEC[k], cnt = { quiz: OE_UI.quizD, mix: OE_UI.mixD, ex: OE_SEC.ex.cnt(Object.keys(OE_T).filter(n).length), lu: OE_SEC.lu.cnt(luIdx.length), gr: OE_SEC.gr.cnt(lesIdx.length) }[k]; const off = k === "mix" ? !items.length : k === "quiz" ? false : !{ ex: Object.keys(OE_T).some(n), lu: luIdx.length, gr: lesIdx.length }[k]; return `<button class="tile" data-sec="${k}" style="--c:${x.c}"${off ? " disabled" : ""}><i class="dot"></i><span><b>${esc(x.name.nl)}</b>${helpLang !== "nl" && x.name[helpLang] && x.name[helpLang] !== x.name.nl ? `<em lang="${helpLang}">${esc(x.name[helpLang])}</em>` : ""}<small>${esc(cnt.nl)}</small></span></button>`; }).join("")}</div>` : ""}
     ${oeSec === "ex" ? `<div class="oe-tiles">
@@ -2311,11 +2313,12 @@ function oeHub() {
     </div>` : ""}
     ${oeSec === "lu" ? `<p class="oe-muted">${bi(LU_UI.d)}</p>
     <div class="oe-lessons">${luIdx.map((i, j) => { const c = OE_LU[i]; return `${all && (!j || c.lv !== OE_LU[luIdx[j - 1]].lv) ? `<h4 class="oe-grp">${esc(OE_UI.lvl.nl)} ${c.lv}: ${bi(OE_UI.lvD[c.lv])}</h4>` : ""}<button class="oe-lesson oe-lu" data-lu="${i}"><span class="oe-num lu-num">${OE_SPK}</span><span><b>${bi(c.title)}</b><small>${esc(c.sub.nl)} · ${esc(LU_UI.zin(c.lines.length).nl)}</small></span></button>`; }).join("")}</div>` : ""}
-    ${oeSec === "gr" ? `<p class="oe-muted">${bi(OE_UI.gramD)}</p>
+    ${oeSec === "gr" ? `
     ${lesIdx.map((i, j) => { const l = OE_LES[i], c = OE_SEC.lvC[l.lv]; return `${!j || l.lv !== OE_LES[lesIdx[j - 1]].lv ? `${j ? "</div>" : ""}<h4 class="oe-grp">${esc(OE_UI.lvl.nl)} ${l.lv}: ${bi(OE_UI.lvD[l.lv])}</h4><div class="tiles oe-gtiles">` : ""}<button class="tile" data-l="${i}" style="--c:${c}"><i class="dot oe-ldot">${i + 1}</i><span><b>${esc(l.title.nl)}</b>${helpLang !== "nl" && l.title[helpLang] ? `<em lang="${helpLang}">${esc(l.title[helpLang])}</em>` : ""}<small>${esc(OE_SEC.les.nl)} ${i + 1}</small></span></button>`; }).join("")}</div>` : ""}`, oeSec ? () => { oeSec = null; oeHub(); } : null);
   $("oe-title").innerHTML = bi(oeSec ? OE_SEC[oeSec].name : OE_UI.title);
-  $("oefen").classList.toggle("oe-home", !oeSec);
-  $("oefen").classList.toggle("oe-wide", !oeSec || oeSec === "gr");
+  $("oefen").classList.add("oe-home");
+  if ($("oe-hback")) $("oe-hback").onclick = () => { oeSec = null; oeHub(); };
+  $("oefen").classList.add("oe-wide");
   if ($("oe-hclose")) $("oe-hclose").onclick = () => $("oe-close").click();
   if ($("oe-th")) $("oe-th").onchange = (e) => { oeTheme = e.target.value; prefs.set("oeTheme", oeTheme); oeHub(); };
   $("oe-body").querySelectorAll("[data-lv]").forEach((b) => (b.onclick = () => { oeLvl = b.dataset.lv; prefs.set("oeLvl", oeLvl); oeHub(); }));
