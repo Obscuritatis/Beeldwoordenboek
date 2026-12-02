@@ -137,6 +137,25 @@ label.f .hint{font-weight:400;color:var(--muted);font-size:.85rem}
 .vid-badge{position:absolute;top:8px;left:8px;background:var(--ink);color:var(--bg);font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:6px;display:flex;gap:4px;align-items:center}
 .vid-badge svg{width:10px;height:10px}
 .err{color:var(--fire);font-weight:700;margin:0}
+.lg-list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.lg-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.lg-item.off{opacity:.7}
+.lg-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lg-code{font:700 1.15rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em}
+.lg-st{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#e3f1e6;color:#1d6b33}
+.lg-item.off .lg-st{background:var(--rood-zacht);color:var(--rood)}
+.lg-meta{font-size:.85rem;color:var(--muted)}
+.lg-btns{display:flex;gap:8px;flex-wrap:wrap}.lg-btns .btn{flex:1}
+.lg-test{border:2px dashed var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.lg-test p{margin:0;font-size:.9rem}
+#login-screen{display:flex;align-items:center;justify-content:center}
+#login-screen[hidden]{display:none}
+.ls-box{max-width:380px;width:100%;margin:auto;background:var(--surface);border-radius:18px;padding:24px 20px;display:flex;flex-direction:column;gap:14px;text-align:center;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+.ls-box h2{margin:0;color:var(--rood)}
+.ls-box p{margin:0}.ls-box .ls-tr{display:block;font-size:.85rem;color:var(--muted)}
+.ls-box input{font:700 1.3rem/1.2 ui-monospace,Menlo,Consolas,monospace;text-align:center;letter-spacing:.12em;text-transform:uppercase;padding:12px;border:1.5px solid var(--line);border-radius:10px;width:100%;box-sizing:border-box}
+.ls-msg{min-height:1.2em;font-weight:600;color:var(--rood)}
+.ls-test{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .confirm{border:1.5px solid var(--fire);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .confirm p{margin:0}
 .voice-list{display:flex;flex-direction:column;gap:8px}
@@ -584,9 +603,48 @@ html body .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0
       </div>
       <button type="button" class="btn" id="s-restore">Zet alle voorbeelden terug</button>
     </div>
+    <div class="audio-box" id="s-logins" hidden>
+      <strong>Logins voor medewerkers <span class="lg-st" style="background:var(--rood-zacht);color:var(--rood)">Test</span></strong>
+      <p>Maak voor elke medewerker een logincode. Wie de organisatie verlaat, blokkeer of verwijder je.</p>
+      <button type="button" class="btn" id="s-logins-open">Logins beheren</button>
+    </div>
     <p class="notice" style="margin:0" id="s-storage"></p>
     <button type="button" class="btn" id="s-about">Over deze app</button>
   </div>
+</section>
+
+<section lang="nl" class="overlay" id="logins" hidden aria-modal="true" role="dialog" aria-labelledby="lg-title">
+  <div class="inner">
+    <div class="bar"><h2 id="lg-title">Logins</h2><button class="btn" id="lg-close">Klaar</button></div>
+    <p class="notice" style="margin:0"><b>Testversie.</b> Op de website verandert nog niets. Hier zie je hoe het beheer en het inlogscherm zouden werken.</p>
+    <div class="audio-box">
+      <strong>Nieuwe login</strong>
+      <label class="f"><span>Naam of omschrijving (optioneel, alleen zichtbaar in de beheer-app)</span><input id="lg-name" maxlength="40" placeholder="bv. Katrien L. of Keuken 1"></label>
+      <button type="button" class="btn primary" id="lg-add">+ Maak een logincode</button>
+    </div>
+    <p class="lg-meta" id="lg-count"></p>
+    <ul class="lg-list" id="lg-list"></ul>
+    <div class="lg-test">
+      <strong>Probeer het zelf</strong>
+      <p>Open de app zoals een medewerker dat doet. Meld je aan met een code uit de lijst. Blokkeer daarna die code en open de app opnieuw: je wordt dan afgemeld.</p>
+      <p class="lg-meta" id="lg-session"></p>
+      <button type="button" class="btn primary" id="lg-try">Open de app als medewerker</button>
+      <button type="button" class="btn" id="lg-reset" hidden>Test-aanmelding wissen</button>
+    </div>
+  </div>
+</section>
+
+<section lang="nl" class="overlay" id="login-screen" hidden aria-modal="true" role="dialog" aria-labelledby="ls-title">
+  <form class="ls-box" id="ls-form" autocomplete="off">
+    <span class="ls-test">Test</span>
+    <h2 id="ls-title">Beeldwoordenboek</h2>
+    <p>Geef je logincode in.<span class="ls-tr" lang="fr">Entrez votre code de connexion.</span><span class="ls-tr" lang="en">Enter your login code.</span></p>
+    <input id="ls-code" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" aria-label="Logincode" maxlength="12">
+    <p class="ls-msg" id="ls-msg" aria-live="polite"></p>
+    <button type="submit" class="btn primary">Aanmelden</button>
+    <p class="lg-meta">Geen code? Vraag ze aan je verantwoordelijke.</p>
+    <button type="button" class="btn" id="ls-cancel">Stop de test</button>
+  </form>
 </section>
 
 <section lang="nl" class="overlay" id="vt" hidden aria-modal="true" role="dialog" aria-labelledby="vt-title">
@@ -834,6 +892,9 @@ const localStore = (() => {
     async saveHidden(ids) { prefs.set("hiddenStarters", ids); },
     async saveContacts(c) { prefs.set("contacts", c); setContacts(c); },
     async saveGroups(g) { prefs.set("groups", g); setGroups(g); },
+    subscribeLogins(cb) { this._lg = cb; cb(prefs.get("logins", [])); },
+    async saveLogin(r) { const l = prefs.get("logins", []).filter((x) => x.id !== r.id).concat([r]); prefs.set("logins", l); this._lg && this._lg(l); },
+    async removeLogin(id) { const l = prefs.get("logins", []).filter((x) => x.id !== id); prefs.set("logins", l); this._lg && this._lg(l); },
     imageUrl: (rec) => rec.imageData || "",
     audioUrl: async (rec) => rec.audioData || "",
     videoUrl(rec) {
@@ -879,6 +940,9 @@ function cloudStore(db, assets, canWrite) {
     async saveHidden(ids) { await db.doc("settings/app").set({ hiddenStarters: ids, groups, contacts }); },
     async saveGroups(g) { await db.doc("settings/app").set({ hiddenStarters: [...hiddenStarters], groups: g, contacts }); },
     async saveContacts(c) { await db.doc("settings/app").set({ hiddenStarters: [...hiddenStarters], groups, contacts: c }); setContacts(c); },
+    subscribeLogins(cb) { db.collection("logins").onSnapshot((snap) => cb(snap.docs.map((d) => ({ id: d.id, ...d.data() }))), () => cb([])); },
+    async saveLogin(r) { const { id, ...d } = r; await db.doc("logins/" + id).set(d); },
+    async removeLogin(id) { await db.doc("logins/" + id).delete(); },
     imageUrl: (rec) => (rec.imageId ? "/_blob/" + rec.imageId : ""),
     videoUrl: (rec) => (rec.videoId ? "/_blob/" + rec.videoId : ""),
     async audioUrl(rec) {
@@ -1109,7 +1173,7 @@ function renderViewLang() {
   $("v-slow").classList.toggle("wide", !sent);
   $("v-src").textContent = t(l === "fr" ? "srcFr" : l === "en" ? "srcEn" : r.hasAudio ? "srcOwn" : "srcNl");
 }
-function closeOverlay(id) { $(id).hidden = true; if ($("view").hidden && $("quiz").hidden && $("oefen").hidden && $("editor").hidden && $("settings").hidden && $("speech-help").hidden && $("about").hidden && $("vt").hidden) document.body.style.overflow = ""; }
+function closeOverlay(id) { $(id).hidden = true; if ($("view").hidden && $("quiz").hidden && $("oefen").hidden && $("editor").hidden && $("settings").hidden && $("speech-help").hidden && $("about").hidden && $("vt").hidden && $("logins").hidden && $("login-screen").hidden) document.body.style.overflow = ""; }
 
 /* ---------- interface in de gekozen taal (de woorden zelf blijven Nederlands) ---------- */
 const UI = {
@@ -2275,11 +2339,84 @@ $("v-hide-yes").onclick = async () => {
 };
 function renderAdmin() {
   $("s-admin").hidden = !store.canWrite;
+  $("s-logins").hidden = !store.canWrite || !store.subscribeLogins;
   const left = STARTER.filter((s) => !hiddenStarters.has(s.id)).length;
   $("s-admin-info").textContent = left ? `Er ${left === 1 ? "staat nog 1 voorbeeld" : "staan nog " + left + " voorbeelden"} in de app. Een los voorbeeld verwijder je door het te openen en op Verwijderen te tikken.` : "Alle voorbeelden zijn verwijderd.";
   $("s-hide-all").hidden = !left; $("s-hide-confirm").hidden = true;
   $("s-restore").hidden = !hiddenStarters.size;
 }
+/* ---- Logins (testversie): codes beheren in de beheer-app en het inlogscherm proberen. De website gebruikt dit nog niet. ---- */
+let logins = [], loginsSub = false;
+const LG_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // zonder 0/O en 1/I, die lijken op elkaar
+const lgNorm = (c) => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const lgFmt = (c) => lgNorm(c).replace(/^(.{4})(.+)$/, "$1-$2");
+function lgNew() { const a = crypto.getRandomValues(new Uint8Array(8)); let c = ""; for (const b of a) c += LG_ABC[b % LG_ABC.length]; return c; }
+async function lgHash(c) { const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("bwb:" + lgNorm(c))); return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join(""); }
+const lgDate = (t) => (t ? new Date(t).toLocaleDateString("nl-BE", { day: "numeric", month: "long", year: "numeric" }) : "");
+let lgConfirm = null;
+function renderLogins() {
+  const l = [...logins].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  const act = l.filter((x) => x.active !== false).length;
+  $("lg-count").textContent = l.length ? `${l.length} ${l.length === 1 ? "login" : "logins"}, waarvan ${act} actief.` : "Nog geen logins. Maak er hierboven een.";
+  $("lg-list").innerHTML = l.map((x) => { const on = x.active !== false; return `<li class="lg-item${on ? "" : " off"}"><div class="lg-top"><span class="lg-code">${esc(lgFmt(x.code))}</span><span class="lg-st">${on ? "Actief" : "Geblokkeerd"}</span></div>
+    <div class="lg-meta">${x.name ? `<b>${esc(x.name)}</b> · ` : ""}gemaakt op ${esc(lgDate(x.createdAt))}<br>${x.uses ? `${x.uses} keer geopend, laatst op ${esc(lgDate(x.lastUsed))}` : "Nog niet gebruikt"}</div>
+    ${lgConfirm === x.id ? `<div class="confirm"><p>Deze code verdwijnt definitief. Wie ermee aangemeld is, wordt afgemeld.</p><div class="row2"><button type="button" class="btn" data-lg-no>Niet verwijderen</button><button type="button" class="btn danger" data-lg-yes="${esc(x.id)}">Ja, verwijderen</button></div></div>`
+      : `<div class="lg-btns"><button type="button" class="btn" data-lg-copy="${esc(x.code)}">Kopieer</button><button type="button" class="btn" data-lg-tog="${esc(x.id)}">${on ? "Blokkeer" : "Deblokkeer"}</button><button type="button" class="btn danger" data-lg-del="${esc(x.id)}">Verwijder</button></div>`}</li>`; }).join("");
+  const ses = lgSession();
+  const who = ses && logins.find((x) => x.id === ses.id);
+  $("lg-session").textContent = ses ? `Test: je bent aangemeld met ${lgFmt(who ? who.code : "")}${who && who.name ? " (" + who.name + ")" : ""}.` : "Test: je bent nog niet aangemeld.";
+  $("lg-reset").hidden = !ses;
+}
+function lgSession() { try { return JSON.parse(localStorage.getItem("bwb-test-login") || "null"); } catch (_) { return null; } }
+function lgSetSession(v) { try { v ? localStorage.setItem("bwb-test-login", JSON.stringify(v)) : localStorage.removeItem("bwb-test-login"); } catch (_) {} }
+function openLogins() {
+  if (!loginsSub) { loginsSub = true; store.subscribeLogins((l) => { logins = l || []; if (!$("logins").hidden) renderLogins(); }); }
+  lgConfirm = null; $("logins").hidden = false; document.body.style.overflow = "hidden"; renderLogins();
+}
+$("s-logins-open").onclick = openLogins;
+$("lg-close").onclick = () => closeOverlay("logins");
+$("lg-add").onclick = async () => {
+  let code; do code = lgNew(); while (logins.some((x) => x.code === code));
+  const r = { id: "lg" + Date.now().toString(36), code, name: $("lg-name").value.trim().slice(0, 40), active: true, createdAt: Date.now() };
+  try { await store.saveLogin(r); logins = logins.filter((x) => x.id !== r.id).concat([r]); $("lg-name").value = ""; renderLogins(); toast("Logincode " + lgFmt(code) + " gemaakt"); } catch (_) { toast("Opslaan lukte niet"); }
+};
+$("lg-list").onclick = async (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.lgCopy) { try { await navigator.clipboard.writeText(lgFmt(b.dataset.lgCopy)); toast("Code gekopieerd"); } catch (_) { toast(lgFmt(b.dataset.lgCopy)); } return; }
+  if (b.dataset.lgTog) { const x = logins.find((y) => y.id === b.dataset.lgTog); if (!x) return; const r = { ...x, active: x.active === false }; try { await store.saveLogin(r); logins = logins.map((y) => (y.id === r.id ? r : y)); renderLogins(); toast(r.active ? "Code weer actief" : "Code geblokkeerd"); } catch (_) { toast("Opslaan lukte niet"); } return; }
+  if (b.dataset.lgDel) { lgConfirm = b.dataset.lgDel; renderLogins(); return; }
+  if ("lgNo" in b.dataset) { lgConfirm = null; renderLogins(); return; }
+  if (b.dataset.lgYes) { const id = b.dataset.lgYes; try { await store.removeLogin(id); logins = logins.filter((y) => y.id !== id); lgConfirm = null; renderLogins(); toast("Code verwijderd"); } catch (_) { toast("Verwijderen lukte niet"); } }
+};
+$("lg-reset").onclick = () => { lgSetSession(null); renderLogins(); toast("Test-aanmelding gewist"); };
+// Zo zou de app bij het openen controleren: is de bewaarde code nog actief? Dan meteen verder, anders het inlogscherm.
+async function lgCheck() {
+  const ses = lgSession();
+  if (ses) {
+    const hashes = await Promise.all(logins.filter((x) => x.active !== false).map((x) => lgHash(x.code)));
+    if (hashes.includes(ses.h)) { const who = logins.find((x) => x.id === ses.id); if (who) lgUse(who); toast(`Je bent nog aangemeld${who && who.name ? " als " + who.name : ""}. De app opent meteen.`); return; }
+    lgSetSession(null); lgShow("Je code werkt niet meer. Vraag een nieuwe code aan je verantwoordelijke.");
+    return;
+  }
+  lgShow("");
+}
+function lgUse(x) { const r = { ...x, uses: (x.uses || 0) + 1, lastUsed: Date.now() }; logins = logins.map((y) => (y.id === r.id ? r : y)); store.saveLogin(r).catch(() => {}); renderLogins(); }
+function lgShow(msg) { $("ls-code").value = ""; $("ls-msg").textContent = msg; $("login-screen").hidden = false; setTimeout(() => $("ls-code").focus(), 50); }
+$("lg-try").onclick = lgCheck;
+$("ls-cancel").onclick = () => { closeOverlay("login-screen"); renderLogins(); };
+$("ls-code").oninput = (e) => { const v = lgFmt(e.target.value); if (v !== e.target.value) e.target.value = v; };
+$("ls-form").onsubmit = async (e) => {
+  e.preventDefault();
+  const h = await lgHash($("ls-code").value);
+  const hs = await Promise.all(logins.map((x) => lgHash(x.code)));
+  const i = hs.indexOf(h), x = logins[i];
+  if (!x) { $("ls-msg").textContent = "Deze code is niet juist. Kijk ze na en probeer opnieuw."; return; }
+  if (x.active === false) { $("ls-msg").textContent = "Deze code is geblokkeerd."; return; }
+  lgSetSession({ id: x.id, h });
+  lgUse(x);
+  closeOverlay("login-screen"); renderLogins();
+  toast("Aangemeld. Vanaf nu blijft de app aangemeld op dit toestel.");
+};
 $("s-hide-all").onclick = () => { $("s-hide-confirm").hidden = false; $("s-hide-all").hidden = true; };
 $("s-hide-no").onclick = () => renderAdmin();
 $("s-hide-yes").onclick = async () => {
