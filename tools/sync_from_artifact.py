@@ -69,8 +69,17 @@ lo = exp / "settings" / "login.json"
 if lo.exists() and body(lo).get("on"):
     import hashlib
     norm = lambda c: re.sub(r"[^A-Z0-9]", "", str(c).upper())
-    codes = [norm(body(f).get("code", "")) for f in sorted((exp / "logins").glob("*.json")) if body(f).get("active", True) is not False]
-    out["auth"] = {"h": sorted(hashlib.pbkdf2_hmac("sha256", c.encode(), b"bwb-login-v1", 100000).hex() for c in codes if len(c) >= 6)}
+    import os
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    rows = [(norm(body(f).get("code", "")), str(body(f).get("name") or "")[:40]) for f in sorted((exp / "logins").glob("*.json")) if body(f).get("active", True) is not False]
+    rows = [(c, n) for c, n in rows if len(c) >= 6]
+    hs, names = [], {}
+    for c, n in rows:
+        h = hashlib.pbkdf2_hmac("sha256", c.encode(), b"bwb-login-v1", 100000).hex(); hs.append(h)
+        if n:  # naam versleuteld met een sleutel uit de code: zonder code onleesbaar
+            iv = os.urandom(12)
+            names[h] = (iv + AESGCM(hashlib.pbkdf2_hmac("sha256", c.encode(), b"bwb-name-v1", 100000)).encrypt(iv, n.encode(), None)).hex()
+    out["auth"] = {"h": sorted(hs), "n": names}
     print("login aan:", len(out["auth"]["h"]), "actieve codes")
 (site / "woorden.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
 print(len(words), "woorden,", len(keep), "mediabestanden")
