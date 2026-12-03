@@ -2,7 +2,7 @@
 <html lang="nl" data-site="1">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DFA2fleBfxCl6jQOZuZnrqQKxGT7OrXggvXdSxLV4gc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-v2cUX0JQeKOXmaIodR7o7MCtJe1G16dVG7mWT+y+FWU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A32035">
@@ -1858,8 +1858,22 @@ function oeLwX(r) {
   if (r.article === "de") return L3(`${W} is een de-woord, zoals de meeste woorden.`, `${W} est un mot en de, comme la plupart des mots.`, `${W} is a de-word, like most words.`);
   return L3(`${W} is een het-woord. Leer het lidwoord samen met het woord.`, `${W} est un mot en het. Apprends l'article avec le mot.`, `${W} is a het-word. Learn the article together with the word.`);
 }
+const oeGapC = new WeakMap(), OE_LET = /\p{L}/u;
 function oeGap(r) {
+  const c = oeGapC.get(r); if (c && c[0] === r.sentence && c[1] === r.word) return c[2];
+  const g = oeGap0(r); oeGapC.set(r, [r.sentence, r.word, g]); return g;
+}
+function oeGap0(r) {
   const s = r.sentence || ""; if (!s || !r.word) return "";
+  const ls = s.toLowerCase(), lw = r.word.toLowerCase();
+  if (!ls.includes(lw)) return "";
+  // Snel zoeken zonder nieuwe RegExp per woord; alleen bij speciale tekens (andere lengte na kleine letters) de oude manier.
+  if (ls.length === s.length && lw.length === r.word.length) {
+    for (let i = ls.indexOf(lw); i >= 0; i = ls.indexOf(lw, i + 1)) {
+      if ((i === 0 || !OE_LET.test(s[i - 1])) && (i + lw.length >= s.length || !OE_LET.test(s[i + lw.length]))) return s.slice(0, i) + "___" + s.slice(i + lw.length);
+    }
+    return "";
+  }
   const re = new RegExp(`(^|[^\\p{L}])(${reEsc(r.word)})(?=[^\\p{L}]|$)`, "iu");
   return re.test(s) ? s.replace(re, "$1___") : "";
 }
@@ -2267,13 +2281,20 @@ function luLine(k, i, id, done) {
 const oeDtItems = () => OE_DT.concat(OE_EX, OE_TT, OE_BN, OE_GR).map((o) => ({ ...o, r: o.img ? oeById(o.img) || null : null }));
 // Woordenboek: vertaling kiezen. Foute keuzes hebben geen enkel vertaalwoord gemeen met het juiste woord (dus nooit twee keer "quand").
 const OE_STOP = new Set("le la les l de du des d un une et ou à a an the to of in on for with word mot en het".split(" "));
-const oeTok = (r) => new Set(((r.wordFr || "") + " " + (r.wordEn || "")).toLowerCase().split(/[^\p{L}]+/u).filter((w) => w.length > 1 && !OE_STOP.has(w)));
+const oeTokC = new WeakMap(), oeTok = (r) => oeTokC.get(r) || oeTokC.set(r, oeTok0(r)).get(r), oeTok0 = (r) => new Set(((r.wordFr || "") + " " + (r.wordEn || "")).toLowerCase().split(/[^\p{L}]+/u).filter((w) => w.length > 1 && !OE_STOP.has(w)));
+// Snel willekeurige foute keuzes zoeken: eerst losse proeven, pas als dat niets geeft de hele lijst (bij 1600+ woorden scheelt dat seconden).
+function oePick(list, ok, k) {
+  const out = [], seen = new Set();
+  for (let n = 0; n < 300 && out.length < k && list.length; n++) { const x = list[(Math.random() * list.length) | 0]; if (seen.has(x)) continue; seen.add(x); if (ok(x)) out.push(x); }
+  if (out.length >= k) return out;
+  return out.concat(shuffle(list.filter((x) => !seen.has(x) && ok(x))).slice(0, k - out.length));
+}
 function oeBet(r) {
   if (!r.wordFr && !r.wordEn) return null;
   const mine = oeTok(r);
-  const pool = userWords.filter((x) => posOf(x) && x.id !== r.id && x.word !== r.word && (x.wordFr || x.wordEn) && ![...oeTok(x)].some((w) => mine.has(w)));
-  const same = shuffle(pool.filter((x) => x.group && x.group === r.group)), rest = shuffle(pool.filter((x) => !(x.group && x.group === r.group)));
-  const opts = same.slice(0, 1).concat(rest).slice(0, 2);
+  const okX = (x) => posOf(x) && x.id !== r.id && x.word !== r.word && (x.wordFr || x.wordEn) && ![...oeTok(x)].some((w) => mine.has(w));
+  const same = r.group ? oePick(userWords, (x) => x.group === r.group && okX(x), 1) : [];
+  const opts = same.concat(oePick(userWords, (x) => !(x.group && x.group === r.group) && okX(x), 2 - same.length));
   return opts.length < 2 ? null : { t: "bet", r, opts: [r.id, ...opts.map((x) => x.id)] };
 }
 // Woordenboek: welk woordje past in de zin? Foute keuzes komen uit een heel andere woordsoort, zodat er maar één past.
@@ -2284,8 +2305,8 @@ function oeWb(r) {
   const p = posOf(r); if (!p || p === "uit") return null;
   const g = oeGap(r); if (!g) return null;
   const atEnd = /___[.?!]?$/.test(g), cap = g.startsWith("___");
-  const pool = userWords.filter((x) => { const q = posOf(x); return q && x.id !== r.id && x.word.toLowerCase() !== r.word.toLowerCase() && !x.word.includes(" ") && ["vnw", "vw", "vz", "vrw", "zn"].includes(q) && OE_FAM[q] !== OE_FAM[p] && !(x.group && x.group === r.group) && !OE_NOFOUT.test(x.group || "") && !/^(u|dat|die|zijn|haar|fout|dag|voor|na|tijd)$/i.test(x.word) && !(atEnd && (q === "vz" || q === "vrw" || q === "zn")); });
-  const pick = shuffle(pool).slice(0, 2); if (pick.length < 2) return null;
+  const okX = (x) => { const q = posOf(x); return q && x.id !== r.id && x.word.toLowerCase() !== r.word.toLowerCase() && !x.word.includes(" ") && ["vnw", "vw", "vz", "vrw", "zn"].includes(q) && OE_FAM[q] !== OE_FAM[p] && !(x.group && x.group === r.group) && !OE_NOFOUT.test(x.group || "") && !/^(u|dat|die|zijn|haar|fout|dag|voor|na|tijd)$/i.test(x.word) && !(atEnd && (q === "vz" || q === "vrw" || q === "zn")); };
+  const pick = oePick(userWords, okX, 2); if (pick.length < 2) return null;
   const C = (w) => (cap ? w.charAt(0).toUpperCase() + w.slice(1) : w);
   return { t: "wb", r, s: g, ans: C(r.word), opts: [C(r.word), ...pick.map((x) => C(x.word))] };
 }
