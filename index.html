@@ -2,7 +2,7 @@
 <html lang="nl" data-site="1">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vhRDRSmXjz+MUZUzrPLI0gOMetr2jtwjCZvmeiCouCI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cx4H0sD4DD/+CmeoxB98ChkxaE615kOUcDEZSatTu3U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A32035">
@@ -499,6 +499,7 @@ mark.sw-bad{background:color-mix(in srgb,var(--fire,#b3261e) 18%,transparent);co
 .les-end .btn.primary{background:var(--c);border-color:var(--c)}
 .les-res .les-big{margin:0;font-size:3rem;line-height:1}.les-res.ok .oe-score{color:#2E8B57}.les-res.ko .oe-score{color:#C9961A}
 mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-weight:800}.zd-q{font:600 .85rem var(--font-body,inherit);color:var(--muted)}
+.kind-bar{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 4px}.kind-bar .tiles-h{margin:0}.kind-back{display:inline-flex;align-items:center;gap:4px}.kind-back svg{width:18px;height:18px}
 .lwc{display:inline-block;padding:0 7px;border-radius:7px;color:#fff;font-weight:800;line-height:1.35}.lwc-de{background:#4F86C6}.lwc-het{background:#E07A4F}
 .oe-tw td{padding:8px;border-bottom:1px solid var(--line)}.oe-tw td.hi{color:var(--rood);font-weight:700}
 .oe-tip{margin:0;background:var(--rood-zacht);border-radius:10px;padding:10px 14px;font-size:.95rem}
@@ -1103,6 +1104,7 @@ function setHidden(ids) { hiddenStarters = new Set(ids || []); renderGrid(); if 
 /* ---------- groepen binnen een thema (bv. Onderhoud: Doeken, Sponzen) ---------- */
 let groups = []; // [{ nl, fr, en }] in vaste volgorde
 let sub = ""; // gekozen groep binnen het thema, "" = alle
+let kind = "", kindFor = ""; // gekozen soort (woord/handeling/gevoel) binnen een thema
 let contacts = [], contactsEditing = false;
 const cleanContacts = (c) => (Array.isArray(c) ? c : []).map((x) => ({ name: String((x && x.name) || "").trim().slice(0, 80), email: String((x && x.email) || "").trim().slice(0, 120) })).filter((x) => x.name || x.email);
 function setContacts(c) { contacts = cleanContacts(c); renderContacts(); }
@@ -1139,7 +1141,7 @@ function byGroup(a, b) {
   const oa = a.order ?? Infinity, ob = b.order ?? Infinity;
   return oa !== ob ? oa - ob : a.word.localeCompare(b.word, "nl");
 }
-const themeGroups = (th) => { const seen = new Set(userWords.filter((r) => r.theme === th).map((r) => r.group || "")); return seen.size > 1 || !seen.has("") ? [...seen].sort((a, b) => (a ? groupIdx(a) : -1) - (b ? groupIdx(b) : -1) || a.localeCompare(b, "nl")) : []; };
+const themeGroups = (th) => { const seen = new Set(userWords.filter((r) => r.theme === th && (!kind || soortOf(r) === kind)).map((r) => r.group || "")); return seen.size > 1 || !seen.has("") ? [...seen].sort((a, b) => (a ? groupIdx(a) : -1) - (b ? groupIdx(b) : -1) || a.localeCompare(b, "nl")) : []; };
 function allWords() {
   const showStarter = prefs.get("starter", true);
   const own = userWords.slice().sort((a, b) => a.word.localeCompare(b.word, "nl"));
@@ -1207,15 +1209,20 @@ addEventListener("appinstalled", () => { instPrompt = null; prefs.set("instHide"
 function renderGrid() {
   syncTabs(); renderInstall(); saveHash();
   if (filter === "all" && !query.trim()) { renderSub(); renderTiles(); return; }
+  if (kindFor !== filter) { kind = ""; kindFor = filter; }
+  const kinds = themeKinds(filter);
+  if (kinds.length < 2) kind = "";
+  if (kinds.length > 1 && !kind && !query.trim()) { renderSub(); $("subchips").hidden = true; renderKindTiles(kinds); return; }
   const q = query.trim().toLowerCase();
   const gs = renderSub();
-  list = allWords().filter((r) => (filter === "all" || filter === "every" || (filter === "fav" ? isFav(r) : r.theme === filter)) && (!sub || q || (r.group || "~") === sub) && (!q || [spoken(r), r.wordFr, r.wordEn].some((t) => t && t.toLowerCase().includes(q))));
+  list = allWords().filter((r) => (filter === "all" || filter === "every" || (filter === "fav" ? isFav(r) : r.theme === filter)) && (!kind || q || (!r.starter && soortOf(r) === kind)) && (!sub || q || (r.group || "~") === sub) && (!q || [spoken(r), r.wordFr, r.wordEn].some((t) => t && t.toLowerCase().includes(q))));
   const heads = gs.length && !q;
   if (heads) list.sort((a, b) => (a.starter ? 1 : 0) - (b.starter ? 1 : 0) || (a.starter ? 0 : byGroup(a, b)));
   const c = filter !== "all" && filter !== "fav" ? themeOf(filter).c : "";
   let last = null;
   const head = (r) => { if (!heads || sub) return ""; if (r.starter) { if (last === "\u0000") return ""; last = "\u0000"; return `<h3 class="grp" style="--c:${c}">${esc(both("Voorbeelden", { fr: "Exemples", en: "Examples" }[helpLang]))}</h3>`; } const g = r.group || ""; if (g === last) return ""; last = g; const n = list.filter((x) => !x.starter && (x.group || "") === g).length; return `<h3 class="grp" style="--c:${c}">${esc(groupName(g))} <span class="n">${n}</span></h3>`; };
-  $("grid").innerHTML = list.length ? list.map((r, i) => head(r) + `
+  const kHead = kind && !q ? `<div class="kind-bar" style="--c:${c}"><button class="btn kind-back" data-kback><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>${esc(flat(both(themeName(filter).split("\n")[0], "")))}</button><h2 class="tiles-h">${esc(flat(both(KINDS[kind].nl, KINDS[kind][helpLang])))}</h2></div>` : "";
+  $("grid").innerHTML = kHead + (list.length ? list.map((r, i) => head(r) + `
     <div class="card" role="button" tabindex="0" data-i="${i}" style="--c:${themeOf(r.theme).c}" aria-label="${esc(spoken(r))}">
       ${r.starter ? `<span class="badge">${t("example")}</span>` : soortOf(r) !== "woord" ? `<span class="badge soort">${esc(SOORT[soortOf(r)].nl)}</span>` : ""}${r.hasVideo ? `<span class="vid-badge"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l7 4-7 4z"/></svg>${t("video")}</span>` : ""}
       <button class="fav" data-fav="${i}" aria-pressed="${isFav(r)}" aria-label="${t(isFav(r) ? "favRemove" : "favAdd")}">${HEART}</button>
@@ -1223,7 +1230,13 @@ function renderGrid() {
       <div class="label" style="position:relative"><span class="w${r.word.length > 12 ? " long" : ""}">${wordHtml(r)}</span>${helpLang !== "nl" && trWord(r, helpLang) ? `<span class="tr" lang="${helpLang}">${esc(trWord(r, helpLang))}</span>` : ""}
         <button class="say" data-say="${i}" aria-label="${esc(t("listenTo", spoken(r)))}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 010 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       </div>
-    </div>`).join("") : `<p class="empty">${filter === "fav" && !q ? t("noFav") : q ? esc(t("notFound", query)) : (store.canWrite ? "Nog geen woorden in dit thema. Voeg er een toe met de knop onderaan." : t("emptyTheme"))}</p>`;
+    </div>`).join("") : `<p class="empty">${filter === "fav" && !q ? t("noFav") : q ? esc(t("notFound", query)) : (store.canWrite ? "Nog geen woorden in dit thema. Voeg er een toe met de knop onderaan." : t("emptyTheme"))}</p>`);
+}
+function renderKindTiles(kinds) {
+  list = [];
+  const th = themeOf(filter), L = (nl, fr, en) => both(nl, { fr, en }[helpLang]);
+  const tiles = kinds.map((k) => { const ws = userWords.filter((r) => r.theme === filter && soortOf(r) === k), pic = ws.find((r) => store.imageUrl(r)); return { k, n: ws.length, img: pic ? store.imageUrl(pic) : "", name: both(KINDS[k].nl, KINDS[k][helpLang]) }; });
+  $("grid").innerHTML = `<h2 class="tiles-h">${esc(flat(L("Wat zoek je?", "Que cherches-tu ?", "What are you looking for?")))}</h2><div class="tiles">` + tiles.map((x) => `<button class="tile" data-kind="${x.k}" style="--c:${th.c}">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : ""}<i class="dot"></i><span><b>${esc(x.name.split("\n")[0])}</b>${x.name.includes("\n") ? `<em>${esc(x.name.split("\n")[1])}</em>` : ""}<small>${x.n} ${x.n === 1 ? "woord" : "woorden"}</small></span></button>`).join("") + "</div>";
 }
 function renderNotice() {
   const own = userWords.length;
@@ -1376,6 +1389,8 @@ $("q-close").onclick = () => { stopAudio(); synth && synth.cancel(); closeOverla
 /* ---------- soort: woord, handeling of gevoel ---------- */
 const SOORT = { woord: { nl: "Woord", fr: "Mot", en: "Word" }, handeling: { nl: "Handeling", fr: "Action", en: "Action" }, gevoel: { nl: "Gevoel", fr: "Ressenti", en: "Feeling" } };
 const soortOf = (r) => (r && SOORT[r.soort] ? r.soort : "woord");
+const KINDS = { woord: { nl: "Voorwerpen", fr: "Objets", en: "Objects" }, handeling: { nl: "Handelingen", fr: "Actions", en: "Actions" }, gevoel: { nl: "Gevoelens", fr: "Ressentis", en: "Feelings" } };
+const themeKinds = (th) => (th === "all" || th === "every" || th === "fav" || th === "woordenboek" ? [] : Object.keys(KINDS).filter((k) => userWords.some((r) => r.theme === th && soortOf(r) === k)));
 // Woordsoort voor het thema Woordenboek (veld pos).
 const POS = {
   vw: { nl: "Verbindingswoord", fr: "Mot de liaison", en: "Linking word" }, bw: { nl: "Bijwoord", fr: "Adverbe", en: "Adverb" },
@@ -2760,6 +2775,7 @@ function appBack() {
   if (vis("view")) return tap("v-close");
   for (const [o, b] of [["editor", "e-cancel"], ["logins", "lg-close"], ["vt", "vt-close"], ["about", "ab-close"], ["settings", "s-close"], ["quiz", "q-close"]]) if (vis(o)) return tap(b);
   if (vis("oefen")) return tap("oe-back") || tap("oe-hback") || tap("oe-close");
+  if (kind && !query && themeKinds(filter).length > 1) { kind = ""; sub = ""; renderGrid(); return true; }
   if (filter !== "all" || query) { goHome(); return true; }
   return false;
 }
@@ -2853,7 +2869,7 @@ $("tabbar").addEventListener("click", (e) => { const b = e.target.closest("[data
   stopAudio(); synth && synth.cancel(); ["view", "quiz", "oefen", "settings", "speech-help", "about", "vt"].forEach((id) => { if (!$(id).hidden) closeOverlay(id); });
   if (k === "quiz") { openOefen(); return; } if (k === "vt") { openVertaal(); return; } if (k === "set") { $("btn-settings").click(); return; }
   filter = k === "fav" ? "fav" : "all"; sub = ""; renderChips(); renderGrid(); window.scrollTo({ top: 0, behavior: "smooth" }); });
-$("grid").addEventListener("click", (e) => { const tl = e.target.closest("[data-tile]"); if (!tl) return; filter = tl.dataset.tile; sub = ""; renderChips(); renderGrid(); window.scrollTo({ top: Math.max(0, document.querySelector(".hero").offsetHeight - 10), behavior: "smooth" }); });
+$("grid").addEventListener("click", (e) => { const kt = e.target.closest("[data-kind]"), kb = e.target.closest("[data-kback]"); if (kt || kb) { kind = kt ? kt.dataset.kind : ""; sub = ""; renderGrid(); window.scrollTo({ top: Math.max(0, document.querySelector(".hero").offsetHeight - 10), behavior: "smooth" }); return; } const tl = e.target.closest("[data-tile]"); if (!tl) return; filter = tl.dataset.tile; sub = ""; renderChips(); renderGrid(); window.scrollTo({ top: Math.max(0, document.querySelector(".hero").offsetHeight - 10), behavior: "smooth" }); });
 addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > document.querySelector(".hero").offsetHeight - 20), { passive: true });
 $("f-theme").addEventListener("change", (e) => { filter = e.target.value; sub = ""; prefs.set("filter", filter); renderChips(); renderGrid(); });
 $("f-group").addEventListener("change", (e) => { sub = e.target.value; renderGrid(); });
