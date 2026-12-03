@@ -367,6 +367,19 @@ html body .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0
 #oefen.oe-home>.inner>.bar{display:none}
 #oefen{overflow-x:hidden}#oefen.oe-wide>.inner{max-width:960px}
 html body #oefen .tile .oe-ldot{display:grid;place-items:center;width:28px;height:28px;font:800 .9rem/1 var(--font-display);font-style:normal;color:#fff;background:color-mix(in srgb,var(--c) 85%,#000)}
+.lpath{position:relative;display:flex;flex-direction:column;gap:12px;margin:8px 0 18px;padding-left:0}
+.lpath::before{content:"";position:absolute;left:31px;top:24px;bottom:24px;border-left:4px dotted color-mix(in srgb,var(--ink) 22%,transparent)}
+.lpath .lp{position:relative;display:flex;align-items:center;gap:14px;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:0;border-radius:18px;padding:12px 14px 12px 8px;cursor:pointer;box-shadow:0 2px 0 color-mix(in srgb,var(--c) 30%,transparent);transition:transform .12s}
+.lpath .lp:nth-child(even){margin-left:14px}.lpath .lp:active{transform:scale(.98)}
+.lp-c{position:relative;flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;border:3px solid var(--c);font-size:1.45rem;font-style:normal;line-height:1}
+.lp.done .lp-c{background:color-mix(in srgb,var(--c) 18%,#fff)}
+.lp.nx .lp-c{box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 35%,transparent);animation:lpPulse 1.8s ease-in-out infinite}
+@keyframes lpPulse{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--c) 12%,transparent)}}
+@media (prefers-reduced-motion:reduce){.lp.nx .lp-c{animation:none}}
+.lp-ok{position:absolute;right:-6px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#2E8B57;color:#fff;font:800 .75rem/20px var(--font-display);text-align:center;border:2px solid #fff}
+.lp-t{display:flex;flex-direction:column;min-width:0}.lp-t b{font:700 1rem/1.25 var(--font-display)}.lp-t em{font-style:normal;font-size:.85rem;color:var(--muted)}.lp-t small{font-size:.8rem;color:color-mix(in srgb,var(--c) 70%,#000);margin-top:2px}
+.lp-t .lp-st{display:inline-block;align-self:flex-start;margin-top:5px;padding:1px 9px;border-radius:99px;font-weight:700;font-size:.75rem}
+.lp-st.ok{background:#DDF1E4;color:#1F6B41}.lp-st.nx{background:var(--c);color:#fff}
 .oe-gtiles{margin-top:2px}
 html body .hero.oe-hero{margin:calc(-12px - env(safe-area-inset-top,0px)) 0 14px calc(50% - 50vw);width:100vw;box-sizing:border-box}
 html body .hero.oe-hero .in{padding-bottom:34px}
@@ -2220,7 +2233,7 @@ function oeListen(k) {
     ${done ? `<div class="lu-fb">${a === 0 ? `<b class="lu-good">${bi(OE_UI.good)}</b>` : `<p>${bi(LU_UI.bad)} <b>${esc(q.o[0])}</b></p>`}<button class="btn" data-again="${q.line}">${OE_SPK}${esc(LU_UI.again.nl)}</button></div>` : ""}</div>`; });
   if (Object.keys(st.ans).length === c.qs.length) h += `<p class="lu-score">${bi(OE_UI.right(right))} / ${c.qs.length}</p><button class="btn" id="lu-redo">${esc(OE_UI.again.nl)}</button>`;
   h += `</article>`;
-  if (OE_LU[k + 1]) h += `<button class="btn" id="lu-next">${esc(OE_UI.next.nl)}: ${esc(OE_LU[k + 1].title.nl)}</button>`;
+  if (OE_LU[k + 1]) h += `<button class="btn" id="lu-next">${esc(OE_SEC.next.nl)}: ${esc(OE_LU[k + 1].title.nl)}</button>`;
   const sy = $("oefen").scrollTop;
   oeSet(h, () => { luStop(); luState = null; oeHub(); });
   if (luState && Object.keys(luState.ans).length) $("oefen").scrollTop = sy;
@@ -2347,7 +2360,7 @@ function openOefen() { oeSec = null; $("oefen").hidden = false; document.body.st
 const langBar = () => `<div class="langs oe-langs" role="group" aria-label="Vertaling tonen"><p>${bi(OE_UI.help)}</p><div>${[["nl", "Nederlands"], ["fr", "Français"], ["en", "English"]].map(([k, n]) => `<button data-help="${k}" lang="${k}" aria-pressed="${helpLang === k}">${n}</button>`).join("")}</div></div>`;
 let oeRedo = null, oeSec = null; // oeSec: open onderdeel in Oefenen (null = tegels)
 const OE_SEC = {
-  lvC: { 1: "#3FA38C", 2: "var(--prac)", 3: "#7A6BC2" }, les: L3("Les", "Leçon", "Lesson"),
+  read: L3("Gelezen", "Lu", "Read"), next: L3("Volgende les", "Leçon suivante", "Next lesson"), lvC: { 1: "#3FA38C", 2: "var(--prac)", 3: "#7A6BC2" }, les: L3("Les", "Leçon", "Lesson"),
   sub: L3("Kies wat je wil oefenen", "Choisis ce que tu veux pratiquer", "Choose what you want to practise"),
   quiz: { c: "var(--rood)", name: L3("Quiz", "Quiz", "Quiz") },
   mix: { c: "#3FA38C", name: L3("Alles door elkaar", "Tout mélangé", "All mixed") },
@@ -2379,7 +2392,7 @@ function oeHub() {
     ${oeSec === "lu" ? `<p class="oe-muted">${bi(LU_UI.d)}</p>
     <div class="oe-lessons">${luIdx.map((i, j) => { const c = OE_LU[i]; return `${all && (!j || c.lv !== OE_LU[luIdx[j - 1]].lv) ? `<h4 class="oe-grp">${esc(OE_UI.lvl.nl)} ${c.lv}: ${bi(OE_UI.lvD[c.lv])}</h4>` : ""}<button class="oe-lesson oe-lu" data-lu="${i}"><span class="oe-num lu-num">${OE_SPK}</span><span><b>${bi(c.title)}</b><small>${esc(c.sub.nl)} · ${esc(LU_UI.zin(c.lines.length).nl)}</small></span></button>`; }).join("")}</div>` : ""}
     ${oeSec === "gr" ? `
-    ${lesIdx.map((i, j) => { const l = OE_LES[i], c = OE_SEC.lvC[l.lv]; return `${!j || l.lv !== OE_LES[lesIdx[j - 1]].lv ? `${j ? "</div>" : ""}<h4 class="oe-grp">${esc(OE_UI.lvl.nl)} ${l.lv}: ${bi(OE_UI.lvD[l.lv])}</h4><div class="tiles oe-gtiles">` : ""}<button class="tile" data-l="${i}" style="--c:${c}"><i class="dot oe-ldot">${i + 1}</i><span><b>${esc(l.title.nl)}</b>${helpLang !== "nl" && l.title[helpLang] ? `<em lang="${helpLang}">${esc(l.title[helpLang])}</em>` : ""}<small>${esc(OE_SEC.les.nl)} ${i + 1}</small></span></button>`; }).join("")}</div>` : ""}`, oeSec ? () => { oeSec = null; oeHub(); } : null);
+    ${(() => { const rd = oeLesRead(), nx = lesIdx.find((i) => !rd.has(OE_LES[i].title.nl)); return lesIdx.map((i, j) => { const l = OE_LES[i], k = i % OE_LPAL.length, done = rd.has(l.title.nl), st = done ? `<small class="lp-st ok">✓ ${esc(OE_SEC.read.nl)}</small>` : i === nx ? `<small class="lp-st nx">${esc(OE_SEC.next.nl)}</small>` : ""; return `${!j || l.lv !== OE_LES[lesIdx[j - 1]].lv ? `${j ? "</div>" : ""}<h4 class="oe-grp">${esc(OE_UI.lvl.nl)} ${l.lv}: ${bi(OE_UI.lvD[l.lv])}</h4><div class="lpath">` : ""}<button class="lp${done ? " done" : ""}${i === nx ? " nx" : ""}" data-l="${i}" style="--bg:${OE_LPAL[k][0]};--c:${OE_LPAL[k][1]}"><i class="lp-c" aria-hidden="true">${OE_LICON[l.title.nl] || "📘"}${done ? '<span class="lp-ok">✓</span>' : ""}</i><span class="lp-t"><b>${esc(l.title.nl)}</b>${helpLang !== "nl" && l.title[helpLang] ? `<em lang="${helpLang}">${esc(l.title[helpLang])}</em>` : ""}<small>${esc(OE_SEC.les.nl)} ${i + 1}</small>${st}</span></button>`; }).join(""); })()}</div>` : ""}`, oeSec ? () => { oeSec = null; oeHub(); } : null);
   $("oe-title").innerHTML = bi(oeSec ? OE_SEC[oeSec].name : OE_UI.title);
   $("oefen").classList.add("oe-home");
   if ($("oe-hback")) $("oe-hback").onclick = () => { oeSec = null; oeHub(); };
@@ -2393,6 +2406,9 @@ function oeHub() {
   $("oe-body").querySelectorAll("[data-l]").forEach((b) => (b.onclick = () => oeLesson(+b.dataset.l)));
   $("oe-body").querySelectorAll(".oe-lu").forEach((b) => (b.onclick = () => { luState = null; oeListen(+b.dataset.lu); }));
 }
+const OE_LPAL = [["#FCE3D6", "#E07A4F"], ["#DDEBFA", "#4F86C6"], ["#E4F3D8", "#5E9E3E"], ["#F3E2F6", "#A065BB"], ["#FFF0C7", "#C9961A"], ["#D7F0EC", "#2E9C8F"], ["#FBDDE3", "#C9506E"], ["#E5E3F7", "#6E62BE"]];
+const OE_LICON = { "Zo maak je een zin": "🧩", "De of het?": "🏷️", "Woord, handeling of gevoel?": "🙋", "Eén of meer?": "🍎", "Tijd en afspraken": "🕒", "De tijden: nu, vroeger, later": "⏳", "OTT: onvoltooid tegenwoordige tijd": "▶️", "Ik, mij, hem, haar: persoonlijke voornaamwoorden": "👥", "Niet of geen?": "🚫", "Waar is het?": "📍", "Hoe is het? Bijvoeglijke naamwoorden": "🎨", "Beleefd praten met een bewoner": "🤝", "VTT: voltooid tegenwoordige tijd": "✅", "OVT: onvoltooid verleden tijd": "⏪", "OTTT: onvoltooid tegenwoordige toekomende tijd": "⏩", "OVTT: onvoltooid verleden toekomende tijd": "🔮", "Zich wassen: wederkerende werkwoorden": "🧼", "Zinnen verbinden: want, omdat, als, toen": "🔗", "Wachten op, zorgen voor: vaste voorzetsels": "📌", "d, t of dt?": "✏️", "VVT: voltooid verleden tijd": "📜", "VTTT: voltooid tegenwoordige toekomende tijd": "🗓️", "VVTT: voltooid verleden toekomende tijd": "💭", "De bewoner die ziek is: die en dat": "👉", "Het woordje er": "🔎", "De lijdende vorm: het bed wordt opgemaakt": "🛏️", "Hij zegt dat...: woorden doorgeven": "💬" };
+const oeLesRead = () => new Set(prefs.get("lesRead", []));
 const oeLesOf = (it) => { const i = it.tt ? OE_LES.findIndex((l) => l.tag === it.tt) : -1; return i >= 0 ? i : OE_LES.findIndex((l) => l.oef === it.t); };
 function oeStart(type, words, back, tag, lvf) {
   let items = oeItems(words || oePool());
@@ -2529,6 +2545,7 @@ function oeEnd() {
 function oeLesson(i, back) {
   oeRedo = () => oeLesson(i, back);
   const l = OE_LES[i]; if (!l) return;
+  { const rd = oeLesRead(); if (!rd.has(l.title.nl)) { rd.add(l.title.nl); prefs.set("lesRead", [...rd]); } }
   const ex = (e) => { const w = e.img && oeById(e.img); return `<div class="oe-exr">${w && oeHasPic(w) ? `<img src="${esc(store.imageUrl(w))}" alt="">` : ""}<p><b>${esc(e.nl)}</b>${helpLang !== "nl" ? `<span class="oe-tr" lang="${helpLang}">${esc(e[helpLang])}</span>` : ""}</p><button class="oe-listen" data-say="${esc(e.nl)}" aria-label="${esc(t("listen"))}">${OE_SPK}</button></div>`; };
   let h = `<article class="oe-card oe-les"><p class="oe-kind">${bi(OE_UI.les(i + 1, OE_LES.length))} · ${esc(OE_UI.lvl.nl)} ${l.lv}</p><h3 class="oe-q">${bi(l.title)}</h3>`;
   for (const b of l.blocks) {
