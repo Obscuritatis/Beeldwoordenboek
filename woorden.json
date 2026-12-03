@@ -9,6 +9,7 @@
       "sentenceFr": "Je lis au résident un passage du livre.",
       "wordEn": "book",
       "sentenceEn": "I read the resident a passage from the book.",
+      "group": "Vrije tijd en hobby's",
       "oef": [
         {
           "t": "lw",
@@ -47,6 +48,7 @@
       "sentenceFr": "Madame tricote une écharpe avec les aiguilles à tricoter.",
       "wordEn": "knitting needles",
       "sentenceEn": "The lady knits a scarf with the knitting needles.",
+      "group": "Vrije tijd en hobby's",
       "oef": [
         {
           "s": "Mevrouw breit een sjaal.",
@@ -86,6 +88,7 @@
       "sentenceFr": "Après la toilette, je mets du déodorant au résident.",
       "wordEn": "deodorant",
       "sentenceEn": "After washing, I put deodorant on the resident.",
+      "group": "Verzorging",
       "id": "wallegdeodorant",
       "createdAt": 1795687146299,
       "image": "media/wallegdeodorant.jpg"
@@ -99,6 +102,7 @@
       "sentenceFr": "Je lave le résident sous la douche avec du gel douche.",
       "wordEn": "shower gel",
       "sentenceEn": "I wash the resident in the shower with shower gel.",
+      "group": "Verzorging",
       "id": "wallegdouchegel",
       "createdAt": 1795687146298,
       "image": "media/wallegdouchegel.jpg"
@@ -112,6 +116,7 @@
       "sentenceFr": "L'après-midi, les résidents jouent à un jeu de société.",
       "wordEn": "board game",
       "sentenceEn": "In the afternoon, the residents play a board game.",
+      "group": "Vrije tijd en hobby's",
       "oef": [
         {
           "s": "We spelen een spel.",
@@ -136,6 +141,7 @@
       "sentenceFr": "Je sèche bien le résident avec la serviette.",
       "wordEn": "towel",
       "sentenceEn": "I dry the resident well with the towel.",
+      "group": "Verzorging",
       "oef": [
         {
           "s": "Ik droog de bewoner af.",
@@ -168,6 +174,7 @@
       "sentenceFr": "Je brosse les cheveux de madame avec la brosse à cheveux.",
       "wordEn": "hairbrush",
       "sentenceEn": "I brush the lady's hair with the hairbrush.",
+      "group": "Verzorging",
       "id": "wallegharborstel",
       "createdAt": 1795687020540,
       "image": "media/wallegharborstel.jpg"
@@ -181,6 +188,7 @@
       "sentenceFr": "Je sèche les cheveux du résident avec le sèche-cheveux.",
       "wordEn": "hair dryer",
       "sentenceEn": "I dry the resident's hair with the hair dryer.",
+      "group": "Verzorging",
       "oef": [
         {
           "s": "Na het wassen droog ik het haar met de ___.",
@@ -205,6 +213,7 @@
       "sentenceFr": "Est-ce que je peux vous coiffer avec le peigne ?",
       "wordEn": "comb",
       "sentenceEn": "May I comb your hair with the comb?",
+      "group": "Verzorging",
       "oef": [
         {
           "s": "Ik kam het haar van mevrouw met de ___.",
@@ -229,6 +238,7 @@
       "sentenceFr": "Voulez-vous lire le journal, monsieur ?",
       "wordEn": "newspaper",
       "sentenceEn": "Would you like to read the newspaper, sir?",
+      "group": "Vrije tijd en hobby's",
       "oef": [
         {
           "s": "Meneer leest de krant.",
@@ -253,6 +263,7 @@
       "sentenceFr": "J'aide le résident avec la colle pendant l'atelier bricolage.",
       "wordEn": "glue",
       "sentenceEn": "I help the resident with the glue during the craft activity.",
+      "group": "Vrije tijd en hobby's",
       "id": "walleglijm",
       "createdAt": 1795688530587,
       "image": "media/walleglijm.jpg"
@@ -266,6 +277,7 @@
       "sentenceFr": "Je coupe prudemment les ongles du résident avec le coupe-ongles.",
       "wordEn": "nail clipper",
       "sentenceEn": "I carefully cut the resident's nails with the nail clipper.",
+      "group": "Verzorging",
       "id": "wallegnagelknipper",
       "createdAt": 1795687519422,
       "image": "media/wallegnagelknipper.jpg"
@@ -279,6 +291,7 @@
       "sentenceFr": "Je fais un puzzle avec le résident.",
       "wordEn": "jigsaw puzzle",
       "sentenceEn": "I do a jigsaw puzzle together with the resident.",
+      "group": "Vrije tijd en hobby's",
       "oef": [
         {
           "ans": "maken",
@@ -309,6 +322,7 @@
       "sentenceFr": "Je rase monsieur chaque matin avec le rasoir électrique.",
       "wordEn": "electric shaver",
       "sentenceEn": "I shave the gentleman every morning with the electric shaver.",
+      "group": "Verzorging",
       "oef": [
         {
           "t": "lw",
@@ -332,6 +346,7 @@
       "sentenceFr": "Monsieur se rase lui-même avec le rasoir.",
       "wordEn": "razor",
       "sentenceEn": "The gentleman shaves himself with the razor.",
+      "group": "Verzorging",
       "id": "wallegscheermesje",
       "createdAt": 1795687146300,
       "image": "media/wallegscheermesje.jpg"
@@ -345,6 +360,7 @@
       "sentenceFr": "Je lave les cheveux du résident avec du shampooing.",
       "wordEn": "shampoo",
       "sentenceEn": "I wash the resident's hair with shampoo.",
+      "group": "Verzorging",
       "oef": [
         {
           "ans": "wast",
@@ -375,6 +391,7 @@
       "sentenceFr": "On fait une partie avec les cartes à jouer ?",
       "wordEn": "playing cards",
       "sentenceEn": "Shall we play a game with the playing cards?",
+      "group": "Vrije tijd en hobby's",
       "id": "wallegspeelkaarten",
       "createdAt": 1795688253198,
       "image": "media/wallegspeelkaarten.jpg"
@@ -388,6 +405,7 @@
       "sentenceFr": "Je brosse les dents du résident avec la brosse à dents.",
       "wordEn": "toothbrush",
       "sentenceEn": "I brush the resident's teeth with the toothbrush.",
+      "group": "Verzorging",
       "oef": [
         {
           "s": "Ik poets de tanden van de bewoner.",
@@ -420,6 +438,7 @@
       "sentenceFr": "Je mets un peu de dentifrice sur la brosse à dents du résident.",
       "wordEn": "toothpaste",
       "sentenceEn": "I put a little toothpaste on the resident's toothbrush.",
+      "group": "Verzorging",
       "oef": [
         {
           "s": "Doe een beetje ___ op de tandenborstel.",
@@ -444,6 +463,7 @@
       "sentenceFr": "Madame aime feuilleter le magazine.",
       "wordEn": "magazine",
       "sentenceEn": "The lady likes to leaf through the magazine.",
+      "group": "Vrije tijd en hobby's",
       "oef": [
         {
           "t": "lw",
@@ -467,6 +487,7 @@
       "sentenceFr": "Je lave le visage du résident avec un gant de toilette chaud.",
       "wordEn": "washcloth",
       "sentenceEn": "I wash the resident's face with a warm washcloth.",
+      "group": "Verzorging",
       "id": "wallegwashandje",
       "createdAt": 1795687297323,
       "image": "media/wallegwashandje.jpg"
@@ -480,6 +501,7 @@
       "sentenceFr": "Quelle couleur de laine voulez-vous utiliser ?",
       "wordEn": "wool",
       "sentenceEn": "Which colour of wool would you like to use?",
+      "group": "Vrije tijd en hobby's",
       "id": "wallegwol",
       "createdAt": 1795688530589,
       "image": "media/wallegwol.jpg"
@@ -493,6 +515,7 @@
       "sentenceFr": "Madame, voici un mouchoir pour votre nez.",
       "wordEn": "handkerchief",
       "sentenceEn": "Here is a handkerchief for your nose, madam.",
+      "group": "Verzorging",
       "id": "wallegzakdoek",
       "createdAt": 1795687519424,
       "image": "media/wallegzakdoek.jpg"
@@ -506,6 +529,7 @@
       "sentenceFr": "Lave-toi les mains avec de l'eau et du savon avant d'aider le résident.",
       "wordEn": "soap",
       "sentenceEn": "Wash your hands with soap and water before you help the resident.",
+      "group": "Verzorging",
       "oef": [
         {
           "s": "Ik was mijn handen met water en ___.",
@@ -22492,6 +22516,7 @@
       "sentenceFr": "Je vous aide à fermer votre soutien-gorge.",
       "wordEn": "the bra",
       "sentenceEn": "I'll help you fasten your bra.",
+      "group": "Kleding",
       "id": "wkleding-beha",
       "createdAt": 1796290983369,
       "image": "media/wkleding-beha.jpg"
@@ -22505,6 +22530,7 @@
       "sentenceFr": "Ce chemisier vient d'être lavé.",
       "wordEn": "the blouse",
       "sentenceEn": "This blouse has just been washed.",
+      "group": "Kleding",
       "id": "wkleding-blouse",
       "createdAt": 1796290983378,
       "image": "media/wkleding-blouse.jpg"
@@ -22518,6 +22544,7 @@
       "sentenceFr": "Vos lunettes sont sur la table de nuit.",
       "wordEn": "the glasses",
       "sentenceEn": "Your glasses are on the bedside table.",
+      "group": "Kleding",
       "id": "wkleding-bril",
       "createdAt": 1796290983367,
       "image": "media/wkleding-bril.jpg"
@@ -22531,6 +22558,7 @@
       "sentenceFr": "Quel pantalon voulez-vous porter aujourd'hui ?",
       "wordEn": "the trousers",
       "sentenceEn": "Which trousers would you like to wear today?",
+      "group": "Kleding",
       "id": "wkleding-broek",
       "createdAt": 1796290983359,
       "image": "media/wkleding-broek.jpg"
@@ -22544,6 +22572,7 @@
       "sentenceFr": "Mettez vos gants pour la promenade.",
       "wordEn": "the gloves",
       "sentenceEn": "Put on your gloves for the walk.",
+      "group": "Kleding",
       "id": "wkleding-handschoenen",
       "createdAt": 1796290983364,
       "image": "media/wkleding-handschoenen.jpg"
@@ -22557,6 +22586,7 @@
       "sentenceFr": "Est-ce que je boutonne votre chemise ?",
       "wordEn": "the shirt",
       "sentenceEn": "Shall I button up your shirt?",
+      "group": "Kleding",
       "id": "wkleding-hemd",
       "createdAt": 1796290983377,
       "image": "media/wkleding-hemd.jpg"
@@ -22570,6 +22600,7 @@
       "sentenceFr": "Mettez votre chapeau contre le soleil.",
       "wordEn": "the hat",
       "sentenceEn": "Put on your hat against the sun.",
+      "group": "Kleding",
       "id": "wkleding-hoed",
       "createdAt": 1796290983374,
       "image": "media/wkleding-hoed.jpg"
@@ -22583,6 +22614,7 @@
       "sentenceFr": "Quelle heure est-il à votre montre ?",
       "wordEn": "the watch",
       "sentenceEn": "What time is it on your watch?",
+      "group": "Kleding",
       "id": "wkleding-horloge",
       "createdAt": 1796290983373,
       "image": "media/wkleding-horloge.jpg"
@@ -22596,6 +22628,7 @@
       "sentenceFr": "Je vais chercher votre manteau, parce qu'il pleut.",
       "wordEn": "the coat",
       "sentenceEn": "I'll get your coat, because it's raining.",
+      "group": "Kleding",
       "id": "wkleding-jas",
       "createdAt": 1796290983365,
       "image": "media/wkleding-jas.jpg"
@@ -22609,6 +22642,7 @@
       "sentenceFr": "Vous portez une jolie robe aujourd'hui.",
       "wordEn": "the dress",
       "sentenceEn": "You are wearing a nice dress today.",
+      "group": "Kleding",
       "id": "wkleding-jurk",
       "createdAt": 1796290983368,
       "image": "media/wkleding-jurk.jpg"
@@ -22622,6 +22656,7 @@
       "sentenceFr": "Voulez-vous mettre votre robe de chambre pour le petit-déjeuner ?",
       "wordEn": "the dressing gown",
       "sentenceEn": "Would you like to put on your dressing gown for breakfast?",
+      "group": "Kleding",
       "id": "wkleding-kamerjas",
       "createdAt": 1796290983362,
       "image": "media/wkleding-kamerjas.jpg"
@@ -22635,6 +22670,7 @@
       "sentenceFr": "Voulez-vous porter votre collier aujourd'hui ?",
       "wordEn": "the necklace",
       "sentenceEn": "Would you like to wear your necklace today?",
+      "group": "Kleding",
       "id": "wkleding-ketting",
       "createdAt": 1796290983370,
       "image": "media/wkleding-ketting.jpg"
@@ -22648,6 +22684,7 @@
       "sentenceFr": "J'accroche votre robe à un cintre.",
       "wordEn": "the clothes hanger",
       "sentenceEn": "I'm hanging your dress on a clothes hanger.",
+      "group": "Kleding",
       "id": "wkleding-kleerhanger",
       "createdAt": 1796290983376,
       "image": "media/wkleding-kleerhanger.jpg"
@@ -22661,6 +22698,7 @@
       "sentenceFr": "Un bouton de votre manteau est tombé.",
       "wordEn": "the button",
       "sentenceEn": "A button has come off your coat.",
+      "group": "Kleding",
       "id": "wkleding-knoop",
       "createdAt": 1796290983385,
       "image": "media/wkleding-knoop.jpg"
@@ -22674,6 +22712,7 @@
       "sentenceFr": "Vous mettez votre bonnet ? Il fait froid dehors.",
       "wordEn": "the woolly hat",
       "sentenceEn": "Will you put on your woolly hat? It is cold outside.",
+      "group": "Kleding",
       "id": "wkleding-muts",
       "createdAt": 1796290983357,
       "image": "media/wkleding-muts.jpg"
@@ -22687,6 +22726,7 @@
       "sentenceFr": "Je prépare votre chemise de nuit pour ce soir.",
       "wordEn": "the nightdress",
       "sentenceEn": "I'm laying out your nightdress for tonight.",
+      "group": "Kleding",
       "id": "wkleding-nachtjapon",
       "createdAt": 1796290983375,
       "image": "media/wkleding-nachtjapon.jpg"
@@ -22700,6 +22740,7 @@
       "sentenceFr": "Voici un slip propre pour vous.",
       "wordEn": "the underpants",
       "sentenceEn": "Here are clean underpants for you.",
+      "group": "Kleding",
       "id": "wkleding-onderbroek",
       "createdAt": 1796290983358,
       "image": "media/wkleding-onderbroek.jpg"
@@ -22713,6 +22754,7 @@
       "sentenceFr": "Je vous aide avec votre maillot de corps.",
       "wordEn": "the undershirt",
       "sentenceEn": "I'll help you with your undershirt.",
+      "group": "Kleding",
       "id": "wkleding-onderhemd",
       "createdAt": 1796290983356,
       "image": "media/wkleding-onderhemd.jpg"
@@ -22726,6 +22768,7 @@
       "sentenceFr": "Je range vos boucles d'oreilles dans la petite boîte.",
       "wordEn": "the earrings",
       "sentenceEn": "I'm putting your earrings in the little box.",
+      "group": "Kleding",
       "id": "wkleding-oorbellen",
       "createdAt": 1796290983371,
       "image": "media/wkleding-oorbellen.jpg"
@@ -22739,6 +22782,7 @@
       "sentenceFr": "Vos pantoufles sont à côté du lit.",
       "wordEn": "the slippers",
       "sentenceEn": "Your slippers are next to the bed.",
+      "group": "Kleding",
       "id": "wkleding-pantoffels",
       "createdAt": 1796290983363,
       "image": "media/wkleding-pantoffels.jpg"
@@ -22752,6 +22796,7 @@
       "sentenceFr": "Prenez votre parapluie, il pleut.",
       "wordEn": "the umbrella",
       "sentenceEn": "Take your umbrella, it's raining.",
+      "group": "Kleding",
       "id": "wkleding-paraplu",
       "createdAt": 1796290983382,
       "image": "media/wkleding-paraplu.jpg"
@@ -22765,6 +22810,7 @@
       "sentenceFr": "Je vous aide à mettre votre pyjama.",
       "wordEn": "the pyjamas",
       "sentenceEn": "I'll help you put on your pyjamas.",
+      "group": "Kleding",
       "id": "wkleding-pyjama",
       "createdAt": 1796290983360,
       "image": "media/wkleding-pyjama.jpg"
@@ -22778,6 +22824,7 @@
       "sentenceFr": "Est-ce que je ferme votre ceinture ?",
       "wordEn": "the belt",
       "sentenceEn": "Shall I fasten your belt?",
+      "group": "Kleding",
       "id": "wkleding-riem",
       "createdAt": 1796290983366,
       "image": "media/wkleding-riem.jpg"
@@ -22791,6 +22838,7 @@
       "sentenceFr": "Votre bague est trop lâche à votre doigt.",
       "wordEn": "the ring",
       "sentenceEn": "Your ring is loose on your finger.",
+      "group": "Kleding",
       "id": "wkleding-ring",
       "createdAt": 1796290983372,
       "image": "media/wkleding-ring.jpg"
@@ -22804,6 +22852,7 @@
       "sentenceFr": "La fermeture éclair de votre manteau est coincée.",
       "wordEn": "the zip",
       "sentenceEn": "The zip of your coat is stuck.",
+      "group": "Kleding",
       "id": "wkleding-rits",
       "createdAt": 1796290983361,
       "image": "media/wkleding-rits.jpg"
@@ -22817,6 +22866,7 @@
       "sentenceFr": "Cette jupe va bien avec votre chemisier.",
       "wordEn": "the skirt",
       "sentenceEn": "This skirt goes well with your blouse.",
+      "group": "Kleding",
       "id": "wkleding-rok",
       "createdAt": 1796290983384,
       "image": "media/wkleding-rok.jpg"
@@ -22830,6 +22880,7 @@
       "sentenceFr": "Vos chaussures sont prêtes près de la porte.",
       "wordEn": "the shoes",
       "sentenceEn": "Your shoes are ready by the door.",
+      "group": "Kleding",
       "id": "wkleding-schoenen",
       "createdAt": 1796290983381,
       "image": "media/wkleding-schoenen.jpg"
@@ -22843,6 +22894,7 @@
       "sentenceFr": "Mettez votre écharpe, il y a beaucoup de vent.",
       "wordEn": "the scarf",
       "sentenceEn": "Put on your scarf, it's very windy.",
+      "group": "Kleding",
       "id": "wkleding-sjaal",
       "createdAt": 1796290983383,
       "image": "media/wkleding-sjaal.jpg"
@@ -22856,6 +22908,7 @@
       "sentenceFr": "Je vous mets vos chaussettes.",
       "wordEn": "the socks",
       "sentenceEn": "I'm putting your socks on for you.",
+      "group": "Kleding",
       "id": "wkleding-sokken",
       "createdAt": 1796290983380,
       "image": "media/wkleding-sokken.jpg"
@@ -22869,6 +22922,7 @@
       "sentenceFr": "Voulez-vous mettre un pull chaud ?",
       "wordEn": "the jumper",
       "sentenceEn": "Would you like to put on a warm jumper?",
+      "group": "Kleding",
       "id": "wkleding-trui",
       "createdAt": 1796290983379,
       "image": "media/wkleding-trui.jpg"
@@ -23310,6 +23364,7 @@
       "sentenceFr": "J'aide le résident à s'asseoir sur la chaise.",
       "wordEn": "chair",
       "sentenceEn": "I help the resident sit down on the chair.",
+      "group": "Kamer en meubels",
       "oef": [
         {
           "ans": "help",
@@ -23340,6 +23395,7 @@
       "sentenceFr": "Le repas de midi des résidents est sur la table.",
       "wordEn": "table",
       "sentenceEn": "The residents' lunch is on the table.",
+      "group": "Kamer en meubels",
       "id": "wmuxsvmz3s6uk",
       "createdAt": 1791358969359,
       "image": "media/wmuxsvmz3s6uk.jpg"
@@ -23353,6 +23409,7 @@
       "sentenceFr": "Avec la clé, j'ouvre la chambre du résident.",
       "wordEn": "key",
       "sentenceEn": "With the key, I open the resident's room.",
+      "group": "Kamer en meubels",
       "id": "wmuxsxhemtm6a",
       "createdAt": 1791359055454,
       "image": "media/wmuxsxhemtm6a.jpg"
@@ -23366,6 +23423,7 @@
       "sentenceFr": "Voulez-vous une tasse de café, madame ?",
       "wordEn": "cup",
       "sentenceEn": "Would you like a cup of coffee, madam?",
+      "group": "Kleding",
       "id": "wmuxszpb0a2zh",
       "createdAt": 1791359159004,
       "image": "media/wmuxszpb0a2zh.jpg"
@@ -23394,6 +23452,7 @@
       "sentenceFr": "J'aide le résident à appeler sa famille avec le téléphone.",
       "wordEn": "phone",
       "sentenceEn": "I help the resident call the family on the phone.",
+      "group": "Technologie en communicatie",
       "id": "wmuxt5gwi0q6p",
       "createdAt": 1791359428050,
       "image": "media/wmuxt5gwi0q6p.jpg"
@@ -23407,6 +23466,7 @@
       "sentenceFr": "Je frappe à la porte avant d'entrer dans la chambre du résident.",
       "wordEn": "door",
       "sentenceEn": "I knock on the door before I enter the resident's room.",
+      "group": "Kamer en meubels",
       "oef": [
         {
           "s": "Ik klop op de deur.",
@@ -25850,6 +25910,31 @@
       "nl": "Landen en talen",
       "fr": "Pays et langues",
       "en": "Countries and languages"
+    },
+    {
+      "nl": "Kleding",
+      "fr": "Vêtements",
+      "en": "Clothes"
+    },
+    {
+      "nl": "Verzorging",
+      "fr": "Soins du corps",
+      "en": "Personal care"
+    },
+    {
+      "nl": "Kamer en meubels",
+      "fr": "Chambre et meubles",
+      "en": "Room and furniture"
+    },
+    {
+      "nl": "Technologie en communicatie",
+      "fr": "Technologie et communication",
+      "en": "Technology and communication"
+    },
+    {
+      "nl": "Vrije tijd en hobby's",
+      "fr": "Loisirs et hobbys",
+      "en": "Free time and hobbies"
     }
   ],
   "contacts": [
@@ -25867,7 +25952,7 @@
       "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "bea04f3eee5e74242dd6cb4ca11cca023bb093e7d64c06e18c0ef359ca65b543bfe09aef7dcc"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "62461cb6ff790dd0f4551b779c8848dc8178089c70e2794cea0f43af88ec987621228fda6894"
     }
   }
 }
