@@ -2,7 +2,7 @@
 <html lang="nl" data-site="1">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cx4H0sD4DD/+CmeoxB98ChkxaE615kOUcDEZSatTu3U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-E9w128iSr7UM8+YQ6dGb4JDEgO/nh+P4oiaY8CQeyIc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A32035">
@@ -506,6 +506,7 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
 .oe-tip::before{content:"Tip";display:block;font:700 .75rem var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--rood);margin-bottom:2px}
 @media (prefers-reduced-motion:reduce){.oe-bar i{transition:none}}
 
+.tile-note{font-size:.72em;opacity:.8;margin-top:1px;line-height:1.2}
 </style>
 
 <div class="hero"><div class="in">
@@ -1180,7 +1181,7 @@ function renderTiles() {
   tiles.push({ id: "fav", c: "#E07A9A", name: themeName("fav"), n: favs.length, img: fp ? store.imageUrl(fp) : "" });
   tiles.push({ id: "every", c: "var(--rood)", name: L("Alle woorden", "Tous les mots", "All words"), n: allWords().length, img: (() => { const used = new Set(tiles.map((x) => x.img)); const r = own.slice().reverse().find((r) => !used.has(store.imageUrl(r))); return r ? store.imageUrl(r) : ""; })() });
   list = [];
-  $("grid").innerHTML = `<h2 class="tiles-h">${esc(L("Kies een thema", "Choisis un thème", "Choose a theme"))}</h2><div class="tiles">` + tiles.map((x) => `<button class="tile" data-tile="${x.id}" style="--c:${x.c}">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : ""}<i class="dot"></i><span><b>${esc(x.name.split("\n")[0])}</b>${x.name.includes("\n") ? `<em>${esc(x.name.split("\n")[1])}</em>` : ""}<small>${x.n} ${x.n === 1 ? "woord" : "woorden"}</small></span></button>`).join("") + "</div>";
+  $("grid").innerHTML = `<h2 class="tiles-h">${esc(L("Kies een thema", "Choisis un thème", "Choose a theme"))}</h2><div class="tiles">` + tiles.map((x) => `<button class="tile" data-tile="${x.id}" style="--c:${x.c}">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : ""}<i class="dot"></i><span><b>${esc(x.name.split("\n")[0])}</b>${x.name.includes("\n") ? `<em>${esc(x.name.split("\n")[1])}</em>` : ""}${x.id === "woordenboek" ? `<small class="tile-note">${L("(woorden zonder afbeelding)", "(mots sans image)", "(words without pictures)").split("\n").map(esc).join("<br>")}</small>` : ""}<small>${x.n} ${x.n === 1 ? "woord" : "woorden"}</small></span></button>`).join("") + "</div>";
 }
 /* ---------- installeren als app ---------- */
 let instPrompt = null, instOpen = false;
