@@ -1076,7 +1076,7 @@ let filter = hashState.f || "all";
 if (filter === "overig") filter = "all";
 let pendingSub = hashState.g;
 ["click", "change"].forEach((t) => document.addEventListener(t, () => { pendingSub = ""; }, true));
-function saveHash() { try { const g = sub || pendingSub; const h = filter === "all" ? "" : "#" + encodeURIComponent(filter) + (g ? "/" + encodeURIComponent(g) : ""); if (location.hash !== h) history.replaceState(null, "", h || location.pathname + location.search); } catch (_) {} }
+function saveHash() { try { const g = sub || pendingSub; const h = filter === "all" ? "" : "#" + encodeURIComponent(filter) + (g ? "/" + encodeURIComponent(g) : ""); if (location.hash !== h) history.replaceState(history.state, "", h || location.pathname + location.search); } catch (_) {} }
 let helpLang = prefs.get("help", "nl");
 let viewLang = "nl";
 let query = "";
@@ -2737,6 +2737,24 @@ function toast(m) { const t = $("toast"); t.textContent = m; t.hidden = false; c
 /* ---------- events ---------- */
 $("btn-quiz").addEventListener("click", openQuiz);
 function syncTabs() { const oe = !$("oefen").hidden; document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-current", String(b.dataset.tab === "quiz" ? oe : !oe && (b.dataset.tab === "fav" ? filter === "fav" : b.dataset.tab === "home" && filter !== "fav")))); }
+/* ---------- terugknop van de gsm: één scherm terug in plaats van de app te sluiten ---------- */
+function appBack() {
+  const vis = (id) => $(id) && !$(id).hidden, tap = (id) => { const b = $(id); if (b && !b.hidden) { b.click(); return true; } return false; };
+  if (vis("login-screen")) return false;
+  if (vis("speech-help")) return tap("sh-close");
+  if (vis("view")) return tap("v-close");
+  for (const [o, b] of [["editor", "e-cancel"], ["logins", "lg-close"], ["vt", "vt-close"], ["about", "ab-close"], ["settings", "s-close"], ["quiz", "q-close"]]) if (vis(o)) return tap(b);
+  if (vis("oefen")) return tap("oe-back") || tap("oe-hback") || tap("oe-close");
+  if (filter !== "all" || query) { goHome(); return true; }
+  return false;
+}
+if (document.documentElement.dataset.site === "1") {
+  try {
+    if (!history.state || !history.state.bwbTrap) history.pushState({ bwbTrap: 1 }, "", location.href);
+    addEventListener("popstate", () => { if (appBack()) history.pushState({ bwbTrap: 1 }, "", location.href); });
+    document.addEventListener("click", () => { if (!history.state || !history.state.bwbTrap) history.pushState({ bwbTrap: 1 }, "", location.href); }, true);
+  } catch (_) {}
+}
 function goHome() { $("q").value = ""; query = ""; $("tabbar").querySelector('[data-tab="home"]').click(); }
 document.querySelector(".hero h1").addEventListener("click", goHome);
 document.querySelector(".mini").addEventListener("click", goHome);
