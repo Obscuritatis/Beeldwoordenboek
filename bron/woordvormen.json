@@ -1117,5 +1117,17 @@
 "weten-champignons": "n|EV:de champignon|-",
 "weten-witloof": "n|-|-",
 "weten-courgette": "n|de courgettes|-",
-"weten-look": "n|-|-"
+"weten-look": "n|-|-",
+"weten-appel": "n|de appels|het appeltje",
+"weten-peer": "n|de peren|het peertje",
+"weten-banaan": "n|de bananen|het banaantje",
+"weten-sinaasappel": "n|de sinaasappels|het sinaasappeltje",
+"weten-mandarijn": "n|de mandarijnen|het mandarijntje",
+"weten-druiven": "n|EV:de druif|het druifje",
+"weten-aardbei": "n|de aardbeien|het aardbeitje",
+"weten-kers": "n|de kersen|het kersje",
+"weten-kiwi": "n|de kiwi's|het kiwietje",
+"weten-citroen": "n|de citroenen|het citroentje",
+"weten-pruim": "n|de pruimen|het pruimpje",
+"weten-ananas": "n|de ananassen|-"
 }
