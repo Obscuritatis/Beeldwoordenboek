@@ -893,7 +893,22 @@ function currentVoice(lang = "nl") {
   return voices.find((v) => v.voiceURI === want) || voices[0] || null;
 }
 let speakTimer = 0, speakSeq = 0, lastUtterance = null, speechHelpShown = false;
+// Vaste uitspraakbestanden (Piper, Vlaamse stem) per woord en zin; site zet ttsW/ttsS in woorden.json.
+let ttsIdx = null, ttsSrc = null;
+function ttsFile(text) {
+  if (ttsSrc !== userWords) {
+    ttsSrc = userWords; ttsIdx = new Map();
+    for (const r of userWords || []) { if (r.ttsW) ttsIdx.set(spoken(r).trim(), r.ttsW); if (r.ttsS && r.sentence) ttsIdx.set(r.sentence.trim(), r.ttsS); }
+  }
+  return ttsIdx.get(String(text || "").trim()) || null;
+}
 function speak(text, slow, lang = "nl") {
+  stopAudio();
+  const f = lang === "nl" ? ttsFile(text) : null;
+  if (f) { const seq = ++speakSeq; playUrl(f, slow).then((ok) => { if (!ok && seq === speakSeq) speakSynth(text, slow, lang); }); return; }
+  speakSynth(text, slow, lang);
+}
+function speakSynth(text, slow, lang = "nl") {
   stopAudio();
   // De hulp gaat over een Nederlandse stem; voor Frans en Engels volstaat een korte melding.
   const fail = () => (lang === "nl" ? showSpeechHelp() : toast(t(lang === "fr" ? "noFr" : "noEn")));
@@ -935,6 +950,9 @@ function stopAudio() { if (audioEl) { audioEl.pause(); audioEl = null; } }
 async function playOwn(rec, slow) {
   const url = await store.audioUrl(rec);
   if (!url) return false;
+  return playUrl(url, slow);
+}
+async function playUrl(url, slow) {
   stopAudio(); synth && synth.cancel();
   audioEl = new Audio(url);
   audioEl.playbackRate = slow ? 0.75 : 1;
