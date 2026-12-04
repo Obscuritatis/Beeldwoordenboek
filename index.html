@@ -2,7 +2,7 @@
 <html lang="nl" data-site="1">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Hqh6ggF9Wdk38Mu0F+2EVVVZz2z9LRt89wCBiZSfITw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1xxC6w4thFh+9F3Q7oWUAHuii0nPw6WD5Q9c8lBg7jM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A32035">
@@ -1431,7 +1431,7 @@ function applyUi() {
 /* ---------- quiz: willekeurige foto, kies het Nederlandse woord uit drie ---------- */
 let qDeck = [], qCur = null, qRight = 0, qDone = 0;
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-function quizPool() { return allWords().filter((r) => r.starter || store.imageUrl(r)); }
+function quizPool() { return allWords().filter((r) => (r.starter || store.imageUrl(r)) && oeVis(r)); }
 function openQuiz() {
   const pool = quizPool();
   if (pool.length < 3) { toast(t("need3")); return; }
@@ -1999,7 +1999,9 @@ const oeHasPic = (r) => !r.starter && !!store.imageUrl(r);
 const oeById = (id) => userWords.find((r) => r.id === id);
 // Woorden zonder foto oefen je ook, als ze een woordsoort hebben (thema Woordenboek).
 const oeOk = (r) => oeHasPic(r) || (!r.starter && !!posOf(r));
-const oePool = () => userWords.filter((r) => oeOk(r) && (oeTheme === "all" || r.theme === oeTheme));
+// Echte foto's van de werkvloer (producten, apparatuur) alleen oefenen als je dat thema zelf kiest (Johan, 4 december).
+const oeVis = (r) => !r.echt || r.theme === oeTheme;
+const oePool = () => userWords.filter((r) => oeOk(r) && oeVis(r) && (oeTheme === "all" || r.theme === oeTheme));
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 function oeLwX(r) {
   const w = r.word, W = w.charAt(0).toUpperCase() + w.slice(1);
@@ -2474,8 +2476,8 @@ function oeBet(r) {
   if (!r.wordFr && !r.wordEn) return null;
   const mine = oeTok(r);
   const okX = (x) => posOf(x) && x.id !== r.id && x.word !== r.word && (x.wordFr || x.wordEn) && ![...oeTok(x)].some((w) => mine.has(w));
-  const same = r.group ? oePick(userWords, (x) => x.group === r.group && okX(x), 1) : [];
-  const opts = same.concat(oePick(userWords, (x) => !(x.group && x.group === r.group) && okX(x), 2 - same.length));
+  const same = r.group ? oePick(userWords, (x) => x.group === r.group && okX(x) && oeVis(x), 1) : [];
+  const opts = same.concat(oePick(userWords, (x) => !(x.group && x.group === r.group) && okX(x) && oeVis(x), 2 - same.length));
   return opts.length < 2 ? null : { t: "bet", r, opts: [r.id, ...opts.map((x) => x.id)] };
 }
 // Woordenboek: welk woordje past in de zin? Foute keuzes komen uit een heel andere woordsoort, zodat er maar één past.
@@ -2637,7 +2639,7 @@ function oeShow() {
     const lab = (x) => (helpLang === "nl" ? [x.wordFr, x.wordEn].filter(Boolean).join(" · ") : trWord(x, helpLang) || [x.wordFr, x.wordEn].filter(Boolean).join(" · "));
     h += `<div class="oe-betq"><p class="oe-q" lang="nl">${esc(spoken(r))}</p><button class="oe-listen" id="oe-bet-say" aria-label="${esc(t("listen"))}">${OE_SPK}</button></div><p class="oe-muted">${bi(OE_UI.betQ)}</p><div class="oe-opts">${shuffle(it.opts.slice()).map((id) => oeById(id)).filter(Boolean).map((x) => `<button class="oe-opt" data-v="${esc(x.id)}">${esc(lab(x))}</button>`).join("")}</div>`;
   } else if (it.t === "vul") {
-    const rImg = store.imageUrl(r), pool = userWords.filter((x) => oeHasPic(x) && x.id !== r.id && x.word !== r.word && store.imageUrl(x) !== rImg);
+    const rImg = store.imageUrl(r), pool = userWords.filter((x) => oeHasPic(x) && oeVis(x) && x.id !== r.id && x.word !== r.word && store.imageUrl(x) !== rImg);
     const ok = pool.filter((x) => oeKind(x) !== oeKind(r) && oeKind(x) !== "-" && !(r.group && x.group === r.group) && oeGap(x) !== it.s && it.s.replace("___", x.word) !== x.sentence);
     const same = shuffle(ok.filter((x) => x.theme === r.theme)), rest = shuffle(ok.filter((x) => x.theme !== r.theme));
     const opts = shuffle([r, ...same.slice(0, 1).concat(rest).slice(0, 2)]);
