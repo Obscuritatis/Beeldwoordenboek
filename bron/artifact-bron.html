@@ -341,7 +341,7 @@ html body .vt-via{margin:-6px 0 10px;color:var(--muted);font-size:.78rem}
 html body .vt-note{margin:4px 0 0;color:var(--muted);font-size:.82rem;line-height:1.45}
 html body .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .card .pic .wtile,#v-pic .wtile{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;text-align:center;background:color-mix(in srgb,var(--dict) 12%,#fff);border-radius:inherit}.wtile b{font:700 clamp(1.1rem,13cqi,2.6rem)/1.1 var(--font-display);color:var(--dict);overflow-wrap:anywhere;hyphens:auto}.wtile small{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}#v-pic{position:relative}
-.badge.soort{background:var(--rood-zacht);color:var(--rood);border-color:transparent;z-index:1}
+.badge.echt{background:#E8F1FB;color:#1F4E79;border-color:transparent;z-index:1;text-transform:none;letter-spacing:0}.badge.soort{background:var(--rood-zacht);color:var(--rood);border-color:transparent;z-index:1}
 .v-tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .soort-tag{display:inline-block;background:var(--rood-zacht);color:var(--rood);font:700 .8rem var(--font-display);padding:4px 10px;border-radius:99px;white-space:pre-line}
 .oe-blk.oe-uitz{border-left:4px solid var(--rood,#A32035);background:var(--rood-zacht,#F7ECEE);border-radius:10px;padding:10px 12px}
@@ -618,6 +618,7 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
         <input type="text" id="e-group" list="e-group-list" autocomplete="off">
         <datalist id="e-group-list"></datalist>
       </label>
+      <label class="toggle"><input type="checkbox" id="e-echt"> Echte foto van de werkvloer <span class="hint">Aanvinken voor een foto van een product of voorwerp dat we echt gebruiken. Het woord komt dan bij "Op de werkvloer".</span></label>
       <label class="f">Voorbeeldzin <span class="hint">Niet verplicht. Een korte zin helpt om het woord te leren gebruiken.</span>
         <textarea id="e-sentence" rows="2" placeholder="bijvoorbeeld: Met de brandblusser blus je een klein vuur."></textarea>
       </label>
@@ -1253,7 +1254,7 @@ function renderGrid() {
   const kHead = kind && !q ? `<div class="kind-bar" style="--c:${c}"><button class="btn kind-back" data-kback><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>${esc(flat(both(themeName(filter).split("\n")[0], "")))}</button><h2 class="tiles-h">${esc(flat(both(KINDS[kind].nl, KINDS[kind][helpLang])))}</h2></div>` : "";
   $("grid").innerHTML = (kHead || (inTheme ? homeBar(c || "var(--rood)", filter === "every" ? both("Alle woorden", { fr: "Tous les mots", en: "All words" }[helpLang]) : themeName(filter)) : "")) + (list.length ? list.map((r, i) => head(r) + `
     <div class="card" role="button" tabindex="0" data-i="${i}" style="--c:${themeOf(r.theme).c}" aria-label="${esc(spoken(r))}">
-      ${r.starter ? `<span class="badge">${t("example")}</span>` : soortOf(r) !== "woord" ? `<span class="badge soort">${esc(SOORT[soortOf(r)].nl)}</span>` : ""}${r.hasVideo ? `<span class="vid-badge"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l7 4-7 4z"/></svg>${t("video")}</span>` : ""}
+      ${r.starter ? `<span class="badge">${t("example")}</span>` : r.echt && soortOf(r) === "woord" ? `<span class="badge echt">📷 Echte foto</span>` : soortOf(r) !== "woord" ? `<span class="badge soort">${esc(SOORT[soortOf(r)].nl)}</span>` : ""}${r.hasVideo ? `<span class="vid-badge"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l7 4-7 4z"/></svg>${t("video")}</span>` : ""}
       <button class="fav" data-fav="${i}" aria-pressed="${isFav(r)}" aria-label="${t(isFav(r) ? "favRemove" : "favAdd")}">${HEART}</button>
       <div class="pic">${picHtml(r)}</div>
       <div class="label" style="position:relative"><span class="w${r.word.length > 12 ? " long" : ""}">${wordHtml(r)}</span>${helpLang !== "nl" && trWord(r, helpLang) ? `<span class="tr" lang="${helpLang}">${esc(trWord(r, helpLang))}</span>` : ""}
@@ -1267,7 +1268,7 @@ function renderKindTiles(kinds) {
   list = [];
   const th = themeOf(filter), L = (nl, fr, en) => both(nl, { fr, en }[helpLang]);
   const tiles = kinds.map((k) => { const ws = userWords.filter((r) => r.theme === filter && kindOf(r) === k), pic = ws.find((r) => store.imageUrl(r)); return { k, n: ws.length, img: pic ? store.imageUrl(pic) : "", name: both(KINDS[k].nl, KINDS[k][helpLang]) }; });
-  $("grid").innerHTML = homeBar(th.c, themeName(filter)) + `<h2 class="tiles-h">${esc(flat(L("Wat zoek je?", "Que cherches-tu ?", "What are you looking for?")))}</h2><div class="tiles">` + tiles.map((x) => `<button class="tile" data-kind="${x.k}" style="--c:${th.c}">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : ""}<i class="dot"></i><span><b>${esc(x.name.split("\n")[0])}</b>${x.name.includes("\n") ? `<em>${esc(x.name.split("\n")[1])}</em>` : ""}<small>${x.n} ${x.n === 1 ? "woord" : "woorden"}</small></span></button>`).join("") + "</div>";
+  $("grid").innerHTML = homeBar(th.c, themeName(filter)) + `<h2 class="tiles-h">${esc(flat(L("Wat zoek je?", "Que cherches-tu ?", "What are you looking for?")))}</h2><div class="tiles">` + tiles.map((x) => `<button class="tile" data-kind="${x.k}" style="--c:${th.c}">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : ""}<i class="dot"></i><span><b>${esc(x.name.split("\n")[0])}</b>${x.name.includes("\n") ? `<em>${esc(x.name.split("\n")[1])}</em>` : ""}${KINDS[x.k].sub ? `<small class="tile-note">${L(KINDS[x.k].sub.nl, KINDS[x.k].sub.fr, KINDS[x.k].sub.en).split("\n").map(esc).join("<br>")}</small>` : ""}<small>${x.n} ${x.n === 1 ? "woord" : "woorden"}</small></span></button>`).join("") + "</div>";
 }
 function renderNotice() {
   const own = userWords.length;
@@ -1296,7 +1297,7 @@ function openView(i) {
   $("v-edit").hidden = !store.canWrite;
   $("v-edit").textContent = r.starter ? "Verwijderen" : "Bewerken";
   $("v-hide-confirm").hidden = true;
-  { const s = soortOf(r), ps = posOf(r); $("v-soort").hidden = !!r.starter || (s === "woord" && !ps); $("v-soort").textContent = ps ? flat(both(POS[ps].nl, POS[ps][helpLang])) : flat(both(SOORT[s].nl, SOORT[s][helpLang])); }
+  { const s = soortOf(r), ps = posOf(r); const ec = r.echt && s === "woord" && !ps; $("v-soort").hidden = !!r.starter || (s === "woord" && !ps && !ec); $("v-soort").textContent = ec ? flat(both("📷 Echte foto van de werkvloer", { fr: "📷 Vraie photo du lieu de travail", en: "📷 Real photo from work" }[helpLang])) : ps ? flat(both(POS[ps].nl, POS[ps][helpLang])) : flat(both(SOORT[s].nl, SOORT[s][helpLang])); }
   { const tip = oeWordTip(r); $("v-tip").innerHTML = tip ? bi(tip) : ""; $("v-tip").hidden = !tip;
     $("v-oef").hidden = !(oeOk(r) && oeItems([r]).length); }
   renderVorm(r);
@@ -1452,8 +1453,8 @@ $("q-close").onclick = () => { stopAudio(); synth && synth.cancel(); closeOverla
 /* ---------- soort: woord, handeling of gevoel ---------- */
 const SOORT = { woord: { nl: "Woord", fr: "Mot", en: "Word" }, handeling: { nl: "Handeling", fr: "Action", en: "Action" }, gevoel: { nl: "Gevoel", fr: "Ressenti", en: "Feeling" } };
 const soortOf = (r) => (r && SOORT[r.soort] ? r.soort : "woord");
-const kindOf = (r) => r.group === "Ruimtes" ? "ruimte" : soortOf(r); // ruimtes krijgen een eigen tegel (Johan, 4 december)
-const KINDS = { ruimte: { nl: "Ruimtes", fr: "Locaux", en: "Rooms" }, woord: { nl: "Voorwerpen", fr: "Objets", en: "Objects" }, handeling: { nl: "Handelingen", fr: "Actions", en: "Actions" }, gevoel: { nl: "Gevoelens", fr: "Ressentis", en: "Feelings" } };
+const kindOf = (r) => r.group === "Ruimtes" ? "ruimte" : r.echt && soortOf(r) === "woord" ? "werkvloer" : soortOf(r); // echte foto's van de werkvloer: eigen tegel (Johan, 4 december) // ruimtes krijgen een eigen tegel (Johan, 4 december)
+const KINDS = { ruimte: { nl: "Ruimtes", fr: "Locaux", en: "Rooms" }, werkvloer: { nl: "Op de werkvloer", fr: "Sur le lieu de travail", en: "At work", sub: { nl: "Echte foto's van wat we gebruiken", fr: "Vraies photos de ce que nous utilisons", en: "Real photos of what we use" } }, woord: { nl: "Voorwerpen", fr: "Objets", en: "Objects" }, handeling: { nl: "Handelingen", fr: "Actions", en: "Actions" }, gevoel: { nl: "Gevoelens", fr: "Ressentis", en: "Feelings" } };
 const themeKinds = (th) => (th === "all" || th === "every" || th === "fav" || th === "woordenboek" ? [] : Object.keys(KINDS).filter((k) => userWords.some((r) => r.theme === th && kindOf(r) === k)));
 // Woordsoort voor het thema Woordenboek (veld pos).
 const POS = {
@@ -2779,6 +2780,7 @@ function openEditor(rec) {
   $("e-theme").value = rec ? rec.theme : (filter !== "all" && filter !== "fav" ? filter : "alledaags");
   $("e-group").value = rec ? rec.group || "" : (sub === "~" ? "" : sub);
   document.querySelectorAll('input[name=soort]').forEach((x) => (x.checked = x.value === soortOf(rec || {})));
+  $("e-echt").checked = !!(rec && rec.echt);
   fillGroupList();
   $("e-sentence").value = rec ? rec.sentence || "" : "";
   $("e-word-fr").value = rec ? rec.wordFr || "" : ""; $("e-sentence-fr").value = rec ? rec.sentenceFr || "" : "";
@@ -3146,6 +3148,7 @@ $("e-form").addEventListener("submit", async (e) => {
   const id = editRec ? editRec.id : "w" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const rec = { ...(editRec || {}), id, word, article: art, theme: $("e-theme").value, group: $("e-group").value.trim().replace(/\s+/g, " "), sentence: $("e-sentence").value.trim(), wordFr: $("e-word-fr").value.trim(), sentenceFr: $("e-sentence-fr").value.trim(), wordEn: $("e-word-en").value.trim(), sentenceEn: $("e-sentence-en").value.trim(), createdAt: editRec ? editRec.createdAt : Date.now(), hasAudio: hasAudioNow(), hasVideo: hasVideoNow(), soort: document.querySelector('input[name=soort]:checked').value };
   if (rec.soort === "woord") delete rec.soort;
+  if ($("e-echt").checked) rec.echt = true; else delete rec.echt;
   const audio = newAudio ? newAudio : (audioRemoved ? "remove" : null);
   const video = newVideo ? newVideo : (videoRemoved ? "remove" : null);
   $("e-save").disabled = true; $("e-save").textContent = newVideo ? "Filmpje wordt opgeladen" : "Bezig met opslaan";
