@@ -25430,6 +25430,40 @@
       "ttsS": "tts/ab225ac4919cde1d.mp3"
     },
     {
+      "word": "bloemkool",
+      "article": "de",
+      "theme": "keuken",
+      "sentence": "Wilt u saus op de bloemkool?",
+      "wordFr": "le chou-fleur",
+      "sentenceFr": "Voulez-vous de la sauce sur le chou-fleur ?",
+      "wordEn": "cauliflower",
+      "sentenceEn": "Would you like sauce on the cauliflower?",
+      "group": "Groenten",
+      "order": 31,
+      "id": "weten-bloemkool",
+      "createdAt": 1796400000206,
+      "image": "media/weten-bloemkool.jpg?v=8b2d28e8",
+      "ttsW": "tts/97c371021c7a67c5.mp3",
+      "ttsS": "tts/76c2325f7e86814e.mp3"
+    },
+    {
+      "word": "boontjes",
+      "article": "de",
+      "theme": "keuken",
+      "sentence": "Wilt u nog wat boontjes?",
+      "wordFr": "les haricots verts",
+      "sentenceFr": "Voulez-vous encore des haricots verts ?",
+      "wordEn": "green beans",
+      "sentenceEn": "Would you like some more green beans?",
+      "group": "Groenten",
+      "order": 33,
+      "id": "weten-boontjes",
+      "createdAt": 1796400000208,
+      "image": "media/weten-boontjes.jpg?v=efe409da",
+      "ttsW": "tts/8c221826e0cb85b0.mp3",
+      "ttsS": "tts/317b80742460f2ca.mp3"
+    },
+    {
       "word": "boter",
       "article": "de",
       "theme": "keuken",
@@ -25464,6 +25498,23 @@
       "ttsS": "tts/39cc92bdf996d4d2.mp3"
     },
     {
+      "word": "broccoli",
+      "article": "de",
+      "theme": "keuken",
+      "sentence": "Ik snij de broccoli in kleine stukjes.",
+      "wordFr": "le brocoli",
+      "sentenceFr": "Je coupe le brocoli en petits morceaux.",
+      "wordEn": "broccoli",
+      "sentenceEn": "I cut the broccoli into small pieces.",
+      "group": "Groenten",
+      "order": 32,
+      "id": "weten-broccoli",
+      "createdAt": 1796400000207,
+      "image": "media/weten-broccoli.jpg?v=de409498",
+      "ttsW": "tts/8e9aa4930839c03a.mp3",
+      "ttsS": "tts/ce88c7ac7caa98be.mp3"
+    },
+    {
       "word": "brood",
       "article": "het",
       "theme": "keuken",
@@ -25479,6 +25530,23 @@
       "image": "media/weten-brood.jpg?v=82e12b24",
       "ttsW": "tts/df9deec08438adcc.mp3",
       "ttsS": "tts/9c95d80551e8ba88.mp3"
+    },
+    {
+      "word": "champignons",
+      "article": "de",
+      "theme": "keuken",
+      "sentence": "Er zitten champignons in de saus. Lust u dat?",
+      "wordFr": "les champignons",
+      "sentenceFr": "Il y a des champignons dans la sauce. Vous aimez ça ?",
+      "wordEn": "mushrooms",
+      "sentenceEn": "There are mushrooms in the sauce. Do you like that?",
+      "group": "Groenten",
+      "order": 37,
+      "id": "weten-champignons",
+      "createdAt": 1796400000212,
+      "image": "media/weten-champignons.jpg?v=e0a977ea",
+      "ttsW": "tts/72207de397430ed3.mp3",
+      "ttsS": "tts/c2e5a26f9c1d9c18.mp3"
     },
     {
       "word": "choco",
@@ -25515,6 +25583,23 @@
       "ttsS": "tts/5552d2db79fe2d68.mp3"
     },
     {
+      "word": "courgette",
+      "article": "de",
+      "theme": "keuken",
+      "sentence": "Vandaag is er courgettesoep.",
+      "wordFr": "la courgette",
+      "sentenceFr": "Aujourd'hui, il y a de la soupe aux courgettes.",
+      "wordEn": "courgette",
+      "sentenceEn": "Today there is courgette soup.",
+      "group": "Groenten",
+      "order": 39,
+      "id": "weten-courgette",
+      "createdAt": 1796400000214,
+      "image": "media/weten-courgette.jpg?v=2c865075",
+      "ttsW": "tts/5590dcb65933658e.mp3",
+      "ttsS": "tts/8ab4b2779ca24a2e.mp3"
+    },
+    {
       "word": "ei",
       "article": "het",
       "theme": "keuken",
@@ -25530,6 +25615,23 @@
       "image": "media/weten-ei.jpg?v=50f1dc35",
       "ttsW": "tts/13fa2a6e20606cef.mp3",
       "ttsS": "tts/77fae5711379f980.mp3"
+    },
+    {
+      "word": "erwten",
+      "article": "de",
+      "theme": "keuken",
+      "sentence": "Vandaag zijn er erwten en wortelen bij de kip.",
+      "wordFr": "les petits pois",
+      "sentenceFr": "Aujourd'hui, il y a des petits pois et des carottes avec le poulet.",
+      "wordEn": "peas",
+      "sentenceEn": "Today there are peas and carrots with the chicken.",
+      "group": "Groenten",
+      "order": 34,
+      "id": "weten-erwten",
+      "createdAt": 1796400000209,
+      "image": "media/weten-erwten.jpg?v=cc21deb7",
+      "ttsW": "tts/5ffbecd9ecb6a1cf.mp3",
+      "ttsS": "tts/78d54cae9913fc1d.mp3"
     },
     {
       "word": "frieten",
@@ -25651,6 +25753,57 @@
       "ttsS": "tts/3bfb78ec8ab33bc3.mp3"
     },
     {
+      "word": "komkommer",
+      "article": "de",
+      "theme": "keuken",
+      "sentence": "Ik snij de komkommer in schijfjes voor het slaatje.",
+      "wordFr": "le concombre",
+      "sentenceFr": "Je coupe le concombre en rondelles pour la salade.",
+      "wordEn": "cucumber",
+      "sentenceEn": "I slice the cucumber for the salad.",
+      "group": "Groenten",
+      "order": 28,
+      "id": "weten-komkommer",
+      "createdAt": 1796400000203,
+      "image": "media/weten-komkommer.jpg?v=02c4b375",
+      "ttsW": "tts/ac8764bb09c4c5bf.mp3",
+      "ttsS": "tts/711460a11722f1b7.mp3"
+    },
+    {
+      "word": "look",
+      "article": "de",
+      "theme": "keuken",
+      "sentence": "Er zit look in de soep.",
+      "wordFr": "l'ail",
+      "sentenceFr": "Il y a de l'ail dans la soupe.",
+      "wordEn": "garlic",
+      "sentenceEn": "There is garlic in the soup.",
+      "group": "Groenten",
+      "order": 40,
+      "id": "weten-look",
+      "createdAt": 1796400000215,
+      "image": "media/weten-look.jpg?v=dc0ed8c4",
+      "ttsW": "tts/8a512db08b0a72ce.mp3",
+      "ttsS": "tts/c7858c54a801ddaf.mp3"
+    },
+    {
+      "word": "paprika",
+      "article": "de",
+      "theme": "keuken",
+      "sentence": "Wilt u rode paprika in uw slaatje?",
+      "wordFr": "le poivron",
+      "sentenceFr": "Voulez-vous du poivron rouge dans votre salade ?",
+      "wordEn": "bell pepper",
+      "sentenceEn": "Would you like red pepper in your salad?",
+      "group": "Groenten",
+      "order": 36,
+      "id": "weten-paprika",
+      "createdAt": 1796400000211,
+      "image": "media/weten-paprika.jpg?v=1c96fc91",
+      "ttsW": "tts/b5279b3f9ff90497.mp3",
+      "ttsS": "tts/ec711ba71fb99d53.mp3"
+    },
+    {
       "word": "pasta",
       "article": "de",
       "theme": "keuken",
@@ -25666,6 +25819,23 @@
       "image": "media/weten-pasta.jpg?v=2195dc56",
       "ttsW": "tts/a92fb21745a7147c.mp3",
       "ttsS": "tts/85fff0445a28da3d.mp3"
+    },
+    {
+      "word": "prei",
+      "article": "de",
+      "theme": "keuken",
+      "sentence": "Ik was de prei goed, want er zit vaak zand in.",
+      "wordFr": "le poireau",
+      "sentenceFr": "Je lave bien le poireau, car il y a souvent du sable dedans.",
+      "wordEn": "leek",
+      "sentenceEn": "I wash the leek well, because there is often sand in it.",
+      "group": "Groenten",
+      "order": 30,
+      "id": "weten-prei",
+      "createdAt": 1796400000205,
+      "image": "media/weten-prei.jpg?v=6572a0b8",
+      "ttsW": "tts/5b307e53d28ebbac.mp3",
+      "ttsS": "tts/4c01ff628ec6f216.mp3"
     },
     {
       "word": "pudding",
@@ -25736,6 +25906,23 @@
       "ttsS": "tts/0df0b4966ff8d839.mp3"
     },
     {
+      "word": "sla",
+      "article": "de",
+      "theme": "keuken",
+      "sentence": "Ik was de sla in koud water.",
+      "wordFr": "la laitue",
+      "sentenceFr": "Je lave la laitue à l'eau froide.",
+      "wordEn": "lettuce",
+      "sentenceEn": "I wash the lettuce in cold water.",
+      "group": "Groenten",
+      "order": 27,
+      "id": "weten-sla",
+      "createdAt": 1796400000202,
+      "image": "media/weten-sla.jpg?v=303c8f7a",
+      "ttsW": "tts/f9fba81e4d7ca1f7.mp3",
+      "ttsS": "tts/bb4bbe1572633599.mp3"
+    },
+    {
       "word": "soep",
       "article": "de",
       "theme": "keuken",
@@ -25753,6 +25940,23 @@
       "ttsS": "tts/d65eff08b18b4903.mp3"
     },
     {
+      "word": "spinazie",
+      "article": "de",
+      "theme": "keuken",
+      "sentence": "Wilt u spinazie met puree?",
+      "wordFr": "les épinards",
+      "sentenceFr": "Voulez-vous des épinards avec de la purée ?",
+      "wordEn": "spinach",
+      "sentenceEn": "Would you like spinach with mashed potatoes?",
+      "group": "Groenten",
+      "order": 35,
+      "id": "weten-spinazie",
+      "createdAt": 1796400000210,
+      "image": "media/weten-spinazie.jpg?v=250e5cbb",
+      "ttsW": "tts/abb604f2b34c6c47.mp3",
+      "ttsS": "tts/b9346d4a652fc622.mp3"
+    },
+    {
       "word": "taart",
       "article": "de",
       "theme": "keuken",
@@ -25768,6 +25972,40 @@
       "image": "media/weten-taart.jpg?v=c040bea5",
       "ttsW": "tts/f48942fc75602416.mp3",
       "ttsS": "tts/acdf086cfd0f5f46.mp3"
+    },
+    {
+      "word": "tomaat",
+      "article": "de",
+      "theme": "keuken",
+      "sentence": "Zal ik de tomaat voor u in stukjes snijden?",
+      "wordFr": "la tomate",
+      "sentenceFr": "Voulez-vous que je coupe la tomate en morceaux pour vous ?",
+      "wordEn": "tomato",
+      "sentenceEn": "Shall I cut the tomato into pieces for you?",
+      "group": "Groenten",
+      "order": 26,
+      "id": "weten-tomaat",
+      "createdAt": 1796400000201,
+      "image": "media/weten-tomaat.jpg?v=c990ae31",
+      "ttsW": "tts/b6b5176d68521d46.mp3",
+      "ttsS": "tts/da9d10e714ee9d1d.mp3"
+    },
+    {
+      "word": "ui",
+      "article": "de",
+      "theme": "keuken",
+      "sentence": "Ik pel de ui en snij hem fijn.",
+      "wordFr": "l'oignon",
+      "sentenceFr": "J'épluche l'oignon et je le coupe finement.",
+      "wordEn": "onion",
+      "sentenceEn": "I peel the onion and chop it finely.",
+      "group": "Groenten",
+      "order": 29,
+      "id": "weten-ui",
+      "createdAt": 1796400000204,
+      "image": "media/weten-ui.jpg?v=586de750",
+      "ttsW": "tts/5fa580974375adda.mp3",
+      "ttsS": "tts/2a6ee24e842f9bde.mp3"
     },
     {
       "word": "vis",
@@ -25802,6 +26040,40 @@
       "image": "media/weten-vlees.jpg?v=5609cc13",
       "ttsW": "tts/8541143dea421b7c.mp3",
       "ttsS": "tts/c70c2d3029388acd.mp3"
+    },
+    {
+      "word": "witloof",
+      "article": "de",
+      "theme": "keuken",
+      "sentence": "Vanavond eten we witloof met ham en kaas.",
+      "wordFr": "le chicon",
+      "sentenceFr": "Ce soir, nous mangeons des chicons au jambon et au fromage.",
+      "wordEn": "chicory",
+      "sentenceEn": "Tonight we are having chicory with ham and cheese.",
+      "group": "Groenten",
+      "order": 38,
+      "id": "weten-witloof",
+      "createdAt": 1796400000213,
+      "image": "media/weten-witloof.jpg?v=c564ff11",
+      "ttsW": "tts/e229229e93d62856.mp3",
+      "ttsS": "tts/464105199170781e.mp3"
+    },
+    {
+      "word": "wortel",
+      "article": "de",
+      "theme": "keuken",
+      "sentence": "Ik schil de wortels voor de soep.",
+      "wordFr": "la carotte",
+      "sentenceFr": "J'épluche les carottes pour la soupe.",
+      "wordEn": "carrot",
+      "sentenceEn": "I peel the carrots for the soup.",
+      "group": "Groenten",
+      "order": 25,
+      "id": "weten-wortel",
+      "createdAt": 1796400000200,
+      "image": "media/weten-wortel.jpg?v=a088663f",
+      "ttsW": "tts/43c59a6cff269bc8.mp3",
+      "ttsS": "tts/e67faa43f98a2dac.mp3"
     },
     {
       "word": "yoghurt",
@@ -30991,6 +31263,11 @@
       "en": "Food"
     },
     {
+      "nl": "Groenten",
+      "fr": "Légumes",
+      "en": "Vegetables"
+    },
+    {
       "nl": "Blusmiddelen",
       "fr": "Moyens d'extinction",
       "en": "Fire extinguishing equipment"
@@ -31163,9 +31440,9 @@
       "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "da7fd04f29c1ec36d1cf7b7c12fa5c0b5ecf8912ced4882fae355c7267c8106a1575fa79957f",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "b43567b4728a56b4bd86f8d94b08eac7e8fef18c8bb33c95c08902792ed2dea981be",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "7dee3c6e2f7a555b4eab479611925b24ab88916e11e9d51576675abf7d38e2c8348b019ec91f87dfc66f9d4e84"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "959fae6c2b4842f6129de57341ed638f59ae56d36f2672ab54b9c32781d0759666a462afafb2",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "e2bf6a1670d31273abe2e091b43713966a70955e627ec38babf583ca2ec3ab4ade2d",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "841a5ad8f1ede805bb242af98efdb17af440167b3826e795d13266343511b5959370b6a2608a0369d3418f9346"
     }
   }
 }
