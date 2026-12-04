@@ -26372,6 +26372,21 @@
       "image": "media/wruimte-keuken.jpg"
     },
     {
+      "word": "koffielokaal",
+      "article": "het",
+      "theme": "onderhoud",
+      "sentence": "Zullen we even koffie drinken in het koffielokaal?",
+      "wordFr": "la salle de pause",
+      "sentenceFr": "On va boire un café dans la salle de pause ?",
+      "wordEn": "staff coffee room",
+      "sentenceEn": "Shall we have a coffee in the coffee room?",
+      "group": "Ruimtes",
+      "order": 16,
+      "id": "wruimte-koffielokaal",
+      "createdAt": 1796376600000,
+      "image": "media/wruimte-koffielokaal.jpg"
+    },
+    {
       "word": "lift",
       "article": "de",
       "theme": "onderhoud",
@@ -27032,8 +27047,8 @@
       "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "46cb091472e411c6ecd4976d77006ad0568f5a39228d0394f52173c1b468eab087f0a503d0ac",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "5e2215c93eb96cb5f79b107b95204dec177baaa922d1dce34ff833505bf8a25d94d5"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "d56815f180d3d31ceea2cefba7241fb571b2ca70c773a830a938594931681bbec9d85f667779",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "4cfbc5f6f66082693cf6656de158b21d2c274e52671101c4a05728d281d6896eaad8"
     }
   }
 }
