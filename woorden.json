@@ -26043,7 +26043,7 @@
     },
     {
       "word": "witloof",
-      "article": "de",
+      "article": "het",
       "theme": "keuken",
       "sentence": "Vanavond eten we witloof met ham en kaas.",
       "wordFr": "le chicon",
@@ -26055,7 +26055,7 @@
       "id": "weten-witloof",
       "createdAt": 1796400000213,
       "image": "media/weten-witloof.jpg?v=c564ff11",
-      "ttsW": "tts/e229229e93d62856.mp3",
+      "ttsW": "tts/6d97f1eae55064c5.mp3",
       "ttsS": "tts/464105199170781e.mp3"
     },
     {
@@ -31440,9 +31440,9 @@
       "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "959fae6c2b4842f6129de57341ed638f59ae56d36f2672ab54b9c32781d0759666a462afafb2",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "e2bf6a1670d31273abe2e091b43713966a70955e627ec38babf583ca2ec3ab4ade2d",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "841a5ad8f1ede805bb242af98efdb17af440167b3826e795d13266343511b5959370b6a2608a0369d3418f9346"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "86ee65a7f5aed8ea8f6f9409dd8d6890658c84de68c9ca45d9b75f5df10d850eb38d36d4e988",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "e62a2ce8c6045ea1f231ccb71dd7813ab24bfc5b0719bb804e3da3b9b79b6e1ad341",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "cbf95c5aee7e0c81e9793064e01ca522391f0efb50a5c4fd7eec243002986ef4f7092327f6d7abf3ccbf58fbe6"
     }
   }
 }
