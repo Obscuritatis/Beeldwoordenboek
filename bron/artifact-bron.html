@@ -1133,7 +1133,7 @@ function byGroup(a, b) {
   const oa = a.order ?? Infinity, ob = b.order ?? Infinity;
   return oa !== ob ? oa - ob : a.word.localeCompare(b.word, "nl");
 }
-const themeGroups = (th) => { const seen = new Set(userWords.filter((r) => r.theme === th && (!kind || soortOf(r) === kind)).map((r) => r.group || "")); return seen.size > 1 || !seen.has("") ? [...seen].sort((a, b) => (a ? groupIdx(a) : -1) - (b ? groupIdx(b) : -1) || a.localeCompare(b, "nl")) : []; };
+const themeGroups = (th) => { const seen = new Set(userWords.filter((r) => r.theme === th && (!kind || kindOf(r) === kind)).map((r) => r.group || "")); return seen.size > 1 || !seen.has("") ? [...seen].sort((a, b) => (a ? groupIdx(a) : -1) - (b ? groupIdx(b) : -1) || a.localeCompare(b, "nl")) : []; };
 function allWords() {
   const showStarter = prefs.get("starter", true);
   const own = userWords.slice().sort((a, b) => a.word.localeCompare(b.word, "nl"));
@@ -1211,7 +1211,7 @@ function renderGrid() {
   if (kinds.length > 1 && !kind && !query.trim()) { renderSub(); $("subchips").hidden = true; renderKindTiles(kinds); return; }
   const q = query.trim().toLowerCase();
   const gs = renderSub();
-  list = allWords().filter((r) => (filter === "all" || filter === "every" || (filter === "fav" ? isFav(r) : r.theme === filter)) && (!kind || q || (!r.starter && soortOf(r) === kind)) && (!sub || q || (r.group || "~") === sub) && (!q || [spoken(r), r.wordFr, r.wordEn].some((t) => t && t.toLowerCase().includes(q))));
+  list = allWords().filter((r) => (filter === "all" || filter === "every" || (filter === "fav" ? isFav(r) : r.theme === filter)) && (!kind || q || (!r.starter && kindOf(r) === kind)) && (!sub || q || (r.group || "~") === sub) && (!q || [spoken(r), r.wordFr, r.wordEn].some((t) => t && t.toLowerCase().includes(q))));
   const heads = gs.length && !q;
   if (heads) list.sort((a, b) => (a.starter ? 1 : 0) - (b.starter ? 1 : 0) || (a.starter ? 0 : byGroup(a, b)));
   const c = filter !== "all" && filter !== "fav" ? themeOf(filter).c : "";
@@ -1232,7 +1232,7 @@ function homeBar(c, title) { const L = (nl, fr, en) => both(nl, { fr, en }[helpL
 function renderKindTiles(kinds) {
   list = [];
   const th = themeOf(filter), L = (nl, fr, en) => both(nl, { fr, en }[helpLang]);
-  const tiles = kinds.map((k) => { const ws = userWords.filter((r) => r.theme === filter && soortOf(r) === k), pic = ws.find((r) => store.imageUrl(r)); return { k, n: ws.length, img: pic ? store.imageUrl(pic) : "", name: both(KINDS[k].nl, KINDS[k][helpLang]) }; });
+  const tiles = kinds.map((k) => { const ws = userWords.filter((r) => r.theme === filter && kindOf(r) === k), pic = ws.find((r) => store.imageUrl(r)); return { k, n: ws.length, img: pic ? store.imageUrl(pic) : "", name: both(KINDS[k].nl, KINDS[k][helpLang]) }; });
   $("grid").innerHTML = homeBar(th.c, themeName(filter)) + `<h2 class="tiles-h">${esc(flat(L("Wat zoek je?", "Que cherches-tu ?", "What are you looking for?")))}</h2><div class="tiles">` + tiles.map((x) => `<button class="tile" data-kind="${x.k}" style="--c:${th.c}">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : ""}<i class="dot"></i><span><b>${esc(x.name.split("\n")[0])}</b>${x.name.includes("\n") ? `<em>${esc(x.name.split("\n")[1])}</em>` : ""}<small>${x.n} ${x.n === 1 ? "woord" : "woorden"}</small></span></button>`).join("") + "</div>";
 }
 function renderNotice() {
@@ -1386,8 +1386,9 @@ $("q-close").onclick = () => { stopAudio(); synth && synth.cancel(); closeOverla
 /* ---------- soort: woord, handeling of gevoel ---------- */
 const SOORT = { woord: { nl: "Woord", fr: "Mot", en: "Word" }, handeling: { nl: "Handeling", fr: "Action", en: "Action" }, gevoel: { nl: "Gevoel", fr: "Ressenti", en: "Feeling" } };
 const soortOf = (r) => (r && SOORT[r.soort] ? r.soort : "woord");
-const KINDS = { woord: { nl: "Voorwerpen", fr: "Objets", en: "Objects" }, handeling: { nl: "Handelingen", fr: "Actions", en: "Actions" }, gevoel: { nl: "Gevoelens", fr: "Ressentis", en: "Feelings" } };
-const themeKinds = (th) => (th === "all" || th === "every" || th === "fav" || th === "woordenboek" ? [] : Object.keys(KINDS).filter((k) => userWords.some((r) => r.theme === th && soortOf(r) === k)));
+const kindOf = (r) => r.group === "Ruimtes" ? "ruimte" : soortOf(r); // ruimtes krijgen een eigen tegel (Johan, 4 december)
+const KINDS = { ruimte: { nl: "Ruimtes", fr: "Locaux", en: "Rooms" }, woord: { nl: "Voorwerpen", fr: "Objets", en: "Objects" }, handeling: { nl: "Handelingen", fr: "Actions", en: "Actions" }, gevoel: { nl: "Gevoelens", fr: "Ressentis", en: "Feelings" } };
+const themeKinds = (th) => (th === "all" || th === "every" || th === "fav" || th === "woordenboek" ? [] : Object.keys(KINDS).filter((k) => userWords.some((r) => r.theme === th && kindOf(r) === k)));
 // Woordsoort voor het thema Woordenboek (veld pos).
 const POS = {
   vw: { nl: "Verbindingswoord", fr: "Mot de liaison", en: "Linking word" }, bw: { nl: "Bijwoord", fr: "Adverbe", en: "Adverb" },
