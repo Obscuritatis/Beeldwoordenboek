@@ -22116,6 +22116,171 @@
       "createdAt": 1796288178261
     },
     {
+      "word": "brand",
+      "article": "de",
+      "theme": "brand",
+      "sentence": "Bij een brand blijf je kalm en druk je de handbrandmelder in.",
+      "wordFr": "l'incendie",
+      "sentenceFr": "En cas d'incendie, tu restes calme et tu appuies sur le déclencheur manuel.",
+      "wordEn": "the fire (in a building)",
+      "sentenceEn": "In case of a fire, stay calm and press the manual call point.",
+      "group": "Brand en gevaar",
+      "order": 1,
+      "id": "wbg-brand",
+      "createdAt": 1796380000000,
+      "image": "media/wbg-brand.jpg"
+    },
+    {
+      "word": "brandweer",
+      "article": "de",
+      "theme": "brand",
+      "sentence": "Bij brand bellen we 112, dan komt de brandweer.",
+      "wordFr": "les pompiers",
+      "sentenceFr": "En cas d'incendie, nous appelons le 112, puis les pompiers arrivent.",
+      "wordEn": "the fire brigade",
+      "sentenceEn": "In case of a fire, we call 112 and the fire brigade comes.",
+      "group": "Brand en gevaar",
+      "order": 9,
+      "id": "wbg-brandweer",
+      "createdAt": 1796380000080,
+      "image": "media/wbg-brandweer.jpg"
+    },
+    {
+      "word": "brandweerwagen",
+      "article": "de",
+      "theme": "brand",
+      "sentence": "Laat de oprit altijd vrij voor de brandweerwagen.",
+      "wordFr": "le camion de pompiers",
+      "sentenceFr": "Laisse toujours l'entrée libre pour le camion de pompiers.",
+      "wordEn": "the fire engine",
+      "sentenceEn": "Always keep the driveway clear for the fire engine.",
+      "group": "Brand en gevaar",
+      "order": 10,
+      "id": "wbg-brandweerwagen",
+      "createdAt": 1796380000090,
+      "image": "media/wbg-brandweerwagen.jpg"
+    },
+    {
+      "word": "gaslek",
+      "article": "het",
+      "theme": "brand",
+      "sentence": "Ruik je gas? Meld het gaslek meteen aan je verantwoordelijke.",
+      "wordFr": "la fuite de gaz",
+      "sentenceFr": "Tu sens le gaz ? Signale tout de suite la fuite de gaz à ton responsable.",
+      "wordEn": "the gas leak",
+      "sentenceEn": "Do you smell gas? Report the gas leak to your supervisor right away.",
+      "group": "Brand en gevaar",
+      "order": 6,
+      "id": "wbg-gaslek",
+      "createdAt": 1796380000050,
+      "image": "media/wbg-gaslek.jpg"
+    },
+    {
+      "word": "gevaarlijke stof",
+      "article": "de",
+      "theme": "brand",
+      "sentence": "Een gevaarlijke stof zet je altijd weg in de kast die op slot gaat.",
+      "wordFr": "la substance dangereuse",
+      "sentenceFr": "Tu ranges toujours une substance dangereuse dans l'armoire fermée à clé.",
+      "wordEn": "the hazardous substance",
+      "sentenceEn": "Always put a hazardous substance away in the locked cupboard.",
+      "group": "Brand en gevaar",
+      "order": 7,
+      "id": "wbg-gevaarlijkestof",
+      "createdAt": 1796380000060,
+      "image": "media/wbg-gevaarlijkestof.jpg"
+    },
+    {
+      "word": "kortsluiting",
+      "article": "de",
+      "theme": "brand",
+      "sentence": "Deze kabel is kapot, daardoor kan er kortsluiting komen.",
+      "wordFr": "le court-circuit",
+      "sentenceFr": "Ce câble est abîmé, cela peut provoquer un court-circuit.",
+      "wordEn": "the short circuit",
+      "sentenceEn": "This cable is damaged; it can cause a short circuit.",
+      "group": "Brand en gevaar",
+      "order": 5,
+      "id": "wbg-kortsluiting",
+      "createdAt": 1796380000040,
+      "image": "media/wbg-kortsluiting.jpg"
+    },
+    {
+      "word": "pictogram gevaar",
+      "article": "het",
+      "theme": "brand",
+      "sentence": "Zie je het pictogram gevaar op de verpakking? Wees dan voorzichtig.",
+      "wordFr": "le pictogramme de danger",
+      "sentenceFr": "Tu vois le pictogramme de danger sur l'emballage ? Alors sois prudent.",
+      "wordEn": "the hazard pictogram",
+      "sentenceEn": "Do you see the hazard pictogram on the packaging? Then be careful.",
+      "group": "Brand en gevaar",
+      "order": 8,
+      "id": "wbg-pictogramgevaar",
+      "createdAt": 1796380000070,
+      "image": "media/wbg-pictogramgevaar.jpg"
+    },
+    {
+      "word": "politie",
+      "article": "de",
+      "theme": "brand",
+      "sentence": "Bij een inbraak verwittig je je verantwoordelijke en de politie.",
+      "wordFr": "la police",
+      "sentenceFr": "En cas de cambriolage, tu préviens ton responsable et la police.",
+      "wordEn": "the police",
+      "sentenceEn": "In case of a break-in, inform your supervisor and the police.",
+      "group": "Brand en gevaar",
+      "order": 11,
+      "id": "wbg-politie",
+      "createdAt": 1796380000100,
+      "image": "media/wbg-politie.jpg"
+    },
+    {
+      "word": "rook",
+      "article": "de",
+      "theme": "brand",
+      "sentence": "Zie je rook? Druk dan meteen de handbrandmelder in.",
+      "wordFr": "la fumée",
+      "sentenceFr": "Tu vois de la fumée ? Appuie tout de suite sur le déclencheur manuel.",
+      "wordEn": "the smoke",
+      "sentenceEn": "Do you see smoke? Press the manual call point right away.",
+      "group": "Brand en gevaar",
+      "order": 4,
+      "id": "wbg-rook",
+      "createdAt": 1796380000030,
+      "image": "media/wbg-rook.jpg"
+    },
+    {
+      "word": "vlam",
+      "article": "de",
+      "theme": "brand",
+      "sentence": "Mevrouw, ik blaas de kaars uit, want een vlam is hier gevaarlijk.",
+      "wordFr": "la flamme",
+      "sentenceFr": "Madame, j'éteins la bougie, car une flamme est dangereuse ici.",
+      "wordEn": "the flame",
+      "sentenceEn": "Madam, I'll blow out the candle, because a flame is dangerous here.",
+      "group": "Brand en gevaar",
+      "order": 3,
+      "id": "wbg-vlam",
+      "createdAt": 1796380000020,
+      "image": "media/wbg-vlam.jpg"
+    },
+    {
+      "word": "vuur",
+      "article": "het",
+      "theme": "brand",
+      "sentence": "Open vuur is verboden in de kamers van de bewoners.",
+      "wordFr": "le feu",
+      "sentenceFr": "Le feu ouvert est interdit dans les chambres des résidents.",
+      "wordEn": "the fire (flames)",
+      "sentenceEn": "Open fire is not allowed in the residents' rooms.",
+      "group": "Brand en gevaar",
+      "order": 2,
+      "id": "wbg-vuur",
+      "createdAt": 1796380000010,
+      "image": "media/wbg-vuur.jpg"
+    },
+    {
       "word": "AED-toestel",
       "article": "het",
       "theme": "brand",
@@ -26876,6 +27041,11 @@
       "en": "Personal care"
     },
     {
+      "nl": "Brand en gevaar",
+      "fr": "Incendie et danger",
+      "en": "Fire and danger"
+    },
+    {
       "nl": "Blusmiddelen",
       "fr": "Moyens d'extinction",
       "en": "Fire extinguishing equipment"
@@ -27047,8 +27217,8 @@
       "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "d56815f180d3d31ceea2cefba7241fb571b2ca70c773a830a938594931681bbec9d85f667779",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "4cfbc5f6f66082693cf6656de158b21d2c274e52671101c4a05728d281d6896eaad8"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "26a826d68567a1a4967c793176f041aebc04b7de39add5074a57b9ef62396b75d2b803155c7b",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "407d1f80a6b5315727eb5d6e2d5cff6b626f90cdd396e1438fab9113d19337fca39b"
     }
   }
 }
