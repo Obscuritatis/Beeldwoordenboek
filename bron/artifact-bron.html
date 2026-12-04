@@ -484,7 +484,7 @@ mark.sw-bad{background:color-mix(in srgb,var(--fire,#b3261e) 18%,transparent);co
 .les-end .btn.primary{background:var(--c);border-color:var(--c)}
 .les-res .les-big{margin:0;font-size:3rem;line-height:1}.les-res.ok .oe-score{color:#2E8B57}.les-res.ko .oe-score{color:#C9961A}
 mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-weight:800}.zd-q{font:600 .85rem var(--font-body,inherit);color:var(--muted)}
-.kind-bar{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 4px}.kind-bar .tiles-h{margin:0}.kind-back{display:inline-flex;align-items:center;gap:4px}.kind-back svg{width:18px;height:18px}
+#grid>#subchips{grid-column:1/-1;margin:0 0 6px}.kind-bar{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 4px}.kind-bar .tiles-h{margin:0}.kind-back{display:inline-flex;align-items:center;gap:4px}.kind-back svg{width:18px;height:18px}
 .lwc{display:inline-block;padding:0 7px;border-radius:7px;color:#fff;font-weight:800;line-height:1.35}.lwc-de{background:#4F86C6}.lwc-het{background:#E07A4F}
 .oe-tw td{padding:8px;border-bottom:1px solid var(--line)}.oe-tw td.hi{color:var(--rood);font-weight:700}
 .vorm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
@@ -1234,6 +1234,7 @@ addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); instPrompt 
 addEventListener("appinstalled", () => { instPrompt = null; prefs.set("instHide", true); renderInstall(); });
 function renderGrid() {
   syncTabs(); renderInstall(); saveHash();
+  if ($("subchips").parentNode !== $("chips")) $("chips").appendChild($("subchips")); // groepkeuze staat in de lijst onder de titelbalk; terugzetten voor de grid opnieuw getekend wordt
   const inTheme = filter !== "all" && !query.trim();
   $("chips").hidden = true; $("notice").hidden = filter === "all" && !query.trim();
   if (filter === "all" && !query.trim()) { renderSub(); renderTiles(); return; }
@@ -1259,6 +1260,7 @@ function renderGrid() {
         <button class="say" data-say="${i}" aria-label="${esc(t("listenTo", spoken(r)))}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 010 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       </div>
     </div>`).join("") : `<p class="empty">${filter === "fav" && !q ? t("noFav") : q ? esc(t("notFound", query)) : (store.canWrite ? "Nog geen woorden in dit thema. Voeg er een toe met de knop onderaan." : t("emptyTheme"))}</p>`);
+  { const bar = $("grid").querySelector(".kind-bar"); if (bar && !$("subchips").hidden && $("f-group").options.length > 2) bar.after($("subchips")); } // groepkeuze terug zichtbaar (Johan, 4 december)
 }
 function homeBar(c, title) { const L = (nl, fr, en) => both(nl, { fr, en }[helpLang]); return `<div class="kind-bar" style="--c:${c}"><button class="btn kind-back" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>${esc(flat(L("Thema's", "Thèmes", "Themes")))}</button><h2 class="tiles-h">${esc(flat(title))}</h2></div>`; }
 function renderKindTiles(kinds) {
