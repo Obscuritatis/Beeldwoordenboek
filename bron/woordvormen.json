@@ -1129,5 +1129,21 @@
 "weten-kiwi": "n|de kiwi's|het kiwietje",
 "weten-citroen": "n|de citroenen|het citroentje",
 "weten-pruim": "n|de pruimen|het pruimpje",
-"weten-ananas": "n|de ananassen|-"
+"weten-ananas": "n|de ananassen|-",
+"wkeuken12afwegen": "v|ik weeg af|ik woog af|ik heb afgewogen",
+"wkeuken13smeren": "v|ik smeer|ik smeerde|ik heb gesmeerd",
+"wkeuken14afruimen": "v|ik ruim de tafel af|ik ruimde de tafel af|ik heb de tafel afgeruimd",
+"wkeuken15dekken": "v|ik dek de tafel|ik dekte de tafel|ik heb de tafel gedekt",
+"wkeuken16ontdooien": "v|ik ontdooi|ik ontdooide|ik heb ontdooid",
+"wkeuken17kruiden": "v|ik kruid|ik kruidde|ik heb gekruid",
+"wkeuken18afwassen": "v|ik was af|ik waste af|ik heb afgewassen",
+"wkeuken19roeren": "v|ik roer|ik roerde|ik heb geroerd",
+"wkeuken20mengen": "v|ik meng|ik mengde|ik heb gemengd",
+"wkeuken21opruimen": "v|ik ruim op|ik ruimde op|ik heb opgeruimd",
+"wkeuken22schenken": "v|ik schenk|ik schonk|ik heb geschonken",
+"wkeuken23opwarmen": "v|ik warm op|ik warmde op|ik heb opgewarmd",
+"wkeuken24proeven": "v|ik proef|ik proefde|ik heb geproefd",
+"wkeuken25inschenken": "v|ik schenk in|ik schonk in|ik heb ingeschonken",
+"wkeuken26afdrogen": "v|ik droog af|ik droogde af|ik heb afgedroogd",
+"wkeuken27etengeven": "v|ik geef eten|ik gaf eten|ik heb eten gegeven"
 }
