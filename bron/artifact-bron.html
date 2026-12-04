@@ -497,6 +497,7 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
 .vorm dd button{all:unset;cursor:pointer;border-bottom:1px dotted currentColor}
 .vorm .vorm-note{margin:8px 0 0;font-size:.85rem}
 .vorm .vorm-note .oe-tr{display:block;font-size:.8rem;color:var(--muted)}
+.fixed-voice{display:block;font-weight:600;margin-bottom:8px}
 .oe-tip{margin:0;background:var(--rood-zacht);border-radius:10px;padding:10px 14px;font-size:.95rem}
 .oe-tip::before{content:"Tip";display:block;font:700 .75rem var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--rood);margin-bottom:2px}
 @media (prefers-reduced-motion:reduce){.oe-bar i{transition:none}}
@@ -966,7 +967,9 @@ async function playOwn(rec, slow) {
 async function playUrl(url, slow) {
   stopAudio(); synth && synth.cancel();
   audioEl = new Audio(url);
-  audioEl.playbackRate = slow ? 0.75 : 1;
+  // Spreeksnelheid uit Instellingen (0.9 = normaal) geldt ook voor opnames en de vaste stem.
+  const sp = Math.min(1.3, Math.max(0.7, Number(prefs.get("rate", 0.9)) / 0.9));
+  audioEl.playbackRate = (slow ? 0.75 : 1) * sp;
   try { audioEl.preservesPitch = true; } catch (_) {}
   try { await audioEl.play(); return true; } catch (_) { return false; }
 }
@@ -1341,7 +1344,7 @@ function renderViewLang() {
   $("v-sentence").textContent = sent; $("v-sentence").lang = l; $("v-sentence").hidden = !sent;
   $("v-say-sentence").hidden = !sent;
   $("v-slow").classList.toggle("wide", !sent);
-  $("v-src").textContent = t(l === "fr" ? "srcFr" : l === "en" ? "srcEn" : r.hasAudio ? "srcOwn" : "srcNl");
+  $("v-src").textContent = t(l === "fr" ? "srcFr" : l === "en" ? "srcEn" : r.hasAudio ? "srcOwn" : r.ttsW ? "srcTts" : "srcNl");
 }
 function closeOverlay(id) { $(id).hidden = true; if ($("view").hidden && $("quiz").hidden && $("oefen").hidden && $("editor").hidden && $("settings").hidden && $("speech-help").hidden && $("about").hidden && $("vt").hidden && $("logins").hidden && $("login-screen").hidden) document.body.style.overflow = ""; syncTabs(); }
 
@@ -1352,10 +1355,10 @@ const UI = {
     tapCard: "Tik op een kaart om het woord te horen.", noFav: "Nog geen favorieten. Tik op het hartje bij een woord om het hier te bewaren.", notFound: (q) => `Geen woord gevonden voor “${q}”.`, emptyTheme: "Nog geen woorden in dit thema.",
     example: "Voorbeeld", video: "Filmpje", listenTo: (w) => `Luister naar ${w}`, favAdd: "Zet bij favorieten", favRemove: "Verwijder uit favorieten", favAdded: "Bij favorieten gezet", favRemoved: "Uit favorieten gehaald",
     back: "Terug", listen: "Luister", slow: "Langzaam", sentence: "Zin", prev: "Vorige", next: "Volgende",
-    srcOwn: "Je hoort een opname van een collega.", srcNl: "Je hoort de computerstem.", srcFr: "Je hoort de Franse computerstem.", srcEn: "Je hoort de Engelse computerstem.",
+    srcOwn: "Je hoort een opname van een collega.", srcNl: "Je hoort de computerstem.", srcTts: "Je hoort de vaste Vlaamse stem van de app.", srcFr: "Je hoort de Franse computerstem.", srcEn: "Je hoort de Engelse computerstem.",
     noFr: "Geen Franse stem gevonden op dit toestel.", noEn: "Geen Engelse stem gevonden op dit toestel.",
     sTitle: "Stem en uitspraak", done: "Klaar", rate: "Spreeksnelheid", rates: ["Rustig", "Normaal", "Snel"], test: "Test de stem", starters: "Toon de voorbeeldwoorden", siteNote: "Stem en snelheid gelden alleen voor dit toestel.",
-    noSynth: "Dit toestel of deze browser kan geen tekst uitspreken. Eigen opnames werken wel.", noVoice: "Er is nog geen Nederlandse stem gevonden op dit toestel. Test de stem hieronder. Hoor je niets, volg dan deze stappen:", pickVoice: "Kies de stem die het natuurlijkst klinkt. Stemmen met het label Natuurlijk klinken meestal het best.", natural: "Natuurlijk", dutch: "Nederlands", nlBe: "Nederlands (België)", nlNl: "Nederlands (Nederland)",
+    noSynth: "Dit toestel of deze browser kan geen tekst uitspreken. Eigen opnames werken wel.", noVoice: "Er is nog geen Nederlandse stem gevonden op dit toestel. Test de stem hieronder. Hoor je niets, volg dan deze stappen:", fixedVoice: "Woorden en voorbeeldzinnen hoor je altijd met de vaste Vlaamse stem van de app. De stem die je hier kiest, hoor je bij Luisteren en in de lessen en oefeningen. Frans en Engels gebruiken vanzelf een stem van je toestel. De spreeksnelheid geldt overal.", pickVoice: "Kies de stem die het natuurlijkst klinkt. Stemmen met het label Natuurlijk klinken meestal het best.", natural: "Natuurlijk", dutch: "Nederlands", nlBe: "Nederlands (België)", nlNl: "Nederlands (Nederland)",
     shTitle: "Je hoort de stem niet?", close: "Sluiten", shIntro: "De stem start niet. Staat je telefoon op stil of staat het volume laag? Zet dan eerst het geluid aan. Met je internet is niets mis. Hoor je daarna nog niets, dan ontbreekt meestal een Nederlandse stem:", retry: "Probeer opnieuw",
     stepsAndroid: (sam) => [`Zet het volume van je telefoon hoger. De stem gebruikt het mediavolume, niet het belvolume.`, `Open ${sam ? "op een Samsung " : ""}de app <b>Instellingen</b> en zoek op <b>Tekst-naar-spraak</b>${sam ? " (bij Algemeen beheer)" : ""}.`, `Kies bij Voorkeursengine <b>Google Spraakservices</b>.`, `Tik op het tandwiel ernaast, kies <b>Spraakgegevens installeren</b> en installeer <b>Nederlands</b> (België of Nederland).`, `Werkt het nog niet? Open de app dan in <b>Chrome</b>${sam ? " in plaats van Samsung Internet" : ""}.`],
     stepsIos: [`Zet het volume hoger en controleer dat de stille modus uit staat.`, `Op iPhone: Instellingen, Toegankelijkheid, Gesproken materiaal, Stemmen, en download een Nederlandse stem.`],
@@ -1365,10 +1368,10 @@ const UI = {
     tapCard: "Touche une carte pour entendre le mot en néerlandais.", noFav: "Pas encore de favoris. Touche le cœur d'un mot pour le garder ici.", notFound: (q) => `Aucun mot trouvé pour « ${q} ».`, emptyTheme: "Pas encore de mots dans ce thème.",
     example: "Exemple", video: "Vidéo", listenTo: (w) => `Écouter ${w}`, favAdd: "Ajouter aux favoris", favRemove: "Retirer des favoris", favAdded: "Ajouté aux favoris", favRemoved: "Retiré des favoris",
     back: "Retour", listen: "Écouter", slow: "Lentement", sentence: "Phrase", prev: "Précédent", next: "Suivant",
-    srcOwn: "Tu entends l'enregistrement d'un collègue.", srcNl: "Tu entends la voix de l'ordinateur.", srcFr: "Tu entends la voix française de l'ordinateur.", srcEn: "Tu entends la voix anglaise de l'ordinateur.",
+    srcOwn: "Tu entends l'enregistrement d'un collègue.", srcNl: "Tu entends la voix de l'ordinateur.", srcTts: "Tu entends la voix flamande fixe de l'app.", srcFr: "Tu entends la voix française de l'ordinateur.", srcEn: "Tu entends la voix anglaise de l'ordinateur.",
     noFr: "Pas de voix française sur cet appareil.", noEn: "Pas de voix anglaise sur cet appareil.",
     sTitle: "Voix et prononciation", done: "OK", rate: "Vitesse de la voix", rates: ["Lente", "Normale", "Rapide"], test: "Tester la voix", starters: "Afficher les mots d'exemple", siteNote: "La voix et la vitesse valent seulement pour cet appareil.",
-    noSynth: "Cet appareil ou ce navigateur ne peut pas lire le texte à voix haute. Les enregistrements fonctionnent quand même.", noVoice: "Aucune voix néerlandaise trouvée sur cet appareil. Teste la voix ci-dessous. Si tu n'entends rien, suis ces étapes :", pickVoice: "Choisis la voix la plus naturelle. Les voix avec l'étiquette Naturelle sonnent le mieux.", natural: "Naturelle", dutch: "Néerlandais", nlBe: "Néerlandais (Belgique)", nlNl: "Néerlandais (Pays-Bas)",
+    noSynth: "Cet appareil ou ce navigateur ne peut pas lire le texte à voix haute. Les enregistrements fonctionnent quand même.", noVoice: "Aucune voix néerlandaise trouvée sur cet appareil. Teste la voix ci-dessous. Si tu n'entends rien, suis ces étapes :", fixedVoice: "Les mots et les phrases d'exemple utilisent toujours la voix flamande fixe de l'app. La voix choisie ici sert pour Écouter, les leçons et les exercices. Le français et l'anglais utilisent automatiquement une voix de ton appareil. La vitesse vaut partout.", pickVoice: "Choisis la voix la plus naturelle. Les voix avec l'étiquette Naturelle sonnent le mieux.", natural: "Naturelle", dutch: "Néerlandais", nlBe: "Néerlandais (Belgique)", nlNl: "Néerlandais (Pays-Bas)",
     shTitle: "Tu n'entends pas la voix ?", close: "Fermer", shIntro: "La voix ne démarre pas. Ton téléphone est en mode silencieux ou le volume est bas ? Active d'abord le son. Ta connexion internet n'est pas en cause. Si tu n'entends toujours rien, il manque souvent une voix néerlandaise :", retry: "Réessayer",
     stepsAndroid: (sam) => [`Monte le volume du téléphone. La voix utilise le volume multimédia, pas celui de la sonnerie.`, `Ouvre l'app <b>Paramètres</b>${sam ? " du Samsung" : ""} et cherche <b>Synthèse vocale</b>${sam ? " (dans Gestion globale)" : ""}.`, `Comme moteur préféré, choisis <b>Services vocaux Google</b>.`, `Touche la roue dentée à côté, choisis <b>Installer les données vocales</b> et installe le <b>néerlandais</b> (Belgique ou Pays-Bas).`, `Ça ne marche toujours pas ? Ouvre l'app dans <b>Chrome</b>${sam ? " au lieu de Samsung Internet" : ""}.`],
     stepsIos: [`Monte le volume et vérifie que le mode silencieux est désactivé.`, `Sur iPhone : Réglages, Accessibilité, Contenu énoncé, Voix, puis télécharge une voix néerlandaise.`],
@@ -1378,10 +1381,10 @@ const UI = {
     tapCard: "Tap a card to hear the word in Dutch.", noFav: "No favourites yet. Tap the heart on a word to keep it here.", notFound: (q) => `No word found for “${q}”.`, emptyTheme: "No words in this theme yet.",
     example: "Example", video: "Video", listenTo: (w) => `Listen to ${w}`, favAdd: "Add to favourites", favRemove: "Remove from favourites", favAdded: "Added to favourites", favRemoved: "Removed from favourites",
     back: "Back", listen: "Listen", slow: "Slowly", sentence: "Sentence", prev: "Previous", next: "Next",
-    srcOwn: "You hear a recording by a colleague.", srcNl: "You hear the computer voice.", srcFr: "You hear the French computer voice.", srcEn: "You hear the English computer voice.",
+    srcOwn: "You hear a recording by a colleague.", srcNl: "You hear the computer voice.", srcTts: "You hear the app's fixed Flemish voice.", srcFr: "You hear the French computer voice.", srcEn: "You hear the English computer voice.",
     noFr: "No French voice found on this device.", noEn: "No English voice found on this device.",
     sTitle: "Voice and pronunciation", done: "Done", rate: "Speaking speed", rates: ["Slow", "Normal", "Fast"], test: "Test the voice", starters: "Show the example words", siteNote: "Voice and speed only apply to this device.",
-    noSynth: "This device or browser cannot read text aloud. Recordings still work.", noVoice: "No Dutch voice was found on this device yet. Test the voice below. If you hear nothing, follow these steps:", pickVoice: "Choose the voice that sounds most natural. Voices labelled Natural usually sound best.", natural: "Natural", dutch: "Dutch", nlBe: "Dutch (Belgium)", nlNl: "Dutch (Netherlands)",
+    noSynth: "This device or browser cannot read text aloud. Recordings still work.", noVoice: "No Dutch voice was found on this device yet. Test the voice below. If you hear nothing, follow these steps:", fixedVoice: "Words and example sentences always use the app's fixed Flemish voice. The voice you choose here is used in Listening, lessons and exercises. French and English automatically use a voice from your device. The speed applies everywhere.", pickVoice: "Choose the voice that sounds most natural. Voices labelled Natural usually sound best.", natural: "Natural", dutch: "Dutch", nlBe: "Dutch (Belgium)", nlNl: "Dutch (Netherlands)",
     shTitle: "Can't hear the voice?", close: "Close", shIntro: "The voice does not start. Is your phone on silent or is the volume low? Turn the sound on first. Your internet connection is fine. If you still hear nothing, a Dutch voice is usually missing:", retry: "Try again",
     stepsAndroid: (sam) => [`Turn up your phone's volume. The voice uses the media volume, not the ringer volume.`, `Open the <b>Settings</b> app${sam ? " on your Samsung" : ""} and search for <b>Text-to-speech</b>${sam ? " (under General management)" : ""}.`, `As the preferred engine, choose <b>Speech Services by Google</b>.`, `Tap the gear next to it, choose <b>Install voice data</b> and install <b>Dutch</b> (Belgium or Netherlands).`, `Still not working? Open the app in <b>Chrome</b>${sam ? " instead of Samsung Internet" : ""}.`],
     stepsIos: [`Turn up the volume and check that silent mode is off.`, `On iPhone: Settings, Accessibility, Spoken Content, Voices, and download a Dutch voice.`],
@@ -2812,10 +2815,10 @@ async function pickAudio(input) {
 
 /* ---------- settings ---------- */
 function renderVoices() {
-  const help = $("s-voice-help");
-  if (!synth) { help.textContent = t("noSynth"); $("s-voices").innerHTML = ""; return; }
-  if (!voices.length) { help.innerHTML = esc(t("noVoice")) + speechSteps(); $("s-voices").innerHTML = ""; return; }
-  help.textContent = t("pickVoice");
+  const help = $("s-voice-help"), fx = `<strong class="fixed-voice">${esc(t("fixedVoice"))}</strong>`;
+  if (!synth) { help.innerHTML = fx + esc(t("noSynth")); $("s-voices").innerHTML = ""; return; }
+  if (!voices.length) { help.innerHTML = fx + esc(t("noVoice")) + speechSteps(); $("s-voices").innerHTML = ""; return; }
+  help.innerHTML = fx + esc(t("pickVoice"));
   const cur = currentVoice();
   $("s-voices").innerHTML = voices.map((v, i) => `<label class="voice"><input type="radio" name="voice" value="${i}" ${v === cur ? "checked" : ""}><span><span class="vn">${esc(v.name)}</span><br><span class="vl">${t(/be/i.test(v.lang) ? "nlBe" : /nl[-_]nl/i.test(v.lang) ? "nlNl" : "dutch")}</span></span>${scoreVoice(v) >= 3.5 ? `<span class="tag">${esc(t("natural"))}</span>` : ""}</label>`).join("");
 }
