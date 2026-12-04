@@ -2502,7 +2502,7 @@ function swItems(words, type) {
   for (const r of words) {
     if (type === "swpic" && oeHasPic(r) && swWordOk(r) && r.word.split(" ").length <= 2) out.push({ t: "swpic", r });
     if (type === "swdic" && swWordOk(r) && r.pos !== "uit") out.push({ t: "swdic", r });
-    if (type === "swvul") { const g = oeGap(r); if (g && swWordOk(r)) out.push({ t: "swvul", r, s: g }); }
+    if (type === "swvul" && oeHasPic(r)) { const g = oeGap(r); if (g && swWordOk(r)) out.push({ t: "swvul", r, s: g }); }
     if (type === "swzin" && r.sentence && r.sentence.split(" ").length >= 3 && r.sentence.split(" ").length <= 12) out.push({ t: "swzin", r, s: r.sentence });
   }
   return out;
