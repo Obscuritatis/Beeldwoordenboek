@@ -2,7 +2,7 @@
 <html lang="nl" data-site="1">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-E9w128iSr7UM8+YQ6dGb4JDEgO/nh+P4oiaY8CQeyIc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-W5pujej72wFdaUPAxXJ8y1aNSxqBR0jxZDjTFlKDeZc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A32035">
@@ -507,6 +507,10 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
 @media (prefers-reduced-motion:reduce){.oe-bar i{transition:none}}
 
 .tile-note{font-size:.72em;opacity:.8;margin-top:1px;line-height:1.2}
+.learn-tile{grid-column:1/-1;display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:20px;padding:18px 18px;margin:4px 0 8px;background:linear-gradient(135deg,var(--rood),#c8455a);color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(163,32,53,.25);font:inherit}
+.learn-tile .lt-ic{font-size:2.1rem;line-height:1;background:rgba(255,255,255,.18);border-radius:16px;width:56px;height:56px;display:grid;place-items:center;flex:none}
+.learn-tile .lt-tx{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}.learn-tile b{font:700 1.25rem var(--font-display)}.learn-tile b em{font:600 .8rem var(--font-body,inherit);font-style:normal;opacity:.9}
+.learn-tile small{font-size:.85rem;opacity:.92;line-height:1.3}.learn-tile .lt-nx{margin-top:4px;align-self:flex-start;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 10px;font-weight:600;opacity:1}.learn-tile .lt-go{font-size:2rem;opacity:.8;flex:none}
 </style>
 
 <div class="hero"><div class="in">
@@ -539,7 +543,7 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
   <div class="grid" id="grid" aria-live="polite"></div>
   <p class="copy">© 2026 Alexianen Zorggroep Tienen · Beeldwoordenboek<br><button class="inst-link" id="about-link">Over deze app</button> <button class="inst-link" id="inst-link" hidden>Installeer als app</button></p>
 </div>
-<nav class="tabbar" id="tabbar"><button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Thema's</span></button><button data-tab="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Favorieten</span></button><button data-tab="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h0"/></svg><span>Oefenen</span></button><button data-tab="vt" id="tab-vt" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h9M7.5 3v2M5 5c.5 3 2.5 5.5 5.5 7M10 5c-.7 3.5-3 6-6 7.5"/><path d="M12.5 21l4-10 4 10M14 17.5h5"/></svg><span>Vertaal</span></button><button data-tab="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Instellingen</span></button></nav>
+<nav class="tabbar" id="tabbar"><button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Thema's</span></button><button data-tab="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/><path d="M22 9v5"/></svg><span>Leren</span></button><button data-tab="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Favorieten</span></button><button data-tab="vt" id="tab-vt" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h9M7.5 3v2M5 5c.5 3 2.5 5.5 5.5 7M10 5c-.7 3.5-3 6-6 7.5"/><path d="M12.5 21l4-10 4 10M14 17.5h5"/></svg><span>Vertaal</span></button><button data-tab="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Instellingen</span></button></nav>
 <button class="fab" id="btn-add" hidden>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Woord toevoegen
 </button>
@@ -771,7 +775,7 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
   <div class="inner">
     <div class="bar">
       <button class="btn" id="oe-back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Terug</button>
-      <h2 class="oe-title" id="oe-title">Oefenen</h2>
+      <h2 class="oe-title" id="oe-title">Leren</h2>
       <button class="btn" id="oe-close">Sluiten</button>
     </div>
     <div class="oe-body" id="oe-body"></div>
@@ -1181,7 +1185,9 @@ function renderTiles() {
   tiles.push({ id: "fav", c: "#E07A9A", name: themeName("fav"), n: favs.length, img: fp ? store.imageUrl(fp) : "" });
   tiles.push({ id: "every", c: "var(--rood)", name: L("Alle woorden", "Tous les mots", "All words"), n: allWords().length, img: (() => { const used = new Set(tiles.map((x) => x.img)); const r = own.slice().reverse().find((r) => !used.has(store.imageUrl(r))); return r ? store.imageUrl(r) : ""; })() });
   list = [];
-  $("grid").innerHTML = `<h2 class="tiles-h">${esc(L("Kies een thema", "Choisis un thème", "Choose a theme"))}</h2><div class="tiles">` + tiles.map((x) => `<button class="tile" data-tile="${x.id}" style="--c:${x.c}">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : ""}<i class="dot"></i><span><b>${esc(x.name.split("\n")[0])}</b>${x.name.includes("\n") ? `<em>${esc(x.name.split("\n")[1])}</em>` : ""}${x.id === "woordenboek" ? `<small class="tile-note">${L("(woorden zonder afbeelding)", "(mots sans image)", "(words without pictures)").split("\n").map(esc).join("<br>")}</small>` : ""}<small>${x.n} ${x.n === 1 ? "woord" : "woorden"}</small></span></button>`).join("") + "</div>";
+  const rd = oeLesRead(), nxL = OE_LES.find((l) => !rd.has(l.title.nl));
+  const learn = `<button class="learn-tile" data-learn><span class="lt-ic" aria-hidden="true">🎓</span><span class="lt-tx"><b>${esc(L("Leer Nederlands", "Apprends le néerlandais", "Learn Dutch")).replace(/\n/g, "<br><em>")}</b><small>${esc(L("Grammatica, luisteren, schrijven en oefeningen", "Grammaire, écoute, écriture et exercices", "Grammar, listening, writing and exercises")).replace(/\n/g, "<br>")}</small>${rd.size && nxL ? `<small class="lt-nx">${esc(OE_SEC.next.nl)}: ${esc(nxL.title.nl)}</small>` : ""}</span><span class="lt-go" aria-hidden="true">›</span></button>`;
+  $("grid").innerHTML = learn + `<h2 class="tiles-h">${esc(L("Kies een thema", "Choisis un thème", "Choose a theme"))}</h2><div class="tiles">` + tiles.map((x) => `<button class="tile" data-tile="${x.id}" style="--c:${x.c}">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : ""}<i class="dot"></i><span><b>${esc(x.name.split("\n")[0])}</b>${x.name.includes("\n") ? `<em>${esc(x.name.split("\n")[1])}</em>` : ""}${x.id === "woordenboek" ? `<small class="tile-note">${L("(woorden zonder afbeelding)", "(mots sans image)", "(words without pictures)").split("\n").map(esc).join("<br>")}</small>` : ""}<small>${x.n} ${x.n === 1 ? "woord" : "woorden"}</small></span></button>`).join("") + "</div>";
 }
 /* ---------- installeren als app ---------- */
 let instPrompt = null, instOpen = false;
@@ -1466,7 +1472,7 @@ const OE_G = {
 };
 const OE_UI = {
   zdQ: L3("Wat is het gekleurde stuk?", "Qu'est-ce que la partie en couleur ?", "What is the coloured part?"),
-  title: L3("Oefenen", "S'exercer", "Practice"), close: L3("Sluiten", "Fermer", "Close"), back: L3("Terug", "Retour", "Back"),
+  title: L3("Leren", "Apprendre", "Learn"), close: L3("Sluiten", "Fermer", "Close"), back: L3("Terug", "Retour", "Back"),
   theme: L3("Thema", "Thème", "Theme"), allTh: L3("Alle thema's", "Tous les thèmes", "All themes"),
   quiz: L3("Quiz", "Quiz", "Quiz"), quizD: L3("Wat hoort bij de foto?", "Qu'est-ce qui correspond à la photo ?", "What goes with the photo?"),
   ex: L3("Oefeningen", "Exercices", "Exercises"), mix: L3("Alles door elkaar", "Tout mélangé", "All mixed"), mixD: L3("10 vragen", "10 questions", "10 questions"),
@@ -2463,7 +2469,7 @@ const langBar = () => `<div class="langs oe-langs" role="group" aria-label="Vert
 let oeRedo = null, oeSec = null; // oeSec: open onderdeel in Oefenen (null = tegels)
 const OE_SEC = {
   read: L3("Geslaagd", "Réussi", "Passed"), next: L3("Volgende les", "Leçon suivante", "Next lesson"), test: L3("Doe de test", "Faites le test", "Take the test"), testD: L3("Haal 8 op 10 en je bent geslaagd voor deze les.", "Obtenez 8 sur 10 et vous avez réussi cette leçon.", "Score 8 out of 10 to pass this lesson."), known: L3("Ik ken deze les", "Je connais cette leçon", "I know this lesson"), pass: L3("Geslaagd! Goed gedaan.", "Réussi ! Bien joué.", "Passed! Well done."), fail: L3("Nog niet geslaagd. Je hebt 8 op 10 nodig.", "Pas encore réussi. Il vous faut 8 sur 10.", "Not passed yet. You need 8 out of 10."), retry: L3("Oefen opnieuw", "Réessayer", "Try again"), reread: L3("Lees de les opnieuw", "Relire la leçon", "Read the lesson again"), toList: L3("Terug naar de lessen", "Retour aux leçons", "Back to the lessons"), lvC: { 1: "#3FA38C", 2: "var(--prac)", 3: "#7A6BC2" }, les: L3("Les", "Leçon", "Lesson"),
-  sub: L3("Kies wat je wil oefenen", "Choisis ce que tu veux pratiquer", "Choose what you want to practise"),
+  sub: L3("Kies wat je wil leren", "Choisis ce que tu veux apprendre", "Choose what you want to learn"),
   quiz: { c: "var(--rood)", name: L3("Quiz", "Quiz", "Quiz") },
   mix: { c: "#3FA38C", name: L3("Alles door elkaar", "Tout mélangé", "All mixed") },
   ex: { c: "var(--prac)", name: L3("Oefeningen", "Exercices", "Exercises"), sub: L3("Kies een soort oefening", "Choisis un type d'exercice", "Choose a type of exercise"), cnt: (k) => L3(`${k} soorten`, `${k} types`, `${k} types`) },
@@ -2698,8 +2704,8 @@ function oeWordTip(r) {
   const h = Array.isArray(r.oef) && r.oef.find((o) => o.t === "lw" && o.x);
   if (h) return h.x;
   if (r.article === "het" && /je$/.test(r.word) && soortOf(r) === "woord") return oeLwX(r);
-  if (soortOf(r) === "handeling") return L3("Dit is een handeling: iets wat je doet. In een gewone zin komt het werkwoord op de tweede plaats. Een opdracht begint met het werkwoord. Kijk bij Oefenen, les 3.", "C'est une action : quelque chose que l'on fait. Dans une phrase déclarative, le verbe est en deuxième position. Un ordre commence par le verbe. Voir S'exercer, leçon 3.", "This is an action: something you do. In a statement, the verb goes in position 2. An instruction starts with the verb. See Practice, lesson 4.");
-  if (soortOf(r) === "gevoel") return L3("Dit is een gevoel. Je zegt: ik ben moe, ik ben ziek. Maar: ik heb honger, ik heb dorst, ik heb het warm. Kijk bij Oefenen, les 3.", "C'est un ressenti. On dit : ik ben moe (je suis fatigué). Mais : ik heb honger (j'ai faim), ik heb het warm (j'ai chaud). Voir S'exercer, leçon 3.", "This is a feeling. You say: ik ben moe (I am tired). But: ik heb honger (I am hungry), ik heb het warm (I am warm). See Practice, lesson 4.");
+  if (soortOf(r) === "handeling") return L3("Dit is een handeling: iets wat je doet. In een gewone zin komt het werkwoord op de tweede plaats. Een opdracht begint met het werkwoord. Kijk bij Leren, les 4.", "C'est une action : quelque chose que l'on fait. Dans une phrase déclarative, le verbe est en deuxième position. Un ordre commence par le verbe. Voir Apprendre, leçon 4.", "This is an action: something you do. In a statement, the verb goes in position 2. An instruction starts with the verb. See Learn, lesson 4.");
+  if (soortOf(r) === "gevoel") return L3("Dit is een gevoel. Je zegt: ik ben moe, ik ben ziek. Maar: ik heb honger, ik heb dorst, ik heb het warm. Kijk bij Leren, les 4.", "C'est un ressenti. On dit : ik ben moe (je suis fatigué). Mais : ik heb honger (j'ai faim), ik heb het warm (j'ai chaud). Voir Apprendre, leçon 4.", "This is a feeling. You say: ik ben moe (I am tired). But: ik heb honger (I am hungry), ik heb het warm (I am warm). See Learn, lesson 4.");
   return null;
 }
 
@@ -2870,7 +2876,7 @@ $("tabbar").addEventListener("click", (e) => { const b = e.target.closest("[data
   stopAudio(); synth && synth.cancel(); ["view", "quiz", "oefen", "settings", "speech-help", "about", "vt"].forEach((id) => { if (!$(id).hidden) closeOverlay(id); });
   if (k === "quiz") { openOefen(); return; } if (k === "vt") { openVertaal(); return; } if (k === "set") { $("btn-settings").click(); return; }
   filter = k === "fav" ? "fav" : "all"; sub = ""; renderChips(); renderGrid(); window.scrollTo({ top: 0, behavior: "smooth" }); });
-$("grid").addEventListener("click", (e) => { const kt = e.target.closest("[data-kind]"), kb = e.target.closest("[data-kback]"); if (kt || kb) { kind = kt ? kt.dataset.kind : ""; sub = ""; renderGrid(); window.scrollTo({ top: Math.max(0, document.querySelector(".hero").offsetHeight - 10), behavior: "smooth" }); return; } const tl = e.target.closest("[data-tile]"); if (!tl) return; filter = tl.dataset.tile; sub = ""; renderChips(); renderGrid(); window.scrollTo({ top: Math.max(0, document.querySelector(".hero").offsetHeight - 10), behavior: "smooth" }); });
+$("grid").addEventListener("click", (e) => { if (e.target.closest("[data-learn]")) { $("tabbar").querySelector('[data-tab="quiz"]').click(); return; } const kt = e.target.closest("[data-kind]"), kb = e.target.closest("[data-kback]"); if (kt || kb) { kind = kt ? kt.dataset.kind : ""; sub = ""; renderGrid(); window.scrollTo({ top: Math.max(0, document.querySelector(".hero").offsetHeight - 10), behavior: "smooth" }); return; } const tl = e.target.closest("[data-tile]"); if (!tl) return; filter = tl.dataset.tile; sub = ""; renderChips(); renderGrid(); window.scrollTo({ top: Math.max(0, document.querySelector(".hero").offsetHeight - 10), behavior: "smooth" }); });
 addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > document.querySelector(".hero").offsetHeight - 20), { passive: true });
 $("f-theme").addEventListener("change", (e) => { filter = e.target.value; sub = ""; prefs.set("filter", filter); renderChips(); renderGrid(); });
 $("f-group").addEventListener("change", (e) => { sub = e.target.value; renderGrid(); });
