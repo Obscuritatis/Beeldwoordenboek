@@ -31,7 +31,8 @@ for f in sorted((exp / "words").glob("*.json")):
         if hits:
             name = f"{wid}.jpg"
             shutil.copyfile(hits[0], media / name)
-            rec["image"] = "media/" + name; keep.add(name)
+            # ?v= met de foto-id: een vervangen foto krijgt een nieuw adres, zodat gsm's de oude niet uit hun cache tonen
+            rec["image"] = "media/" + name + "?v=" + img_id[:8]; keep.add(name)
     vid_id = w.get("videoId")
     if vid_id:
         hits = list(assets.glob(vid_id + "*"))
