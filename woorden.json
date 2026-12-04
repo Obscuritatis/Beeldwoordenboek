@@ -26466,6 +26466,7 @@
       "wordEn": "going to the toilet",
       "sentenceEn": "Do you need to go to the toilet?",
       "group": "Dagelijkse zorg",
+      "soort": "handeling",
       "id": "wmuxq177m3n3l",
       "createdAt": 1791354190018,
       "image": "media/wmuxq177m3n3l.jpg",
@@ -26808,6 +26809,7 @@
       "wordEn": "pain",
       "sentenceEn": "Are you in pain?",
       "group": "Pijn",
+      "soort": "gevoel",
       "id": "wmww7k8cltoqn",
       "createdAt": 1795616263749,
       "image": "media/wmww7k8cltoqn.jpg",
@@ -26824,6 +26826,7 @@
       "wordEn": "headache",
       "sentenceEn": "Do you have a headache?",
       "group": "Pijn",
+      "soort": "gevoel",
       "id": "wmww7k94dzmuk",
       "createdAt": 1795616264749,
       "image": "media/wmww7k94dzmuk.jpg",
@@ -26840,6 +26843,7 @@
       "wordEn": "stomach ache",
       "sentenceEn": "Do you have a stomach ache?",
       "group": "Pijn",
+      "soort": "gevoel",
       "id": "wmww7k9w51h9a",
       "createdAt": 1795616265749,
       "image": "media/wmww7k9w51h9a.jpg",
@@ -26856,6 +26860,7 @@
       "wordEn": "back pain",
       "sentenceEn": "Do you have back pain?",
       "group": "Pijn",
+      "soort": "gevoel",
       "id": "wmww7kanxdepa",
       "createdAt": 1795616266749,
       "image": "media/wmww7kanxdepa.jpg",
@@ -26872,6 +26877,7 @@
       "wordEn": "toothache",
       "sentenceEn": "Do you have a toothache?",
       "group": "Pijn",
+      "soort": "gevoel",
       "id": "wmww7kbfp5qj6",
       "createdAt": 1795616267749,
       "image": "media/wmww7kbfp5qj6.jpg",
@@ -26888,6 +26894,7 @@
       "wordEn": "sore throat",
       "sentenceEn": "Do you have a sore throat?",
       "group": "Pijn",
+      "soort": "gevoel",
       "id": "wmww7kc7hzfnu",
       "createdAt": 1795616268749,
       "image": "media/wmww7kc7hzfnu.jpg",
@@ -26938,6 +26945,7 @@
       "wordEn": "itch",
       "sentenceEn": "Are you itchy?",
       "group": "Ziek zijn",
+      "soort": "gevoel",
       "id": "wmww7mwazxxtm",
       "createdAt": 1795616388107,
       "image": "media/wmww7mwazxxtm.jpg",
@@ -26954,6 +26962,7 @@
       "wordEn": "fever",
       "sentenceEn": "Do you have a fever?",
       "group": "Ziek zijn",
+      "soort": "gevoel",
       "id": "wmww7mx2ra4x3",
       "createdAt": 1795616389107,
       "image": "media/wmww7mx2ra4x3.jpg",
@@ -27021,6 +27030,7 @@
       "wordEn": "palpitations",
       "sentenceEn": "Do you have palpitations?",
       "group": "Ziek zijn",
+      "soort": "gevoel",
       "id": "wmww7scd4zz06",
       "createdAt": 1795616642200,
       "image": "media/wmww7scd4zz06.jpg",
@@ -30739,8 +30749,8 @@
       "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "b40af85ffa71e0ebed10bab664e9000e3ee01bff8c9880edecfd0722ea316c077ff337bad119",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "aa1d322d5c3de1464e5e767229028db20405c02852760445e27442949c14fdeda3dd"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "5ed92f57eb8e93e9a609def890d8210c0990186f49ac25974dee619343eafb871f9865711622",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "a59a9e8940238b33f1dc89fdd02d61e0211e3592b492df7d838ffe496b0746142ab8"
     }
   }
 }
