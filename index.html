@@ -2,7 +2,7 @@
 <html lang="nl" data-site="1">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EhR8RWG7BJjle0cT6TTnitCZdt6cx5J/KAVUz9ZhlLk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Q85GTEZLQUyWKQuL8WhiSN7zprXudzPkaXizlxR2Jf8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A32035">
@@ -2517,7 +2517,7 @@ function swItems(words, type) {
   for (const r of words) {
     if (type === "swpic" && oeHasPic(r) && swWordOk(r) && r.word.split(" ").length <= 2) out.push({ t: "swpic", r });
     if (type === "swdic" && swWordOk(r) && r.pos !== "uit") out.push({ t: "swdic", r });
-    if (type === "swvul") { const g = oeGap(r); if (g && swWordOk(r)) out.push({ t: "swvul", r, s: g }); }
+    if (type === "swvul" && oeHasPic(r)) { const g = oeGap(r); if (g && swWordOk(r)) out.push({ t: "swvul", r, s: g }); }
     if (type === "swzin" && r.sentence && r.sentence.split(" ").length >= 3 && r.sentence.split(" ").length <= 12) out.push({ t: "swzin", r, s: r.sentence });
   }
   return out;
