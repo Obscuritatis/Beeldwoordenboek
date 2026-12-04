@@ -496,6 +496,7 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
 .learn-tile .lt-ic{font-size:2.1rem;line-height:1;background:rgba(255,255,255,.18);border-radius:16px;width:56px;height:56px;display:grid;place-items:center;flex:none}
 .learn-tile .lt-tx{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}.learn-tile b{font:700 1.25rem var(--font-display)}.learn-tile b em{font:600 .8rem var(--font-body,inherit);font-style:normal;opacity:.9}
 .learn-tile small{font-size:.85rem;opacity:.92;line-height:1.3}.learn-tile .lt-nx{margin-top:4px;align-self:flex-start;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 10px;font-weight:600;opacity:1}.learn-tile .lt-go{font-size:2rem;opacity:.8;flex:none}
+.lu-disc{display:flex;gap:8px;align-items:flex-start;margin:10px 0;padding:10px 12px;border-radius:12px;background:#eef3f8;color:#2f4a63;font-size:.85rem;line-height:1.35}
 </style>
 
 <div class="hero"><div class="in">
@@ -2296,6 +2297,7 @@ const OE_LU = [
 ];
 // In de data staat het juiste antwoord altijd eerst; bij het tonen worden de keuzes geschud.
 const LU_UI = {
+  disc: L3("Dit zijn voorbeeldgesprekken om Nederlands te oefenen. Ze tonen niet onze interne procedures. Volg op het werk altijd de afspraken van je eigen afdeling.", "Ce sont des exemples de conversations pour pratiquer le néerlandais. Ils ne reflètent pas nos procédures internes. Au travail, suis toujours les règles de ton propre service.", "These are example conversations to practise Dutch. They do not reflect our internal procedures. At work, always follow the rules of your own department."),
   h: L3("Luisteren", "Écouter", "Listening"), d: L3("Luister naar een gesprek. De woorden lichten op. Daarna beantwoord je vragen.", "Écoute une conversation. Les mots s'allument. Ensuite, tu réponds à des questions.", "Listen to a conversation. The words light up. Then you answer questions."),
   play: L3("Luister", "Écouter", "Listen"), stop: L3("Stop", "Arrêter", "Stop"), slow: L3("Trager", "Plus lent", "Slower"),
   hide: L3("Verberg de tekst (moeilijker)", "Cacher le texte (plus difficile)", "Hide the text (harder)"),
@@ -2312,7 +2314,7 @@ function oeListen(k) {
   if (!luState || luState.k !== k) luState = { k, ans: {}, ord: c.qs.map((q) => shuffle(q.o.map((_, j) => j))) };
   oeRedo = () => oeListen(k);
   const keys = Object.keys(c.sp), col = ["var(--prac)", "var(--kitchen)"];
-  let h = `<article class="oe-card oe-les lu"><p class="oe-kind">${esc(LU_UI.h.nl)} · ${esc(OE_UI.lvl.nl)} ${c.lv} · ${esc(LU_UI.zin(c.lines.length).nl)}</p><h3 class="oe-q">${bi(c.title)}</h3><p class="oe-muted">${bi(c.sub)}</p>
+  let h = `<article class="oe-card oe-les lu"><p class="oe-kind">${esc(LU_UI.h.nl)} · ${esc(OE_UI.lvl.nl)} ${c.lv} · ${esc(LU_UI.zin(c.lines.length).nl)}</p><h3 class="oe-q">${bi(c.title)}</h3><p class="oe-muted">${bi(c.sub)}</p><p class="lu-disc"><span aria-hidden="true">ℹ️</span><span>${bi(LU_UI.disc)}</span></p>
     <div class="lu-ctrl"><button class="btn primary" id="lu-play">${OE_SPK}${esc(LU_UI.play.nl)}</button><button class="btn" id="lu-slow" aria-pressed="${luSlow}">${luSlow ? "✓ " : ""}${esc(LU_UI.slow.nl)}</button></div>
     <label class="toggle"><input type="checkbox" id="lu-hide"${luHide ? " checked" : ""}> ${bi(LU_UI.hide)}</label>
     <div class="lu-lines${luHide ? " verborgen" : ""}" id="lu-lines">${c.lines.map((l, i) => { const s = c.sp[l[0]], cc = col[keys.indexOf(l[0])] || col[0]; let pos = 0;
@@ -2482,7 +2484,7 @@ function oeHub() {
       ${Object.keys(OE_T).filter((k) => all || n(k)).map((k) => `<button class="oe-tile" data-t="${k}"${n(k) ? "" : " disabled"}><b>${bi(OE_T[k].name)}</b><small>${n(k) ? bi(OE_T[k].d) : bi(OE_UI.none)}</small></button>`).join("")}
     </div>` : ""}
     ${oeSec === "sw" ? `<div class="oe-tiles">${swK.map((k) => `<button class="oe-tile sw-tile" data-sw="${k}"><b>${bi(SW_T[k].name)}</b><small>${esc(OE_UI.lvl.nl)} ${SW_T[k].lv} · ${bi(SW_T[k].d)}</small></button>`).join("")}</div>` : ""}
-    ${oeSec === "lu" ? `<p class="oe-muted">${bi(LU_UI.d)}</p>
+    ${oeSec === "lu" ? `<p class="oe-muted">${bi(LU_UI.d)}</p><p class="lu-disc"><span aria-hidden="true">ℹ️</span><span>${bi(LU_UI.disc)}</span></p>
     <div class="oe-lessons">${luIdx.map((i, j) => { const c = OE_LU[i]; return `${all && (!j || c.lv !== OE_LU[luIdx[j - 1]].lv) ? `<h4 class="oe-grp">${esc(OE_UI.lvl.nl)} ${c.lv}: ${bi(OE_UI.lvD[c.lv])}</h4>` : ""}<button class="oe-lesson oe-lu" data-lu="${i}"><span class="oe-num lu-num">${OE_SPK}</span><span><b>${bi(c.title)}</b><small>${esc(c.sub.nl)} · ${esc(LU_UI.zin(c.lines.length).nl)}</small></span></button>`; }).join("")}</div>` : ""}
     ${oeSec === "gr" ? `
     ${(() => { const rd = oeLesRead(), nx = lesIdx.find((i) => !rd.has(OE_LES[i].title.nl)); return lesIdx.map((i, j) => { const l = OE_LES[i], k = i % OE_LPAL.length, done = rd.has(l.title.nl), st = done ? `<small class="lp-st ok">✓ ${esc(OE_SEC.read.nl)}</small>` : i === nx ? `<small class="lp-st nx">${esc(OE_SEC.next.nl)}</small>` : ""; return `${!j || l.lv !== OE_LES[lesIdx[j - 1]].lv ? `${j ? "</div>" : ""}<h4 class="oe-grp">${esc(OE_UI.lvl.nl)} ${l.lv}: ${bi(OE_UI.lvD[l.lv])}</h4><div class="lpath">` : ""}<button class="lp${done ? " done" : ""}${i === nx ? " nx" : ""}" data-l="${i}" style="--bg:${OE_LPAL[k][0]};--c:${OE_LPAL[k][1]}"><i class="lp-c" aria-hidden="true">${OE_LICON[l.title.nl] || "📘"}${done ? '<span class="lp-ok">✓</span>' : ""}</i><span class="lp-t"><b>${esc(l.title.nl)}</b>${helpLang !== "nl" && l.title[helpLang] ? `<em lang="${helpLang}">${esc(l.title[helpLang])}</em>` : ""}<small>${esc(OE_SEC.les.nl)} ${i + 1}</small>${st}</span></button>`; }).join(""); })()}</div>` : ""}`, oeSec ? () => { oeSec = null; oeHub(); } : null);
