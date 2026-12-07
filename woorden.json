@@ -27647,6 +27647,29 @@
       "ttsS": "tts/8110be315b4a8515.mp3"
     },
     {
+      "word": "ramadan",
+      "article": "de",
+      "theme": "feest",
+      "sentence": "Tijdens de ramadan eet ik pas na zonsondergang.",
+      "wordFr": "le ramadan",
+      "sentenceFr": "Pendant le ramadan, je ne mange qu'après le coucher du soleil.",
+      "wordEn": "Ramadan",
+      "sentenceEn": "During Ramadan I only eat after sunset.",
+      "soort": "gebeurtenis",
+      "wanneer": "een maand lang, voor het Suikerfeest (de datum verandert elk jaar)",
+      "wanneerFr": "pendant un mois, avant l'Aïd el-Fitr (la date change chaque année)",
+      "wanneerEn": "for one month, before Eid al-Fitr (the date changes every year)",
+      "uitleg": "De vastenmaand van de islam. Van zonsopgang tot zonsondergang eten en drinken moslims niet. Na zonsondergang breken ze het vasten, vaak met een dadel en water: dat heet de iftar. Na de ramadan komt het Suikerfeest.",
+      "uitlegFr": "Le mois de jeûne de l'islam. Du lever au coucher du soleil, les musulmans ne mangent pas et ne boivent pas. Après le coucher du soleil, ils rompent le jeûne, souvent avec une datte et de l'eau : c'est l'iftar. Après le ramadan vient l'Aïd el-Fitr.",
+      "uitlegEn": "The fasting month of Islam. From sunrise to sunset Muslims do not eat or drink. After sunset they break the fast, often with a date and water: this is called iftar. After Ramadan comes Eid al-Fitr.",
+      "order": 6.9,
+      "id": "wfeest-ramadan",
+      "createdAt": 1796667000000,
+      "image": "media/wfeest-ramadan.jpg?v=7adec24b",
+      "ttsW": "tts/529ee7366c00bd9f.mp3",
+      "ttsS": "tts/97e8959a9f051cff.mp3"
+    },
+    {
       "word": "Rosj Hasjana",
       "article": "",
       "theme": "feest",
@@ -34422,11 +34445,11 @@
       "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "a8da3eb43a43fad790f01ed04e96bf6b5cc64400190d3b371763227cf7eb485aa6aa0d80cb74",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "04e19cfc8b430ec6fede67b2d3ab5feee5b3af86d0f2b37caa513d7e6395ce4566b9",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "4344cc39115a51399245d4c4cb4589cd142f3d023ab3ea7d4e32ac8925411572fc88cc50485e6b4f6aba6e8556",
-      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "31cc3ed355d43a22aeeb56581b3700cbd3bd7a574f00132f680cfa48fb62f32714daf74ca577ca5e00",
-      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "0a928ee5354a1d9963d14f7c379ed59eadecbb214b4834a595932ec4bf8005e8c47f899dbc8f"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "ddf82f99a4fe84ae76ec026ed780de70f9e80c4303843d8862d6193116f6915127ebc9df5912",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "6264dc57bac3ead4aa38f2c7034c33978c75194ab4640ff7ec5a6075cfbd2c5d9f94",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "ca64ca83e08145cf8baa4f696a0b4e693e578cef18315fc32524ce62cf57f4ed1cea60003d159b310741858c25",
+      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "ee8917b23a7339ea666a1ed70bec627d57713cf3f7e11ea670ce1bc97f2fe356bb300f82ae5827a026",
+      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "3fdf7c606f404af085e6fd45268973cddb8bfba4abea252925a10c54cbe6e5b8aafb0afae60f"
     }
   }
 }
