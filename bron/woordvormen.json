@@ -1174,5 +1174,19 @@
 "wact-kaarten": "v|ik kaart|ik kaartte|ik heb gekaart",
 "wact-feest": "n|de feesten|het feestje",
 "wact-koekjesbakken": "v|ik bak koekjes|ik bakte koekjes|ik heb koekjes gebakken",
-"wact-wandelen": "v|ik wandel in de tuin|ik wandelde in de tuin|ik heb in de tuin gewandeld"
+"wact-wandelen": "v|ik wandel in de tuin|ik wandelde in de tuin|ik heb in de tuin gewandeld",
+"wgev-zenuwachtig": "a|zenuwachtiger|zenuwachtigst|zenuwachtige",
+"wgev-bang": "a|banger|bangst|bange",
+"wgev-blij": "a|blijer|blijst|blije",
+"wgev-boos": "a|bozer|boost|boze",
+"wgev-eenzaam": "a|eenzamer|eenzaamst|eenzame",
+"wgev-rustig": "a|rustiger|rustigst|rustige",
+"wgev-onrustig": "a|onrustiger|onrustigst|onrustige",
+"wgev-opgelucht": "a|-|-|opgeluchte",
+"wgev-tevreden": "a|tevredener|tevredenst|tevreden",
+"wgev-trots": "a|trotser|trotst|trotse",
+"wgev-verdrietig": "a|verdrietiger|verdrietigst|verdrietige",
+"wgev-beschaamd": "a|-|-|beschaamde",
+"wgev-verrast": "a|-|-|verraste",
+"wgev-verveeld": "a|-|-|verveelde"
 }
