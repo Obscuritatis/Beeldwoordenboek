@@ -86,7 +86,7 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background
 .big-word .art{color:var(--muted);font-weight:500}
 .theme-tag{align-self:center;font-size:.85rem;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:999px;padding:2px 12px}
 .sentence{text-align:center;font-size:1.1rem;color:var(--ink);margin:0}
-.v-when{display:flex;flex-direction:column;align-items:center;gap:2px;margin:8px auto 0;padding:6px 14px;border-radius:12px;background:var(--surface-2,#f3efe9);color:var(--ink);font-size:.98rem;text-align:center;max-width:32rem}.v-when b{font-weight:600}.v-when .tr{color:var(--muted,#6b6460);font-size:.9rem}
+.v-when{display:flex;flex-direction:column;align-items:center;gap:2px;margin:8px auto 0;padding:6px 14px;border-radius:12px;background:var(--surface-2,#f3efe9);color:var(--ink);font-size:.98rem;text-align:center;max-width:32rem}.v-when b{font-weight:600}.v-when .tr{color:var(--muted,#6b6460);font-size:.9rem}.v-when .uit{margin-top:6px;line-height:1.4}
 .play-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
 .btn svg{width:20px;height:20px;flex:none}
@@ -627,6 +627,7 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
         <textarea id="e-sentence" rows="2" placeholder="bijvoorbeeld: Met de brandblusser blus je een klein vuur."></textarea>
       </label>
       <label class="f">Wanneer? <span class="hint">Niet verplicht. Voor feestdagen: de datum of periode, bijvoorbeeld: 6 december. Komt onder de voorbeeldzin.</span><input type="text" id="e-wanneer" autocomplete="off"></label>
+      <label class="f">Uitleg <span class="hint">Niet verplicht. Voor feestdagen: wat vieren we? Twee of drie korte zinnen.</span><textarea id="e-uitleg" rows="3"></textarea></label>
       <div class="audio-box">
         <strong>Vertalingen</strong>
         <p>Niet verplicht. Met een vertaling kunnen collega's het woord ook in het Frans of Engels bekijken en beluisteren.</p>
@@ -636,6 +637,8 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
         <label class="f">Engelse zin<textarea id="e-sentence-en" lang="en" rows="2"></textarea></label>
         <label class="f">Wanneer? (Frans)<input type="text" id="e-wanneer-fr" lang="fr" autocomplete="off"></label>
         <label class="f">Wanneer? (Engels)<input type="text" id="e-wanneer-en" lang="en" autocomplete="off"></label>
+        <label class="f">Uitleg (Frans)<textarea id="e-uitleg-fr" lang="fr" rows="3"></textarea></label>
+        <label class="f">Uitleg (Engels)<textarea id="e-uitleg-en" lang="en" rows="3"></textarea></label>
       </div>
       <div class="audio-box">
         <strong>Eigen uitspraak</strong>
@@ -1356,8 +1359,11 @@ function renderViewLang() {
   const wTx = (x) => (x === "fr" ? r.wanneerFr : x === "en" ? r.wanneerEn : r.wanneer) || "";
   const WL = { nl: "Wanneer?", fr: "Quand ?", en: "When?" };
   const wMain = wTx(l) || wTx("nl"), wHelp = l === "nl" && helpLang !== "nl" ? wTx(helpLang) : "";
-  $("v-when").innerHTML = wMain ? `<span>📅 <b>${esc(WL[wTx(l) ? l : "nl"])}</b> ${esc(wMain)}</span>${wHelp ? `<span class="tr" lang="${helpLang}">${esc(wHelp)}</span>` : ""}` : "";
-  $("v-when").hidden = !wMain;
+  const uTx = (x) => (x === "fr" ? r.uitlegFr : x === "en" ? r.uitlegEn : r.uitleg) || "";
+  const uMain = uTx(l) || uTx("nl"), uHelp = l === "nl" && helpLang !== "nl" ? uTx(helpLang) : "";
+  $("v-when").innerHTML = (wMain ? `<span>📅 <b>${esc(WL[wTx(l) ? l : "nl"])}</b> ${esc(wMain)}</span>${wHelp ? `<span class="tr" lang="${helpLang}">${esc(wHelp)}</span>` : ""}` : "")
+    + (uMain ? `<span class="uit">${esc(uMain)}</span>${uHelp ? `<span class="tr" lang="${helpLang}">${esc(uHelp)}</span>` : ""}` : "");
+  $("v-when").hidden = !wMain && !uMain;
   $("v-slow").classList.toggle("wide", !sent);
   $("v-src").textContent = t(l === "fr" ? "srcFr" : l === "en" ? "srcEn" : r.hasAudio ? "srcOwn" : r.ttsW ? "srcTts" : "srcNl");
 }
@@ -2797,6 +2803,7 @@ function openEditor(rec) {
   document.querySelectorAll('input[name=soort]').forEach((x) => (x.checked = x.value === soortOf(rec || {})));
   $("e-echt").checked = !!(rec && rec.echt);
   $("e-wanneer").value = rec ? rec.wanneer || "" : ""; $("e-wanneer-fr").value = rec ? rec.wanneerFr || "" : ""; $("e-wanneer-en").value = rec ? rec.wanneerEn || "" : "";
+  $("e-uitleg").value = rec ? rec.uitleg || "" : ""; $("e-uitleg-fr").value = rec ? rec.uitlegFr || "" : ""; $("e-uitleg-en").value = rec ? rec.uitlegEn || "" : "";
   fillGroupList();
   $("e-sentence").value = rec ? rec.sentence || "" : "";
   $("e-word-fr").value = rec ? rec.wordFr || "" : ""; $("e-sentence-fr").value = rec ? rec.sentenceFr || "" : "";
@@ -3165,7 +3172,7 @@ $("e-form").addEventListener("submit", async (e) => {
   const rec = { ...(editRec || {}), id, word, article: art, theme: $("e-theme").value, group: $("e-group").value.trim().replace(/\s+/g, " "), sentence: $("e-sentence").value.trim(), wordFr: $("e-word-fr").value.trim(), sentenceFr: $("e-sentence-fr").value.trim(), wordEn: $("e-word-en").value.trim(), sentenceEn: $("e-sentence-en").value.trim(), createdAt: editRec ? editRec.createdAt : Date.now(), hasAudio: hasAudioNow(), hasVideo: hasVideoNow(), soort: document.querySelector('input[name=soort]:checked').value };
   if (rec.soort === "woord") delete rec.soort;
   if ($("e-echt").checked) rec.echt = true; else delete rec.echt;
-  [["wanneer", "e-wanneer"], ["wanneerFr", "e-wanneer-fr"], ["wanneerEn", "e-wanneer-en"]].forEach(([k, id]) => { const v = $(id).value.trim(); if (v) rec[k] = v; else delete rec[k]; });
+  [["wanneer", "e-wanneer"], ["wanneerFr", "e-wanneer-fr"], ["wanneerEn", "e-wanneer-en"], ["uitleg", "e-uitleg"], ["uitlegFr", "e-uitleg-fr"], ["uitlegEn", "e-uitleg-en"]].forEach(([k, id]) => { const v = $(id).value.trim(); if (v) rec[k] = v; else delete rec[k]; });
   const audio = newAudio ? newAudio : (audioRemoved ? "remove" : null);
   const video = newVideo ? newVideo : (videoRemoved ? "remove" : null);
   $("e-save").disabled = true; $("e-save").textContent = newVideo ? "Filmpje wordt opgeladen" : "Bezig met opslaan";
