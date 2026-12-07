@@ -1161,5 +1161,18 @@
 "wwerk-prikklok": "n|de prikklokken|-",
 "wwerk-communicatieboek": "n|de communicatieboeken|-",
 "wwerk-werkkledij": "n|-|-",
-"wwerk-uurrooster": "n|de uurroosters|-"
+"wwerk-uurrooster": "n|de uurroosters|-",
+"wact-pedicure": "n|de pedicures|-",
+"wact-bingo": "v|ik speel bingo|ik speelde bingo|ik heb bingo gespeeld",
+"wact-fietsen": "v|ik fiets|ik fietste|ik heb gefietst",
+"wact-film": "n|de films|het filmpje",
+"wact-uitstap": "n|de uitstappen|het uitstapje",
+"wact-misviering": "n|de misvieringen|-",
+"wact-concert": "n|de concerten|het concertje",
+"wact-breien": "v|ik brei|ik breide|ik heb gebreid",
+"wact-knutselen": "v|ik knutsel|ik knutselde|ik heb geknutseld",
+"wact-kaarten": "v|ik kaart|ik kaartte|ik heb gekaart",
+"wact-feest": "n|de feesten|het feestje",
+"wact-koekjesbakken": "v|ik bak koekjes|ik bakte koekjes|ik heb koekjes gebakken",
+"wact-wandelen": "v|ik wandel in de tuin|ik wandelde in de tuin|ik heb in de tuin gewandeld"
 }
