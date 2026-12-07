@@ -607,6 +607,8 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
       <div class="f"><span style="font-weight:700;font-size:.95rem">Soort <span class="hint">Een woord is een voorwerp (de kam). Een handeling is iets wat je doet (bloeddruk meten). Een gevoel is hoe iemand zich voelt (moe).</span></span>
         <div class="seg" role="radiogroup" aria-label="Soort">
           <label><input type="radio" name="soort" value="woord" checked><span>woord</span></label>
+          <label><input type="radio" name="soort" value="persoon"><span>persoon</span></label>
+          <label><input type="radio" name="soort" value="gebeurtenis"><span>gebeurtenis</span></label>
           <label><input type="radio" name="soort" value="handeling"><span>handeling</span></label>
           <label><input type="radio" name="soort" value="gevoel"><span>gevoel</span></label>
         </div>
@@ -1451,10 +1453,11 @@ $("q-next").onclick = () => nextQuestion();
 $("q-close").onclick = () => { stopAudio(); synth && synth.cancel(); closeOverlay("quiz"); };
 
 /* ---------- soort: woord, handeling of gevoel ---------- */
-const SOORT = { woord: { nl: "Woord", fr: "Mot", en: "Word" }, handeling: { nl: "Handeling", fr: "Action", en: "Action" }, gevoel: { nl: "Gevoel", fr: "Ressenti", en: "Feeling" } };
+const SOORT = { woord: { nl: "Woord", fr: "Mot", en: "Word" }, persoon: { nl: "Persoon", fr: "Personne", en: "Person" }, gebeurtenis: { nl: "Gebeurtenis", fr: "Événement", en: "Event" }, handeling: { nl: "Handeling", fr: "Action", en: "Action" }, gevoel: { nl: "Gevoel", fr: "Ressenti", en: "Feeling" } };
 const soortOf = (r) => (r && SOORT[r.soort] ? r.soort : "woord");
+const isNoun = (r) => ["woord", "persoon", "gebeurtenis"].includes(soortOf(r)); // personen en gebeurtenissen hebben ook de/het (Johan, 7 december)
 const kindOf = (r) => r.group === "Ruimtes" ? "ruimte" : r.echt && soortOf(r) === "woord" ? "werkvloer" : soortOf(r); // echte foto's van de werkvloer: eigen tegel (Johan, 4 december) // ruimtes krijgen een eigen tegel (Johan, 4 december)
-const KINDS = { ruimte: { nl: "Ruimtes", fr: "Locaux", en: "Rooms" }, werkvloer: { nl: "Op de werkvloer", fr: "Sur le lieu de travail", en: "At work", sub: { nl: "Echte foto's van wat we gebruiken", fr: "Vraies photos de ce que nous utilisons", en: "Real photos of what we use" } }, woord: { nl: "Voorwerpen", fr: "Objets", en: "Objects" }, handeling: { nl: "Handelingen", fr: "Actions", en: "Actions" }, gevoel: { nl: "Gevoelens", fr: "Ressentis", en: "Feelings" } };
+const KINDS = { ruimte: { nl: "Ruimtes", fr: "Locaux", en: "Rooms" }, werkvloer: { nl: "Op de werkvloer", fr: "Sur le lieu de travail", en: "At work", sub: { nl: "Echte foto's van wat we gebruiken", fr: "Vraies photos de ce que nous utilisons", en: "Real photos of what we use" } }, woord: { nl: "Voorwerpen", fr: "Objets", en: "Objects" }, persoon: { nl: "Personen", fr: "Personnes", en: "People" }, gebeurtenis: { nl: "Gebeurtenissen", fr: "Événements", en: "Events" }, handeling: { nl: "Handelingen", fr: "Actions", en: "Actions" }, gevoel: { nl: "Gevoelens", fr: "Ressentis", en: "Feelings" } };
 const themeKinds = (th) => (th === "all" || th === "every" || th === "fav" || th === "woordenboek" ? [] : Object.keys(KINDS).filter((k) => userWords.some((r) => r.theme === th && kindOf(r) === k)));
 // Woordsoort voor het thema Woordenboek (veld pos).
 const POS = {
@@ -2517,7 +2520,7 @@ function oeItems(words) {
   const out = [];
   for (const r of words) {
     const hand = Array.isArray(r.oef) ? r.oef : [];
-    if ((r.article === "de" || r.article === "het") && soortOf(r) === "woord") { const h = hand.find((o) => o.t === "lw"); out.push({ t: "lw", r, x: h && h.x ? h.x : oeLwX(r) }); }
+    if ((r.article === "de" || r.article === "het") && isNoun(r)) { const h = hand.find((o) => o.t === "lw"); out.push({ t: "lw", r, x: h && h.x ? h.x : oeLwX(r) }); }
     if (posOf(r)) { const b = oeBet(r); if (b) out.push(b); const w = hand.find((o) => o.t === "wb"); if (w) out.push({ t: "wb", r, s: w.s, ans: w.ans, opts: w.opts, x: w.x }); else { const g = oeWb(r); if (g) out.push(g); } }
     const hv = hand.filter((o) => o.t === "vul"); if (!oeHasPic(r)) {} else if (hv.length) hv.forEach((o) => out.push({ t: "vul", r, s: o.s, x: o.x })); else { const g = oeGap(r); if (g) out.push({ t: "vul", r, s: g }); }
     const hz = hand.filter((o) => o.t === "zin"); if (hz.length) hz.forEach((o) => out.push({ t: "zin", r, s: o.s, x: o.x })); else if (oeZinOk(r.sentence)) out.push({ t: "zin", r, s: r.sentence });
@@ -2765,7 +2768,7 @@ function oeWordTip(r) {
   if (!r || r.starter) return null;
   const h = Array.isArray(r.oef) && r.oef.find((o) => o.t === "lw" && o.x);
   if (h) return h.x;
-  if (r.article === "het" && /je$/.test(r.word) && soortOf(r) === "woord") return oeLwX(r);
+  if (r.article === "het" && /je$/.test(r.word) && isNoun(r)) return oeLwX(r);
   if (soortOf(r) === "handeling") return L3("Dit is een handeling: iets wat je doet. In een gewone zin komt het werkwoord op de tweede plaats. Een opdracht begint met het werkwoord. Kijk bij Leren, les 4.", "C'est une action : quelque chose que l'on fait. Dans une phrase déclarative, le verbe est en deuxième position. Un ordre commence par le verbe. Voir Apprendre, leçon 4.", "This is an action: something you do. In a statement, the verb goes in position 2. An instruction starts with the verb. See Learn, lesson 4.");
   if (soortOf(r) === "gevoel") return L3("Dit is een gevoel. Je zegt: ik ben moe, ik ben ziek. Maar: ik heb honger, ik heb dorst, ik heb het warm. Kijk bij Leren, les 4.", "C'est un ressenti. On dit : ik ben moe (je suis fatigué). Mais : ik heb honger (j'ai faim), ik heb het warm (j'ai chaud). Voir Apprendre, leçon 4.", "This is a feeling. You say: ik ben moe (I am tired). But: ik heb honger (I am hungry), ik heb het warm (I am warm). See Learn, lesson 4.");
   return null;
