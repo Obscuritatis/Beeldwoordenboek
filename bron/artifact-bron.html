@@ -7,7 +7,7 @@
 :root{
   --bg:#f3f5f7; --surface:#ffffff; --surface-2:#e8ecf0; --ink:#17212b; --muted:#5a6876; --line:#d3dae1;
   --accent:#1f4e79; --accent-ink:#ffffff; --focus:#e0a100;
-  --fire:#c8202f; --exit:#00804a; --care:#0e7470; --daily:#b9862a; --maint:#6a4c9c; --prac:#2f7d9a; --kitchen:#c8642b; --dict:#3f6e8f; --other:#56606b;
+  --fire:#c8202f; --exit:#00804a; --care:#0e7470; --daily:#b9862a; --maint:#6a4c9c; --prac:#2f7d9a; --kitchen:#c8642b; --dict:#3f6e8f; --feest:#d4477a; --other:#56606b;
   --font-display:"Lexend","Segoe UI",system-ui,sans-serif;
   --font-body:"Atkinson Hyperlegible","Segoe UI",system-ui,-apple-system,sans-serif;
   --r:14px;
@@ -278,6 +278,15 @@ html body .grp .n{color:var(--muted);opacity:1}
 .tile b{font-size:1.2rem}
 .tile small{color:color-mix(in srgb,var(--c) 60%,var(--ink));opacity:1}
 .tile .dot{border:0;width:14px;height:14px;background:color-mix(in srgb,var(--c) 70%,#fff)}
+/* feestelijke tegel Feestdagen: volle breedte, confetti en slingers */
+.tile.feest{grid-column:1/-1;min-height:132px;border:0;color:#fff;background:radial-gradient(circle at 12% 22%,#ffd84d 0 4px,transparent 5px),radial-gradient(circle at 30% 78%,#7fe0c4 0 3px,transparent 4px),radial-gradient(circle at 55% 18%,#fff 0 3px,transparent 4px),radial-gradient(circle at 70% 70%,#ffd84d 0 3px,transparent 4px),radial-gradient(circle at 88% 30%,#9fd0ff 0 4px,transparent 5px),radial-gradient(circle at 46% 55%,#ffb3c7 0 2px,transparent 3px),linear-gradient(120deg,#c2185b 0%,#e8603c 45%,#f2a33a 100%);box-shadow:0 4px 16px rgba(194,24,91,.28)}
+.tile.feest .dot{display:none}
+.tile.feest .fe-ic{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:1;font-size:3.4rem;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
+.tile.feest span{right:96px}
+.tile.feest b{font-size:1.45rem;color:#fff}
+.tile.feest small{color:#fff;opacity:.95}
+.tile.feest em{color:#fff}
+.tile.feest .fe-sub{font:700 .9rem var(--font-body)}
 html body .fab{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 html body .overlay{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 html body .tile{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:14px;aspect-ratio:auto;min-height:120px}
@@ -822,6 +831,7 @@ const $ = (id) => document.getElementById(id);
 
 /* ---------- themes ---------- */
 const THEMES = [
+  { id: "feest", name: "Feestdagen", c: "var(--feest)" }, // feestkalender: feesten uit vele culturen, niet in de gewone oefeningen
   { id: "praktisch", name: "Praktisch", c: "var(--prac)" },
   { id: "alledaags", name: "Alledaags", c: "var(--daily)" },
   { id: "keuken", name: "Keuken", c: "var(--kitchen)" },
@@ -1217,7 +1227,7 @@ function renderTiles() {
   list = [];
   const rd = oeLesRead(), nxL = OE_LES.find((l) => !rd.has(l.title.nl));
   const learn = `<button class="learn-tile" data-learn><span class="lt-ic" aria-hidden="true">🎓</span><span class="lt-tx"><b>${esc(L("Leer Nederlands", "Apprends le néerlandais", "Learn Dutch")).split("\n").map((x, i) => i ? `<em>${x}</em>` : x).join("")}</b><small>${esc(L("Grammatica, luisteren, schrijven en oefeningen", "Grammaire, écoute, écriture et exercices", "Grammar, listening, writing and exercises")).replace(/\n/g, "<br>")}</small>${rd.size && nxL ? `<small class="lt-nx">${esc(OE_SEC.next.nl)}: ${esc(nxL.title.nl)}</small>` : ""}</span><span class="lt-go" aria-hidden="true">›</span></button>`;
-  $("grid").innerHTML = learn + `<h2 class="tiles-h">${esc(L("Kies een thema", "Choisis un thème", "Choose a theme"))}</h2><div class="tiles">` + tiles.map((x) => `<button class="tile" data-tile="${x.id}" style="--c:${x.c}">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : ""}<i class="dot"></i><span><b>${esc(x.name.split("\n")[0])}</b>${x.name.includes("\n") ? `<em>${esc(x.name.split("\n")[1])}</em>` : ""}${x.id === "fav" && !x.n ? `<small class="tile-note">${L("Tik op ♡ bij een woord", "Touche ♡ sur un mot", "Tap ♡ on a word").split("\n").map(esc).join("<br>")}</small>` : ""}${x.id === "woordenboek" ? `<small class="tile-note">${L("(woorden zonder afbeelding)", "(mots sans image)", "(words without pictures)").split("\n").map(esc).join("<br>")}</small>` : ""}<small>${x.n} ${x.n === 1 ? "woord" : "woorden"}</small></span></button>`).join("") + "</div>";
+  $("grid").innerHTML = learn + `<h2 class="tiles-h">${esc(L("Kies een thema", "Choisis un thème", "Choose a theme"))}</h2><div class="tiles">` + tiles.map((x) => `<button class="tile${x.id === "feest" ? " feest" : ""}" data-tile="${x.id}" style="--c:${x.c}">${x.id === "feest" ? `<i class="fe-ic" aria-hidden="true">🎉</i>` : ""}${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : ""}<i class="dot"></i><span><b>${esc(x.name.split("\n")[0])}</b>${x.name.includes("\n") ? `<em>${esc(x.name.split("\n")[1])}</em>` : ""}${x.id === "fav" && !x.n ? `<small class="tile-note">${L("Tik op ♡ bij een woord", "Touche ♡ sur un mot", "Tap ♡ on a word").split("\n").map(esc).join("<br>")}</small>` : ""}${x.id === "feest" ? `<small class="fe-sub">${L("Feestkalender: feesten uit vele culturen", "Calendrier des fêtes de nombreuses cultures", "Calendar of celebrations from many cultures").split("\n").map(esc).join("<br>")}</small>` : ""}${x.id === "woordenboek" ? `<small class="tile-note">${L("(woorden zonder afbeelding)", "(mots sans image)", "(words without pictures)").split("\n").map(esc).join("<br>")}</small>` : ""}<small>${x.n} ${x.n === 1 ? "woord" : "woorden"}</small></span></button>`).join("") + "</div>";
 }
 /* ---------- installeren als app ---------- */
 let instPrompt = null, instOpen = false;
@@ -1372,7 +1382,7 @@ function closeOverlay(id) { $(id).hidden = true; if ($("view").hidden && $("quiz
 /* ---------- interface in de gekozen taal (de woorden zelf blijven Nederlands) ---------- */
 const UI = {
   nl: { sub: "Kijk, lees en luister", search: "Zoek een woord", settings: "Instellingen voor de stem", themes: "Thema's", all: "Alles",
-    th: { praktisch: "Praktisch", alledaags: "Alledaags", keuken: "Keuken", brand: "Brand en veiligheid", onderhoud: "Onderhoud", zorg: "Zorg", woordenboek: "Woordenboek", overig: "Overig", fav: "Favorieten" },
+    th: { praktisch: "Praktisch", alledaags: "Alledaags", keuken: "Keuken", brand: "Brand en veiligheid", onderhoud: "Onderhoud", zorg: "Zorg", feest: "Feestdagen", woordenboek: "Woordenboek", overig: "Overig", fav: "Favorieten" },
     tapCard: "Tik op een kaart om het woord te horen.", noFav: "Nog geen favorieten. Tik op het hartje bij een woord om het hier te bewaren.", notFound: (q) => `Geen woord gevonden voor “${q}”.`, emptyTheme: "Nog geen woorden in dit thema.",
     example: "Voorbeeld", video: "Filmpje", listenTo: (w) => `Luister naar ${w}`, favAdd: "Zet bij favorieten", favRemove: "Verwijder uit favorieten", favAdded: "Bij favorieten gezet", favRemoved: "Uit favorieten gehaald",
     back: "Terug", listen: "Luister", slow: "Langzaam", sentence: "Zin", prev: "Vorige", next: "Volgende",
@@ -1385,7 +1395,7 @@ const UI = {
     stepsIos: [`Zet het volume hoger en controleer dat de stille modus uit staat.`, `Op iPhone: Instellingen, Toegankelijkheid, Gesproken materiaal, Stemmen, en download een Nederlandse stem.`],
     stop: "Stoppen", ask: "Wat hoort bij de foto?", good: "Goed zo!", wrong: "Jammer. Het juiste woord is groen.", score: (a, b) => `${a} van ${b} juist`, need3: "Voor de quiz zijn minstens drie woorden nodig." },
   fr: { sub: "Regarde, lis et écoute", search: "Cherche un mot", settings: "Réglages de la voix", themes: "Thèmes", all: "Tout",
-    th: { praktisch: "Pratique", alledaags: "Quotidien", keuken: "Cuisine", brand: "Incendie et sécurité", onderhoud: "Entretien", zorg: "Soins", woordenboek: "Dictionnaire", overig: "Autre", fav: "Favoris" },
+    th: { praktisch: "Pratique", alledaags: "Quotidien", keuken: "Cuisine", brand: "Incendie et sécurité", onderhoud: "Entretien", zorg: "Soins", feest: "Jours de fête", woordenboek: "Dictionnaire", overig: "Autre", fav: "Favoris" },
     tapCard: "Touche une carte pour entendre le mot en néerlandais.", noFav: "Pas encore de favoris. Touche le cœur d'un mot pour le garder ici.", notFound: (q) => `Aucun mot trouvé pour « ${q} ».`, emptyTheme: "Pas encore de mots dans ce thème.",
     example: "Exemple", video: "Vidéo", listenTo: (w) => `Écouter ${w}`, favAdd: "Ajouter aux favoris", favRemove: "Retirer des favoris", favAdded: "Ajouté aux favoris", favRemoved: "Retiré des favoris",
     back: "Retour", listen: "Écouter", slow: "Lentement", sentence: "Phrase", prev: "Précédent", next: "Suivant",
@@ -1398,7 +1408,7 @@ const UI = {
     stepsIos: [`Monte le volume et vérifie que le mode silencieux est désactivé.`, `Sur iPhone : Réglages, Accessibilité, Contenu énoncé, Voix, puis télécharge une voix néerlandaise.`],
     stop: "Arrêter", ask: "Qu'est-ce qui correspond à la photo ?", good: "Bravo !", wrong: "Dommage. Le bon mot est en vert.", score: (a, b) => `${a} sur ${b} correct${a > 1 ? "s" : ""}`, need3: "Il faut au moins trois mots pour le quiz." },
   en: { sub: "Look, read and listen", search: "Search for a word", settings: "Voice settings", themes: "Themes", all: "All",
-    th: { praktisch: "Practical", alledaags: "Everyday", keuken: "Kitchen", brand: "Fire and safety", onderhoud: "Maintenance", zorg: "Care", woordenboek: "Dictionary", overig: "Other", fav: "Favourites" },
+    th: { praktisch: "Practical", alledaags: "Everyday", keuken: "Kitchen", brand: "Fire and safety", onderhoud: "Maintenance", zorg: "Care", feest: "Holidays", woordenboek: "Dictionary", overig: "Other", fav: "Favourites" },
     tapCard: "Tap a card to hear the word in Dutch.", noFav: "No favourites yet. Tap the heart on a word to keep it here.", notFound: (q) => `No word found for “${q}”.`, emptyTheme: "No words in this theme yet.",
     example: "Example", video: "Video", listenTo: (w) => `Listen to ${w}`, favAdd: "Add to favourites", favRemove: "Remove from favourites", favAdded: "Added to favourites", favRemoved: "Removed from favourites",
     back: "Back", listen: "Listen", slow: "Slowly", sentence: "Sentence", prev: "Previous", next: "Next",
@@ -2004,7 +2014,7 @@ const oeById = (id) => userWords.find((r) => r.id === id);
 // Woorden zonder foto oefen je ook, als ze een woordsoort hebben (thema Woordenboek).
 const oeOk = (r) => oeHasPic(r) || (!r.starter && !!posOf(r));
 // Echte foto's van de werkvloer (producten, apparatuur) alleen oefenen als je dat thema zelf kiest (Johan, 4 december).
-const oeVis = (r) => !r.echt || r.theme === oeTheme;
+const oeVis = (r) => (!r.echt && r.theme !== "feest") || r.theme === oeTheme; // echte foto's en feestdagen alleen als je dat thema kiest
 const oePool = () => userWords.filter((r) => oeOk(r) && oeVis(r) && (oeTheme === "all" || r.theme === oeTheme));
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 function oeLwX(r) {
