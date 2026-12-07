@@ -27095,6 +27095,29 @@
       "ttsS": "tts/8836305bd7b55f66.mp3"
     },
     {
+      "word": "Chinees Nieuwjaar",
+      "article": "",
+      "theme": "feest",
+      "sentence": "Met Chinees Nieuwjaar krijgen de kinderen een rode envelop.",
+      "wordFr": "le Nouvel An chinois",
+      "sentenceFr": "Pour le Nouvel An chinois, les enfants reçoivent une enveloppe rouge.",
+      "wordEn": "Chinese New Year",
+      "sentenceEn": "At Chinese New Year the children get a red envelope.",
+      "soort": "gebeurtenis",
+      "wanneer": "januari of februari (de datum verandert elk jaar)",
+      "wanneerFr": "janvier ou février (la date change chaque année)",
+      "wanneerEn": "January or February (the date changes every year)",
+      "uitleg": "Het nieuwe jaar volgens de maankalender. Het wordt gevierd in China, Vietnam, Korea en door veel Aziaten in de wereld. Families eten samen, hangen rode lampionnen op en kinderen krijgen geld in een rode envelop. Rood brengt geluk.",
+      "uitlegFr": "La nouvelle année selon le calendrier lunaire. On la fête en Chine, au Vietnam, en Corée et dans beaucoup de familles asiatiques dans le monde. Les familles mangent ensemble, accrochent des lanternes rouges et les enfants reçoivent de l'argent dans une enveloppe rouge. Le rouge porte bonheur.",
+      "uitlegEn": "The new year according to the lunar calendar. It is celebrated in China, Vietnam, Korea and by many Asian families around the world. Families eat together, hang red lanterns and children get money in a red envelope. Red brings good luck.",
+      "order": 2.6,
+      "id": "wfeest-chineesnieuwjaar",
+      "createdAt": 1796666000001,
+      "image": "media/wfeest-chineesnieuwjaar.jpg?v=ff993bb7",
+      "ttsW": "tts/e75abc39b49defbd.mp3",
+      "ttsS": "tts/a11044b107a241ce.mp3"
+    },
+    {
       "word": "Diwali",
       "article": "",
       "theme": "feest",
@@ -27486,6 +27509,29 @@
       "ttsS": "tts/0172b95ee7cf2e61.mp3"
     },
     {
+      "word": "orthodoxe Kerstmis",
+      "article": "",
+      "theme": "feest",
+      "sentence": "Vier jij Kerstmis op 7 januari?",
+      "wordFr": "le Noël orthodoxe",
+      "sentenceFr": "Tu fêtes Noël le 7 janvier ?",
+      "wordEn": "Orthodox Christmas",
+      "sentenceEn": "Do you celebrate Christmas on 7 January?",
+      "soort": "gebeurtenis",
+      "wanneer": "7 januari",
+      "wanneerFr": "le 7 janvier",
+      "wanneerEn": "7 January",
+      "uitleg": "Veel orthodoxe christenen vieren Kerstmis op 7 januari, onder andere in Oekraïne, Servië, Ethiopië en Eritrea. Zij volgen een oude kalender. Ze gaan naar de kerk, steken een kaars aan bij een icoon en eten samen een feestmaal.",
+      "uitlegFr": "Beaucoup de chrétiens orthodoxes fêtent Noël le 7 janvier, par exemple en Ukraine, en Serbie, en Éthiopie et en Érythrée. Ils suivent un ancien calendrier. Ils vont à l'église, allument une bougie devant une icône et partagent un repas de fête.",
+      "uitlegEn": "Many Orthodox Christians celebrate Christmas on 7 January, for example in Ukraine, Serbia, Ethiopia and Eritrea. They follow an old calendar. They go to church, light a candle at an icon and share a festive meal.",
+      "order": 2.3,
+      "id": "wfeest-orthodoxekerstmis",
+      "createdAt": 1796666000000,
+      "image": "media/wfeest-orthodoxekerstmis.jpg?v=f48a0b93",
+      "ttsW": "tts/3cbe72b187e45212.mp3",
+      "ttsS": "tts/dcca034e8e45ee82.mp3"
+    },
+    {
       "word": "oudejaarsavond",
       "article": "",
       "theme": "feest",
@@ -27576,6 +27622,29 @@
       "image": "media/wfeest-pinksteren.jpg?v=7cd6f84b",
       "ttsW": "tts/1da166360d367af0.mp3",
       "ttsS": "tts/dd632e4c5c038ed1.mp3"
+    },
+    {
+      "word": "Poerim",
+      "article": "",
+      "theme": "feest",
+      "sentence": "Met Poerim verkleden de kinderen zich en maken ze lawaai met een ratel.",
+      "wordFr": "Pourim",
+      "sentenceFr": "Pour Pourim, les enfants se déguisent et font du bruit avec une crécelle.",
+      "wordEn": "Purim",
+      "sentenceEn": "At Purim the children dress up and make noise with a rattle.",
+      "soort": "gebeurtenis",
+      "wanneer": "februari of maart",
+      "wanneerFr": "février ou mars",
+      "wanneerEn": "February or March",
+      "uitleg": "Een vrolijk Joods feest. Joden vieren dat koningin Esther haar volk redde. Uit de rol van Esther wordt voorgelezen, en bij de naam van de slechte Haman maken kinderen lawaai met een ratel. Mensen verkleden zich en eten driehoekige koekjes.",
+      "uitlegFr": "Une fête juive joyeuse. Les juifs fêtent la reine Esther qui a sauvé son peuple. On lit le rouleau d'Esther et, au nom du méchant Haman, les enfants font du bruit avec une crécelle. Les gens se déguisent et mangent des biscuits en triangle.",
+      "uitlegEn": "A cheerful Jewish festival. Jews celebrate that Queen Esther saved her people. The scroll of Esther is read aloud, and at the name of the evil Haman children make noise with a rattle. People dress up and eat triangle-shaped biscuits.",
+      "order": 4.5,
+      "id": "wfeest-purim",
+      "createdAt": 1796666000002,
+      "image": "media/wfeest-purim.jpg?v=5e1a5955",
+      "ttsW": "tts/580b3fe51275b9e4.mp3",
+      "ttsS": "tts/8110be315b4a8515.mp3"
     },
     {
       "word": "Rosj Hasjana",
@@ -34353,11 +34422,11 @@
       "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "4d6196b747979fac68ad7dffd2a6628d0b831afd72e4fe650c86c9ff177b87473c749ce9fbfb",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "85af8bd9b0090f803d42ce1b92a8bfd20352d1d89efa8c30757e07fefc94f5449074",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "76b91b365ffebe45dc1132ad153a94720d28e5c46e52f3da034d54f36975219b62a4b85be71146d9c3a9526cc3",
-      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "a9583d85fcd7c9d06a8433027d321606a17cc1c47a7dd73355283fa6fb798688889b44800ebcfe19ad",
-      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "6874cf14f7adbde119b4550752b0089acc752257085f045555047d3ea13c4e3c5e2f0a7c5736"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "a8da3eb43a43fad790f01ed04e96bf6b5cc64400190d3b371763227cf7eb485aa6aa0d80cb74",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "04e19cfc8b430ec6fede67b2d3ab5feee5b3af86d0f2b37caa513d7e6395ce4566b9",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "4344cc39115a51399245d4c4cb4589cd142f3d023ab3ea7d4e32ac8925411572fc88cc50485e6b4f6aba6e8556",
+      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "31cc3ed355d43a22aeeb56581b3700cbd3bd7a574f00132f680cfa48fb62f32714daf74ca577ca5e00",
+      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "0a928ee5354a1d9963d14f7c379ed59eadecbb214b4834a595932ec4bf8005e8c47f899dbc8f"
     }
   }
 }
