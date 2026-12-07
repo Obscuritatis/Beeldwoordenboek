@@ -741,7 +741,6 @@
 "wb-verhogen": "v|ik verhoog|ik verhoogde|ik heb verhoogd",
 "wb-verhuis": "n|de verhuizen|-",
 "wb-verhuizen": "v|ik verhuis|ik verhuisde|ik ben verhuisd",
-"wb-verjaardag": "n|de verjaardagen|-",
 "wb-verkeerd": "a|-|-|verkeerde",
 "wb-verklaren": "v|ik verklaar|ik verklaarde|ik heb verklaard",
 "wb-verkopen": "v|ik verkoop|ik verkocht|ik heb verkocht",
@@ -1232,5 +1231,6 @@
 "wmens-directeur": "n|de directeurs|-",
 "wmens-vrijwilliger": "n|de vrijwilligers|-",
 "wmens-stagiair": "n|de stagiairs|-",
-"wmens-kapper": "n|de kappers|-"
+"wmens-kapper": "n|de kappers|-",
+"wact-verjaardag": "n|de verjaardagen|-"
 }
