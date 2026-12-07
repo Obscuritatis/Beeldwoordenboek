@@ -11967,23 +11967,6 @@
       "ttsS": "tts/0c0017591b35e019.mp3"
     },
     {
-      "word": "luisteren",
-      "article": "",
-      "theme": "woordenboek",
-      "sentence": "Ik wil goed naar u luisteren.",
-      "wordFr": "écouter",
-      "sentenceFr": "Je veux bien vous écouter.",
-      "wordEn": "to listen",
-      "sentenceEn": "I want to listen to you carefully.",
-      "group": "Denken, weten, kunnen …",
-      "pos": "ww",
-      "order": 387,
-      "id": "wb-luisteren",
-      "createdAt": 1796286098627,
-      "ttsW": "tts/7cdf6a8c33f92030.mp3",
-      "ttsS": "tts/3160283d686cbf20.mp3"
-    },
-    {
       "word": "lukken",
       "article": "",
       "theme": "woordenboek",
@@ -17526,23 +17509,6 @@
       "ttsS": "tts/8d1d27004058da31.mp3"
     },
     {
-      "word": "rustig",
-      "article": "",
-      "theme": "woordenboek",
-      "sentence": "Vannacht was mevrouw rustig.",
-      "wordFr": "calme",
-      "sentenceFr": "Cette nuit, madame était calme.",
-      "wordEn": "calm, quiet",
-      "sentenceEn": "Last night the lady was calm.",
-      "group": "Hoe is het? Eigenschappen",
-      "pos": "bn",
-      "order": 253,
-      "id": "wb-rustig",
-      "createdAt": 1796220000252,
-      "ttsW": "tts/7a8700b308cce93a.mp3",
-      "ttsS": "tts/f2efafdd02b3523e.mp3"
-    },
-    {
       "word": "ruzie",
       "article": "de",
       "theme": "woordenboek",
@@ -19428,23 +19394,6 @@
       "createdAt": 1796220000009,
       "ttsW": "tts/733b9d2b28fc27c0.mp3",
       "ttsS": "tts/613a6d6b58af389c.mp3"
-    },
-    {
-      "word": "tevreden",
-      "article": "",
-      "theme": "woordenboek",
-      "sentence": "Meneer is tevreden over zijn kamer.",
-      "wordFr": "satisfait",
-      "sentenceFr": "Monsieur est satisfait de sa chambre.",
-      "wordEn": "satisfied, happy",
-      "sentenceEn": "The gentleman is happy with his room.",
-      "group": "Hoe is het? Eigenschappen",
-      "pos": "bn",
-      "order": 260,
-      "id": "wb-tevreden",
-      "createdAt": 1796220000259,
-      "ttsW": "tts/717384ba39673e6f.mp3",
-      "ttsS": "tts/a3d2a5879e5e67d4.mp3"
     },
     {
       "word": "thema",
@@ -22269,23 +22218,6 @@
       "ttsS": "tts/3ad3a13027ee7b9e.mp3"
     },
     {
-      "word": "vinden",
-      "article": "",
-      "theme": "woordenboek",
-      "sentence": "Hoe vinden jullie het nieuwe menu?",
-      "wordFr": "trouver (penser)",
-      "sentenceFr": "Comment trouvez-vous le nouveau menu ?",
-      "wordEn": "to find, to think",
-      "sentenceEn": "What do you think of the new menu?",
-      "group": "Denken, weten, kunnen …",
-      "pos": "ww",
-      "order": 231,
-      "id": "wb-vinden",
-      "createdAt": 1796220000230,
-      "ttsW": "tts/5fad8a0e6c4f2c17.mp3",
-      "ttsS": "tts/8556846d8e019bb2.mp3"
-    },
-    {
       "word": "virus",
       "article": "het",
       "theme": "woordenboek",
@@ -23474,23 +23406,6 @@
       "createdAt": 1796287161248,
       "ttsW": "tts/0635d468a29c06bc.mp3",
       "ttsS": "tts/bb0934f472a17153.mp3"
-    },
-    {
-      "word": "wachten",
-      "article": "",
-      "theme": "woordenboek",
-      "sentence": "De bewoners wachten op het eten.",
-      "wordFr": "attendre",
-      "sentenceFr": "Les résidents attendent le repas.",
-      "wordEn": "to wait",
-      "sentenceEn": "The residents are waiting for the meal.",
-      "group": "Denken, weten, kunnen …",
-      "pos": "ww",
-      "order": 239,
-      "id": "wb-wachten",
-      "createdAt": 1796220000238,
-      "ttsW": "tts/73cb055162441140.mp3",
-      "ttsS": "tts/ce2bdb2d25b3c293.mp3"
     },
     {
       "word": "wakker",
@@ -33266,9 +33181,9 @@
       "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "5eed074057236454d349b1064b9ef79b94a974ffda43b7ab8a19eac061cbec441aff2e8c7209",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "0baab6bc37d2e3b6a0dc8a1ee4af0144c822ddcff4ac193b90152fca6657a9c8eae5",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "ec4a492332408b1f61e1c991c645cc94c24cf0e226cc8ff4e399821cc793721d58a2c20118ac3747d029ddc7fc"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "74c48b2ea421b5f471740b19f385466a39dd1a2479deadb1f04ff792cc72a5ed7d990d2a40d5",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "8eb60ed2431346835e5fc7fbef0b3cee677ae0890a557d77c8c7606062eef23d8ee9",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "bf49dcbc01bb6dc5b8a6abd9cf1c56045d0aadc8b1a83f40325a5ad780ccf2c7853b3dce4e57c5038d99d6df12"
     }
   }
 }
