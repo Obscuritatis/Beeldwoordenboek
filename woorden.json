@@ -31452,22 +31452,22 @@
       "ttsS": "tts/2d5fe22f4b16ea8f.mp3"
     },
     {
-      "word": "handschoenen",
+      "word": "nitrilhandschoenen",
       "article": "de",
       "theme": "onderhoud",
-      "sentence": "Trek handschoenen aan voor je begint.",
-      "wordFr": "les gants",
-      "sentenceFr": "Mets des gants avant de commencer.",
-      "wordEn": "gloves",
-      "sentenceEn": "Put on gloves before you start.",
+      "sentence": "Trek nitrilhandschoenen aan voor je begint.",
+      "wordFr": "les gants en nitrile",
+      "sentenceFr": "Mets des gants en nitrile avant de commencer.",
+      "wordEn": "nitrile gloves",
+      "sentenceEn": "Put on nitrile gloves before you start.",
       "group": "Materiaal",
       "echt": true,
       "order": 65,
       "id": "wonderh65",
       "createdAt": 1794922539711,
       "image": "media/wonderh65.jpg?v=3653715c",
-      "ttsW": "tts/f8e1a512e1a384e7.mp3",
-      "ttsS": "tts/1338187143e8768f.mp3"
+      "ttsW": "tts/1932c162bac0501a.mp3",
+      "ttsS": "tts/ffd5ed6ce9830a7e.mp3"
     },
     {
       "word": "veiligheidsbril",
@@ -33548,11 +33548,11 @@
       "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "b280e3b90b5ce5222554949c1f05049fcb04d98c3896f0ef10d10fce534e4eab70a7ac1e98f8",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "d023fafc24537d2ebf3ad5193a3567b40c74dfa4e2c25ea9608f002da20bc45d24c5",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "d0e36468fe19b5ee18d8f84dba292be638d84b0689e8226d1f9ac22b29203183d8b1229fd4b9664d7d54c9bbf8",
-      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "43d39fc74ac42b63b11091e04c3482b8108f4766cd6e0ade43b384a04b8537995dc46734ccf270e2ab",
-      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "90bf7f5777ce26fc70ae90575d6ffb5adb383f9a478ba892b8e5374560aa179472a861e91fc3"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "a0e32f9d4bdcdc81765bd0ae778e4e416c5fbca0405d08deb15893a8fef7114c48a62706ca89",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "51ce42e9abfac69f1c4dfde47983d6d8ab5b68284ab24adc65cbbca532a2e4cfb657",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "0e2ff61b17315e0065d947634b88cffe4fc9c7f88113004d88661873417e281b165d5b6e33b5d0aef0fb4717ac",
+      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "bf0e71173a318be6751d276b9c2895a71ac9b4bdb87cf160a312cda28b3136445ce299873dc8641c13",
+      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "4930219460c3301aea70f6a2f60d3f374548b0d5b3dea8e474accccc9dc9ec30d784b3069d7c"
     }
   }
 }
