@@ -1145,5 +1145,21 @@
 "wkeuken24proeven": "v|ik proef|ik proefde|ik heb geproefd",
 "wkeuken25inschenken": "v|ik schenk in|ik schonk in|ik heb ingeschonken",
 "wkeuken26afdrogen": "v|ik droog af|ik droogde af|ik heb afgedroogd",
-"wkeuken27etengeven": "v|ik geef eten|ik gaf eten|ik heb eten gegeven"
+"wkeuken27etengeven": "v|ik geef eten|ik gaf eten|ik heb eten gegeven",
+"wwerk-telefoon": "v|ik neem de telefoon op|ik nam de telefoon op|ik heb de telefoon opgenomen",
+"wwerk-pc": "n|de pc's|-",
+"wwerk-badge": "n|de badges|-",
+"wwerk-team": "n|de teams|-",
+"wwerk-ziektebriefje": "n|de ziektebriefjes|-",
+"wwerk-collega": "n|de collega's|-",
+"wwerk-emailbericht": "n|de e-mailberichten|-",
+"wwerk-pauzeruimte": "n|de pauzeruimtes|-",
+"wwerk-loonbrief": "n|de loonbrieven|-",
+"wwerk-naamkaartje": "n|de naamkaartjes|-",
+"wwerk-dienstwissel": "n|de dienstwissels|-",
+"wwerk-kleedkamer": "n|de kleedkamers|-",
+"wwerk-prikklok": "n|de prikklokken|-",
+"wwerk-communicatieboek": "n|de communicatieboeken|-",
+"wwerk-werkkledij": "n|-|-",
+"wwerk-uurrooster": "n|de uurroosters|-"
 }
