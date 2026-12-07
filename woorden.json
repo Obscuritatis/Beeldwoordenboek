@@ -174,18 +174,18 @@
       "word": "pedicure",
       "article": "de",
       "theme": "praktisch",
-      "sentence": "De pedicure verzorgt de voeten van mevrouw.",
-      "wordFr": "le pédicure",
-      "sentenceFr": "Le pédicure soigne les pieds de madame.",
-      "wordEn": "chiropodist",
-      "sentenceEn": "The chiropodist takes care of the lady's feet.",
+      "sentence": "Mevrouw krijgt vandaag een pedicure.",
+      "wordFr": "la pédicure (soin des pieds)",
+      "sentenceFr": "Madame a un soin de pédicure aujourd'hui.",
+      "wordEn": "pedicure",
+      "sentenceEn": "The lady is having a pedicure today.",
       "group": "Activiteiten en ontspanning",
-      "soort": "persoon",
+      "soort": "gebeurtenis",
       "id": "wact-pedicure",
       "createdAt": 1796626341033,
       "image": "media/wact-pedicure.jpg?v=fabe4c35",
       "ttsW": "tts/b798dac14c2dabe7.mp3",
-      "ttsS": "tts/ad70340285d2916f.mp3"
+      "ttsS": "tts/ac9d582d5656da54.mp3"
     },
     {
       "word": "uitstap",
@@ -32739,9 +32739,9 @@
       "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "70c697af1598701d5899c969d05c2bed2ae192c4025393136f5b13f254c1d584585675b2d461",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "643bff1dddbf6e61d3a184fa93a79c8528dfb8c8b3c15061cea29e8573c5fd2b6b5a",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "926173b2ea813653a358ff0ef615f52f149dbe37d712a0877110412294083c3e4729d20d07ba2875dc56c0894b"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "d687135e9003ee0cba036b38a9fb00421506e09628758051f20ce6e88f4fbeeb999568dd95ba",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "fcea20bd36539549534ee705ac1344aa89064f12013bf1cdbfb7c2435ab83732a8a9",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "13c745f46095c6ba4b58c20a066d445c5a154037cc6a91fb44b2c8a1152915c3a8678e8c88a5df72a7714c40fd"
     }
   }
 }
