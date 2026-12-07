@@ -27759,20 +27759,20 @@
       "ttsS": "tts/d2fe044173d5a83c.mp3"
     },
     {
-      "word": "handschoenen",
+      "word": "wollen handschoenen",
       "article": "de",
       "theme": "alledaags",
-      "sentence": "Doe uw handschoenen aan voor de wandeling.",
-      "wordFr": "les gants",
-      "sentenceFr": "Mettez vos gants pour la promenade.",
-      "wordEn": "the gloves",
-      "sentenceEn": "Put on your gloves for the walk.",
+      "sentence": "Doe uw wollen handschoenen aan voor de wandeling.",
+      "wordFr": "les gants en laine",
+      "sentenceFr": "Mettez vos gants en laine pour la promenade.",
+      "wordEn": "the woollen gloves",
+      "sentenceEn": "Put on your woollen gloves for the walk.",
       "group": "Kleding",
       "id": "wkleding-handschoenen",
       "createdAt": 1796290983364,
       "image": "media/wkleding-handschoenen.jpg?v=5e4a175a",
-      "ttsW": "tts/f8e1a512e1a384e7.mp3",
-      "ttsS": "tts/d3cd46d432d1aaf5.mp3"
+      "ttsW": "tts/d786c3b1a5fcc01c.mp3",
+      "ttsS": "tts/ee99c04fa54e9ead.mp3"
     },
     {
       "word": "hemd",
@@ -28698,20 +28698,20 @@
       "ttsS": "tts/458d30d5ba1bdfb4.mp3"
     },
     {
-      "word": "handschoenen",
+      "word": "nitrilhandschoenen",
       "article": "de",
       "theme": "zorg",
-      "sentence": "Trek handschoenen aan voor de verzorging van een bewoner of patiënt.",
-      "wordFr": "les gants",
-      "sentenceFr": "Mets des gants pour les soins d'un résident ou d'un patient.",
-      "wordEn": "gloves",
-      "sentenceEn": "Put on gloves to care for a resident or patient.",
+      "sentence": "Trek nitrilhandschoenen aan voor de verzorging van een bewoner.",
+      "wordFr": "les gants en nitrile",
+      "sentenceFr": "Mets des gants en nitrile pour les soins d'un résident.",
+      "wordEn": "nitrile gloves",
+      "sentenceEn": "Put on nitrile gloves to care for a resident.",
       "group": "Medicatie en wondverzorging",
       "id": "wmuwv3a0vh3yz",
       "createdAt": 1791302218879,
       "image": "media/wmuwv3a0vh3yz.jpg?v=ce916142",
-      "ttsW": "tts/f8e1a512e1a384e7.mp3",
-      "ttsS": "tts/1bd5e4234cae9b1d.mp3"
+      "ttsW": "tts/1932c162bac0501a.mp3",
+      "ttsS": "tts/59507524b166ac9e.mp3"
     },
     {
       "word": "thermometer",
@@ -33548,11 +33548,11 @@
       "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "64255e6702e99fce72da251d8c003a35e99bde3734e31423ca72170a0c29c8694a5aeb03e8b2",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "b3571b92a33fc819adf6b7dd61f0478d49ef2f6858b63cdf370f58046e8fd93072b1",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "86bef982c0a93a2bd162260a2b2685b00dd440371e3cac2623ada3e7453b1e84ee61d1ddc50046bcab2883a967",
-      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "d2ee61e86cfa5eaf4981ee1950e9b634164d794a01c478985076fa1a89a50f2604a2e32b6786705456",
-      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "8525598d019a2ed8b22d06292c03b857d7d184a19b646bebcc48fcf371821eb5aa29fc35eae9"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "b280e3b90b5ce5222554949c1f05049fcb04d98c3896f0ef10d10fce534e4eab70a7ac1e98f8",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "d023fafc24537d2ebf3ad5193a3567b40c74dfa4e2c25ea9608f002da20bc45d24c5",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "d0e36468fe19b5ee18d8f84dba292be638d84b0689e8226d1f9ac22b29203183d8b1229fd4b9664d7d54c9bbf8",
+      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "43d39fc74ac42b63b11091e04c3482b8108f4766cd6e0ade43b384a04b8537995dc46734ccf270e2ab",
+      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "90bf7f5777ce26fc70ae90575d6ffb5adb383f9a478ba892b8e5374560aa179472a861e91fc3"
     }
   }
 }
