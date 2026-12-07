@@ -27348,6 +27348,29 @@
       "ttsS": "tts/b21142657188af4a.mp3"
     },
     {
+      "word": "Kwibuka",
+      "article": "",
+      "theme": "feest",
+      "sentence": "Op 7 april steken we samen een kaars aan voor Kwibuka.",
+      "wordFr": "Kwibuka",
+      "sentenceFr": "Le 7 avril, nous allumons ensemble une bougie pour Kwibuka.",
+      "wordEn": "Kwibuka",
+      "sentenceEn": "On 7 April we light a candle together for Kwibuka.",
+      "soort": "gebeurtenis",
+      "wanneer": "7 april (het begin van honderd dagen herdenking)",
+      "wanneerFr": "le 7 avril (le début de cent jours de commémoration)",
+      "wanneerEn": "7 April (the start of one hundred days of remembrance)",
+      "uitleg": "Een herdenking, geen feest. Kwibuka betekent 'herinneren' in het Kinyarwanda. Rwandezen in Rwanda en in de hele wereld herdenken de genocide tegen de Tutsi in 1994. In honderd dagen werden bijna een miljoen mensen vermoord. Mensen steken een kaars aan en zijn samen stil.",
+      "uitlegFr": "Une commémoration, pas une fête. Kwibuka signifie « se souvenir » en kinyarwanda. Les Rwandais, au Rwanda et dans le monde entier, commémorent le génocide contre les Tutsi en 1994. En cent jours, près d'un million de personnes ont été tuées. Les gens allument une bougie et font silence ensemble.",
+      "uitlegEn": "A day of remembrance, not a celebration. Kwibuka means 'to remember' in Kinyarwanda. Rwandans in Rwanda and around the world remember the genocide against the Tutsi in 1994. In one hundred days almost a million people were killed. People light a candle and are silent together.",
+      "order": 8.7,
+      "id": "wfeest-kwibuka",
+      "createdAt": 1796668000000,
+      "image": "media/wfeest-kwibuka.jpg?v=5c3d709c",
+      "ttsW": "tts/652c7c66e2d27aab.mp3",
+      "ttsS": "tts/0eb14b3e0afad11b.mp3"
+    },
+    {
       "word": "Maha Shivaratri",
       "article": "",
       "theme": "feest",
@@ -34445,11 +34468,11 @@
       "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "2b18f9987a3f9b154fa0317271bf66e23d93a896572e30b9becf8fcb2efe44c90327ce86df04",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "46873616327d53154e1dd4009b889b5488318be635bd8fd9799ef84d18452a878e19",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "78a347380ffc47e24cde1f5fd7200058fdc91e54b895cf34a66ff97220ca8d7e5fde0090c2794e644e8753ff64",
-      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "af631e408f87bca489edfada16bc6d958a000d66b529b00f2858a5aff57d19bd9d4b8c4c485677112f",
-      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "cff29521bb0a3b9cc4b4cd919fe2aaa056f2b72046b54146cca3e9dbb9e9073438ccee3d1324"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "26ee1d39f20efbd78b7fa243314021008094e41de882c7c7e8679662eb574ae5daf74b4a00f8",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "e2601e80759c9cf3f5d4eeb7416f9d07549d2d21ab43f445e8184088cc827fa8c447",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "8e93856e2e7c42371585dbe1daec69e1e1add13f09e6affea80b872183f8176a93be49caea02affae8f7fed927",
+      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "63af8c7b71edd2c12ad1a15edd3957e03d50ba8edbb291175fd75f021e1f23c75a92db2a1a0ea7c832",
+      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "dd936465eefc0cca6f5ad768bfda02fda50df9f5a5ea53895a4796f0bcb646902a890bfe8bc4"
     }
   }
 }
