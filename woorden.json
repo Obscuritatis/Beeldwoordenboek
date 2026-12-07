@@ -28360,7 +28360,7 @@
       "theme": "zorg",
       "sentence": "De kinesitherapeut oefent met meneer het stappen.",
       "wordFr": "le kinésithérapeute",
-      "sentenceFr": "Le kinésithérapeute fait marcher monsieur.",
+      "sentenceFr": "La kinésithérapeute fait marcher monsieur.",
       "wordEn": "physiotherapist",
       "sentenceEn": "The physiotherapist practises walking with the gentleman.",
       "group": "Mensen in het woonzorgcentrum",
@@ -28486,7 +28486,7 @@
       "theme": "zorg",
       "sentence": "De verpleegkundige meet uw bloeddruk.",
       "wordFr": "l'infirmier, l'infirmière",
-      "sentenceFr": "L'infirmière mesure votre tension.",
+      "sentenceFr": "L'infirmier mesure votre tension.",
       "wordEn": "nurse",
       "sentenceEn": "The nurse measures your blood pressure.",
       "group": "Mensen in het woonzorgcentrum",
@@ -33548,11 +33548,11 @@
       "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "8c916cbeaf3d9a0162ddac2ce98ccf4b30d8c430891385a379b9beec761eefbe21e83d90f8a4",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "a5ebe5691750b9a0169a43c11d7bac8f99429cb31dc2f847c6ade226b9d8ab2aa47c",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "5a21411e3bb979036573b2f0f3abddd6ad95983ab20bf420baaa71fe35b14dded97eaa0ced09dca3e2cbc6076e",
-      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "d63c09ec0af27ce86cdd3ca59b9387625b3d6972d450899feaa487f3ea698a8371ee006ae312e46d69",
-      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "0328a9616809d2aad7f3403a4845c98e85450661ee6ec234fdade9859d1827e5c4c7b7189b1d"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "64255e6702e99fce72da251d8c003a35e99bde3734e31423ca72170a0c29c8694a5aeb03e8b2",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "b3571b92a33fc819adf6b7dd61f0478d49ef2f6858b63cdf370f58046e8fd93072b1",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "86bef982c0a93a2bd162260a2b2685b00dd440371e3cac2623ada3e7453b1e84ee61d1ddc50046bcab2883a967",
+      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "d2ee61e86cfa5eaf4981ee1950e9b634164d794a01c478985076fa1a89a50f2604a2e32b6786705456",
+      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "8525598d019a2ed8b22d06292c03b857d7d184a19b646bebcc48fcf371821eb5aa29fc35eae9"
     }
   }
 }
