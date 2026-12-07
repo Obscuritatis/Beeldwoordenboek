@@ -86,6 +86,7 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background
 .big-word .art{color:var(--muted);font-weight:500}
 .theme-tag{align-self:center;font-size:.85rem;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:999px;padding:2px 12px}
 .sentence{text-align:center;font-size:1.1rem;color:var(--ink);margin:0}
+.v-when{display:flex;flex-direction:column;align-items:center;gap:2px;margin:8px auto 0;padding:6px 14px;border-radius:12px;background:var(--surface-2,#f3efe9);color:var(--ink);font-size:.98rem;text-align:center;max-width:32rem}.v-when b{font-weight:600}.v-when .tr{color:var(--muted,#6b6460);font-size:.9rem}
 .play-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
 .btn svg{width:20px;height:20px;flex:none}
@@ -561,6 +562,7 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
     <h2 class="big-word" id="v-word"></h2>
     <p class="helper-tr" id="v-helper" hidden></p>
     <p class="sentence" id="v-sentence"></p>
+    <p class="v-when" id="v-when" hidden></p>
     <div class="play-row">
       <button class="btn primary huge wide" id="v-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Luister</button>
       <button class="btn" id="v-slow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>Langzaam</button>
@@ -624,6 +626,7 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
       <label class="f">Voorbeeldzin <span class="hint">Niet verplicht. Een korte zin helpt om het woord te leren gebruiken.</span>
         <textarea id="e-sentence" rows="2" placeholder="bijvoorbeeld: Met de brandblusser blus je een klein vuur."></textarea>
       </label>
+      <label class="f">Wanneer? <span class="hint">Niet verplicht. Voor feestdagen: de datum of periode, bijvoorbeeld: 6 december. Komt onder de voorbeeldzin.</span><input type="text" id="e-wanneer" autocomplete="off"></label>
       <div class="audio-box">
         <strong>Vertalingen</strong>
         <p>Niet verplicht. Met een vertaling kunnen collega's het woord ook in het Frans of Engels bekijken en beluisteren.</p>
@@ -631,6 +634,8 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
         <label class="f">Franse zin<textarea id="e-sentence-fr" lang="fr" rows="2"></textarea></label>
         <label class="f">Engels <span class="hint">Bijvoorbeeld: chair</span><input type="text" id="e-word-en" lang="en" autocomplete="off"></label>
         <label class="f">Engelse zin<textarea id="e-sentence-en" lang="en" rows="2"></textarea></label>
+        <label class="f">Wanneer? (Frans)<input type="text" id="e-wanneer-fr" lang="fr" autocomplete="off"></label>
+        <label class="f">Wanneer? (Engels)<input type="text" id="e-wanneer-en" lang="en" autocomplete="off"></label>
       </div>
       <div class="audio-box">
         <strong>Eigen uitspraak</strong>
@@ -1348,6 +1353,11 @@ function renderViewLang() {
   const sent = trSentence(r, l);
   $("v-sentence").textContent = sent; $("v-sentence").lang = l; $("v-sentence").hidden = !sent;
   $("v-say-sentence").hidden = !sent;
+  const wTx = (x) => (x === "fr" ? r.wanneerFr : x === "en" ? r.wanneerEn : r.wanneer) || "";
+  const WL = { nl: "Wanneer?", fr: "Quand ?", en: "When?" };
+  const wMain = wTx(l) || wTx("nl"), wHelp = l === "nl" && helpLang !== "nl" ? wTx(helpLang) : "";
+  $("v-when").innerHTML = wMain ? `<span>📅 <b>${esc(WL[wTx(l) ? l : "nl"])}</b> ${esc(wMain)}</span>${wHelp ? `<span class="tr" lang="${helpLang}">${esc(wHelp)}</span>` : ""}` : "";
+  $("v-when").hidden = !wMain;
   $("v-slow").classList.toggle("wide", !sent);
   $("v-src").textContent = t(l === "fr" ? "srcFr" : l === "en" ? "srcEn" : r.hasAudio ? "srcOwn" : r.ttsW ? "srcTts" : "srcNl");
 }
@@ -2786,6 +2796,7 @@ function openEditor(rec) {
   $("e-group").value = rec ? rec.group || "" : (sub === "~" ? "" : sub);
   document.querySelectorAll('input[name=soort]').forEach((x) => (x.checked = x.value === soortOf(rec || {})));
   $("e-echt").checked = !!(rec && rec.echt);
+  $("e-wanneer").value = rec ? rec.wanneer || "" : ""; $("e-wanneer-fr").value = rec ? rec.wanneerFr || "" : ""; $("e-wanneer-en").value = rec ? rec.wanneerEn || "" : "";
   fillGroupList();
   $("e-sentence").value = rec ? rec.sentence || "" : "";
   $("e-word-fr").value = rec ? rec.wordFr || "" : ""; $("e-sentence-fr").value = rec ? rec.sentenceFr || "" : "";
@@ -3154,6 +3165,7 @@ $("e-form").addEventListener("submit", async (e) => {
   const rec = { ...(editRec || {}), id, word, article: art, theme: $("e-theme").value, group: $("e-group").value.trim().replace(/\s+/g, " "), sentence: $("e-sentence").value.trim(), wordFr: $("e-word-fr").value.trim(), sentenceFr: $("e-sentence-fr").value.trim(), wordEn: $("e-word-en").value.trim(), sentenceEn: $("e-sentence-en").value.trim(), createdAt: editRec ? editRec.createdAt : Date.now(), hasAudio: hasAudioNow(), hasVideo: hasVideoNow(), soort: document.querySelector('input[name=soort]:checked').value };
   if (rec.soort === "woord") delete rec.soort;
   if ($("e-echt").checked) rec.echt = true; else delete rec.echt;
+  [["wanneer", "e-wanneer"], ["wanneerFr", "e-wanneer-fr"], ["wanneerEn", "e-wanneer-en"]].forEach(([k, id]) => { const v = $(id).value.trim(); if (v) rec[k] = v; else delete rec[k]; });
   const audio = newAudio ? newAudio : (audioRemoved ? "remove" : null);
   const video = newVideo ? newVideo : (videoRemoved ? "remove" : null);
   $("e-save").disabled = true; $("e-save").textContent = newVideo ? "Filmpje wordt opgeladen" : "Bezig met opslaan";
