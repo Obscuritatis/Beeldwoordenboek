@@ -26073,6 +26073,23 @@
       "ttsS": "tts/32145af679bc7e1b.mp3"
     },
     {
+      "word": "ambulance",
+      "article": "de",
+      "theme": "brand",
+      "sentence": "De ambulance komt eraan. Ik wacht aan de deur.",
+      "wordFr": "l'ambulance",
+      "sentenceFr": "L'ambulance arrive. J'attends à la porte.",
+      "wordEn": "ambulance",
+      "sentenceEn": "The ambulance is on its way. I'm waiting at the door.",
+      "group": "Eerste hulp",
+      "order": 12,
+      "id": "wehbo-ambulance",
+      "createdAt": 1796741000001,
+      "image": "media/wehbo-ambulance.jpg?v=5d962426",
+      "ttsW": "tts/64feba7ccc4a0581.mp3",
+      "ttsS": "tts/bab7313c40ce0ec1.mp3"
+    },
+    {
       "word": "beademing",
       "article": "de",
       "theme": "brand",
@@ -26125,6 +26142,24 @@
       "ttsS": "tts/925050ce214be05e.mp3"
     },
     {
+      "word": "EHBO-persoon",
+      "article": "de",
+      "theme": "brand",
+      "sentence": "Mevrouw is gevallen. Ik roep de EHBO-persoon.",
+      "wordFr": "la secouriste",
+      "sentenceFr": "Madame est tombée. J'appelle la secouriste.",
+      "wordEn": "first aider",
+      "sentenceEn": "The lady has fallen. I'm calling the first aider.",
+      "group": "Eerste hulp",
+      "soort": "persoon",
+      "order": 13,
+      "id": "wehbo-ehbopersoon",
+      "createdAt": 1796741000002,
+      "image": "media/wehbo-ehbopersoon.jpg?v=cb149b15",
+      "ttsW": "tts/c9385babda7f5d66.mp3",
+      "ttsS": "tts/07bd53f06788877a.mp3"
+    },
+    {
       "word": "hartmassage",
       "article": "de",
       "theme": "brand",
@@ -26158,6 +26193,23 @@
       "image": "media/wehbo-koelen.jpg?v=70d05e40",
       "ttsW": "tts/394db26b140c4ad0.mp3",
       "ttsS": "tts/5790ec6e72917163.mp3"
+    },
+    {
+      "word": "noodnummer",
+      "article": "het",
+      "theme": "brand",
+      "sentence": "Ik bel het noodnummer 112.",
+      "wordFr": "le numéro d'urgence",
+      "sentenceFr": "J'appelle le numéro d'urgence, le 112.",
+      "wordEn": "emergency number",
+      "sentenceEn": "I'm calling the emergency number 112.",
+      "group": "Eerste hulp",
+      "order": 14,
+      "id": "wehbo-noodnummer",
+      "createdAt": 1796741000003,
+      "image": "media/wehbo-noodnummer.jpg?v=23bb8cc0",
+      "ttsW": "tts/105670c3193ab0b8.mp3",
+      "ttsS": "tts/cf08e9c68d2635aa.mp3"
     },
     {
       "word": "val",
@@ -26209,6 +26261,23 @@
       "image": "media/wehbo-verbanddoos.jpg?v=69ddb635",
       "ttsW": "tts/38a8fb7a6b9319fd.mp3",
       "ttsS": "tts/68158878bec92d93.mp3"
+    },
+    {
+      "word": "verstikking",
+      "article": "de",
+      "theme": "brand",
+      "sentence": "Meneer verslikt zich. Hij kan niet ademen.",
+      "wordFr": "l'étouffement",
+      "sentenceFr": "Monsieur s'étouffe. Il ne peut pas respirer.",
+      "wordEn": "choking",
+      "sentenceEn": "The gentleman is choking. He can't breathe.",
+      "group": "Eerste hulp",
+      "order": 11,
+      "id": "wehbo-verstikking",
+      "createdAt": 1796741000000,
+      "image": "media/wehbo-verstikking.jpg?v=39a99af4",
+      "ttsW": "tts/4bce4b95d7d4da22.mp3",
+      "ttsS": "tts/171e969c7b3b30b3.mp3"
     },
     {
       "word": "wonde",
@@ -34732,11 +34801,11 @@
       "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "7850d57070fdf061dca0bb01893dd0fbdfcf9c996bdcfc38d84a52ef52c2ffda0fef2dffc0b0",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "ce77a9f70d282680b1dd644932a0102a1b20ef407d18f7fa34d4576806989ca970e0",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "7bf99386b7b239cdf837d35dc721690cfa7eb3584488ba099b5b573fc1e765cfa490e2202182099e95721eb3c9",
-      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "797209b2a43aba9f853f762da86785f1bfe268212c97533057714c1536c5e20c6c333c03b9cbc82c81",
-      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "e53602988fb639ce80e7e3480ac6f0d66408882ba17c8fbbec28ba6a48882926d59c6b2554cf"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "ae65a03276f9f68e6bfe09ec64ac6f6718114d05317c188578ba28e9e4ad9bb6230d7edecf38",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "38e7a4a96965edb038e854e570b0670906622279ad1ba0c9b1a7f7272bcd880f28d1",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "65d870ebb5c66225d3ce963e89a1d11bcb1fe3e6af9733caf3d10845a18003c1d095a943b7f633969c2fa7cea1",
+      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "7c47c6e2d7f898c7873b99c045137c45ed1956c844c313f89bf43171f3c82d5ad4456bc724d251eeea",
+      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "a45af6331a28f1c2aaa304c2646a57d582c6e38a97b962828c04a3d13c5590cca68c08a8a594"
     }
   }
 }
