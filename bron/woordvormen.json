@@ -1253,5 +1253,7 @@
 "wkhyg-vaatdoek": "n|de vaatdoeken|-",
 "wkhyg-keukenhanddoek": "n|de keukenhanddoeken|-",
 "wkhyg-afwasborstel": "n|de afwasborstels|-",
-"wkhyg-afwasmiddel": "n|de afwasmiddelen|-"
+"wkhyg-afwasmiddel": "n|de afwasmiddelen|-",
+"wkhyg-temperatuurlijst": "n|de temperatuurlijsten|-",
+"wkhyg-vervaldatum": "n|de vervaldatums|-"
 }
