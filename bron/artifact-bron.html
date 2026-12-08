@@ -1378,7 +1378,7 @@ function renderViewLang() {
   $("v-slow").classList.toggle("wide", !sent);
   $("v-src").textContent = t(l === "fr" ? "srcFr" : l === "en" ? "srcEn" : r.hasAudio ? "srcOwn" : r.ttsW ? "srcTts" : "srcNl");
 }
-function closeOverlay(id) { $(id).hidden = true; if ($("view").hidden && $("quiz").hidden && $("oefen").hidden && $("editor").hidden && $("settings").hidden && $("speech-help").hidden && $("about").hidden && $("vt").hidden && $("logins").hidden && $("login-screen").hidden) document.body.style.overflow = ""; syncTabs(); }
+function closeOverlay(id) { $(id).hidden = true; if (id === "oefen") oeMem(null); if ($("view").hidden && $("quiz").hidden && $("oefen").hidden && $("editor").hidden && $("settings").hidden && $("speech-help").hidden && $("about").hidden && $("vt").hidden && $("logins").hidden && $("login-screen").hidden) document.body.style.overflow = ""; syncTabs(); }
 
 /* ---------- interface in de gekozen taal (de woorden zelf blijven Nederlands) ---------- */
 const UI = {
@@ -2555,6 +2555,19 @@ function oeItems(words) {
   }
   return out;
 }
+/* Leer Nederlands onthouden per tabblad, zodat vernieuwen in Oefenen blijft (en niet terug naar de startpagina gaat) */
+const OE_MEM = "bwbOe";
+function oeMem(v) { try { v ? sessionStorage.setItem(OE_MEM, JSON.stringify(v)) : sessionStorage.removeItem(OE_MEM); } catch (_) {} }
+let oeRestored = false;
+function oeRestore() {
+  if (oeRestored || ($("login-screen") && !$("login-screen").hidden)) return;
+  oeRestored = true;
+  let v = null; try { v = JSON.parse(sessionStorage.getItem(OE_MEM) || "null"); } catch (_) {}
+  if (!v || !$("oefen").hidden) return;
+  openOefen();
+  if (v.les != null && OE_LES[v.les]) { oeSec = "gr"; oeLesson(v.les); }
+  else if (v.sec) { oeSec = v.sec; oeHub(); }
+}
 function openOefen() { oeSec = null; $("oefen").hidden = false; document.body.style.overflow = "hidden"; oeHub(); syncTabs(); }
 // Taalkeuze onderaan elke pagina (Oefenen, Over deze app): de uitleg verschijnt dan ook in het Frans of Engels.
 const langBar = () => `<div class="langs oe-langs" role="group" aria-label="Vertaling tonen"><p>${bi(OE_UI.help)}</p><div>${[["nl", "Nederlands"], ["fr", "Français"], ["en", "English"]].map(([k, n]) => `<button data-help="${k}" lang="${k}" aria-pressed="${helpLang === k}">${n}</button>`).join("")}</div></div>`;
@@ -2572,6 +2585,7 @@ const OE_SEC = {
 function oeSet(html, back) { $("oefen").classList.remove("oe-home", "oe-wide"); oeBack = back || null; $("oe-back").hidden = !back; $("oe-body").innerHTML = html + langBar(); $("oefen").scrollTop = 0; }
 function oeHub() {
   luStop();
+  oeMem({ sec: oeSec });
   oeRedo = oeHub;
   oeRun = null;
   const themes = THEMES.filter((x) => !x.hidden && userWords.some((r) => r.theme === x.id && oeOk(r)));
@@ -2758,6 +2772,7 @@ function oeEnd() {
 }
 function oeLesson(i, back) {
   oeRedo = () => oeLesson(i, back);
+  oeMem({ sec: "gr", les: i });
   const l = OE_LES[i]; if (!l) return;
   const ex = (e) => { const w = e.img && oeById(e.img); return `<div class="oe-exr">${w && oeHasPic(w) ? `<img src="${esc(store.imageUrl(w))}" alt="">` : ""}<p><b>${l.oef === "lw" ? esc(e.nl).replace(/(^|[\s,→(])(de|het)(?=\s)/g, '$1<span class="lwc lwc-$2">$2</span>') : esc(e.nl)}</b>${helpLang !== "nl" ? `<span class="oe-tr" lang="${helpLang}">${esc(e[helpLang])}</span>` : ""}</p><button class="oe-listen" data-say="${esc(e.nl)}" aria-label="${esc(t("listen"))}">${OE_SPK}</button></div>`; };
   const pk = i % OE_LPAL.length, pc = (n) => OE_LPAL[(pk + n) % OE_LPAL.length];
@@ -3095,7 +3110,7 @@ async function lgShowMe() {
 }
 function lgLogout() { lgLS("bwb-login", ""); lgLS("bwb-login-k", ""); closeOverlay("settings"); document.documentElement.classList.remove("lg-ok"); $("lg-bar").hidden = true; lgGo = null; lgShow("Je bent afgemeld."); }
 $("s-logout").onclick = lgLogout; $("lg-out").onclick = lgLogout;
-function lgOpen() { document.documentElement.classList.add("lg-ok"); lgShowMe(); $("login-screen").hidden = true; document.body.style.overflow = ""; const g = lgGo; lgGo = null; if (g) g(); }
+function lgOpen() { document.documentElement.classList.add("lg-ok"); lgShowMe(); $("login-screen").hidden = true; document.body.style.overflow = ""; const g = lgGo; lgGo = null; if (g) g(); setTimeout(oeRestore, 0); }
 function lgGate(auth, go) {
   if (!auth || !Array.isArray(auth.h)) { try { localStorage.removeItem("bwb-login"); } catch (_) {} lgGo = go; return lgOpen(); }
   lgSite = true; lgAuth = auth; lgGo = go;
@@ -3217,7 +3232,7 @@ async function boot() {
   if (document.documentElement.dataset.site === "1") {
     store = siteStore;
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-    store.subscribe((rows) => { userWords = rows.filter((r) => r && r.word); renderGrid(); renderNotice(); });
+    store.subscribe((rows) => { userWords = rows.filter((r) => r && r.word); renderGrid(); renderNotice(); setTimeout(oeRestore, 0); });
     renderNotice();
     return;
   }
@@ -3228,7 +3243,7 @@ async function boot() {
       const [assets, user] = await Promise.all([c.use("assets").catch(() => null), c.use("user").catch(() => null)]);
       const canData = user ? await user.can("data.write").catch(() => null) : null;
       store = cloudStore(db, assets, !!assets && canData !== false);
-      store.subscribe((rows) => { userWords = rows.filter((r) => r && r.word); renderGrid(); renderNotice(); });
+      store.subscribe((rows) => { userWords = rows.filter((r) => r && r.word); renderGrid(); renderNotice(); setTimeout(oeRestore, 0); });
       store.subscribeHidden(setHidden);
       renderNotice();
       return;
