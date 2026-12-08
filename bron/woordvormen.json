@@ -1255,5 +1255,17 @@
 "wkhyg-afwasborstel": "n|de afwasborstels|-",
 "wkhyg-afwasmiddel": "n|de afwasmiddelen|-",
 "wkhyg-temperatuurlijst": "n|de temperatuurlijsten|-",
-"wkhyg-vervaldatum": "n|de vervaldatums|-"
+"wkhyg-vervaldatum": "n|de vervaldatums|-",
+"wcontact-handgeven": "v|ik geef de hand|ik gaf de hand|ik heb de hand gegeven",
+"wcontact-zwaaien": "v|ik zwaai|ik zwaaide|ik heb gezwaaid",
+"wcontact-knikken": "v|ik knik|ik knikte|ik heb geknikt",
+"wcontact-wijzen": "v|ik wijs|ik wees|ik heb gewezen",
+"wcontact-knuffelen": "v|ik knuffel|ik knuffelde|ik heb geknuffeld",
+"wcontact-kus": "v|ik geef een kus|ik gaf een kus|ik heb een kus gegeven",
+"wcontact-fluisteren": "v|ik fluister|ik fluisterde|ik heb gefluisterd",
+"wcontact-roepen": "v|ik roep|ik riep|ik heb geroepen",
+"wcontact-kloppen": "v|ik klop op de deur|ik klopte op de deur|ik heb op de deur geklopt",
+"wcontact-aanbellen": "v|ik bel aan|ik belde aan|ik heb aangebeld",
+"wcontact-foto": "v|ik maak een foto|ik maakte een foto|ik heb een foto gemaakt",
+"wcontact-typen": "v|ik typ|ik typte|ik heb getypt"
 }
