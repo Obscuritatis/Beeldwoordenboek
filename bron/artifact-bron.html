@@ -1256,7 +1256,9 @@ function renderTiles() {
 let instPrompt = null, instOpen = false;
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const isStandalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
-const canInstall = () => document.documentElement.dataset.site === "1" && !isStandalone() && (instPrompt || isIOS || isAndroid);
+// alleen op een smartphone (iPhone of Android-gsm), niet op een computer of tablet (Johan, 2026-12-08)
+const isPhone = /iphone|ipod/i.test(navigator.userAgent) || (isAndroid && /mobile/i.test(navigator.userAgent));
+const canInstall = () => document.documentElement.dataset.site === "1" && !isStandalone() && isPhone;
 function renderInstall() {
   const L = (nl, fr, en) => both(nl, { fr, en }[helpLang]);
   const ok = canInstall();

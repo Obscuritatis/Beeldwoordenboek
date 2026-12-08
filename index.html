@@ -2,7 +2,7 @@
 <html lang="nl" data-site="1">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-I9TDQZJW3bV5j5kpoj6uUTx1FWSQw6wIKxpu9bghNkw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-oGUpJ7eUan5HxniprBCn+nZNhOULSt+nODkDT54b7Kg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A32035">
@@ -1271,7 +1271,9 @@ function renderTiles() {
 let instPrompt = null, instOpen = false;
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const isStandalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
-const canInstall = () => document.documentElement.dataset.site === "1" && !isStandalone() && (instPrompt || isIOS || isAndroid);
+// alleen op een smartphone (iPhone of Android-gsm), niet op een computer of tablet (Johan, 2026-12-08)
+const isPhone = /iphone|ipod/i.test(navigator.userAgent) || (isAndroid && /mobile/i.test(navigator.userAgent));
+const canInstall = () => document.documentElement.dataset.site === "1" && !isStandalone() && isPhone;
 function renderInstall() {
   const L = (nl, fr, en) => both(nl, { fr, en }[helpLang]);
   const ok = canInstall();
