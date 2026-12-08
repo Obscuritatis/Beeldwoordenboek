@@ -1334,5 +1334,11 @@
 "wverz-bodylotion": "n|de bodylotions|-",
 "wverz-lippenbalsem": "n|de lippenbalsems|-",
 "wverz-make-up": "n|-|-",
-"wverz-watten": "n|-|-"
+"wverz-watten": "n|-|-",
+"wplaats-boot": "n|boten|bootje",
+"wplaats-schip": "n|schepen|scheepje",
+"wplaats-zee": "n|zeeën|zeetje",
+"wplaats-dorp": "n|dorpen|dorpje",
+"wplaats-bos": "n|bossen|bosje",
+"wplaats-rivier": "n|rivieren|riviertje"
 }
