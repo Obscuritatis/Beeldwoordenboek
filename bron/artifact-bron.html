@@ -287,6 +287,8 @@ html body .tiles .tile.feest span{padding-right:84px;box-sizing:border-box}
 .tile.feest small{color:#fff;opacity:.95}
 .tile.feest em{color:#fff}
 .tile.feest .fe-sub{font:700 .9rem var(--font-body)}
+.tile.feest .fe-soon{display:block;margin-top:2px;padding:4px 10px;border-radius:10px;background:rgba(255,255,255,.22);font:600 .85rem var(--font-body);line-height:1.35}
+.v-cult{background:#e8f1fa}.v-cult b{font-weight:600}
 html body .fab{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 html body .overlay{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 html body .tile{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:14px;aspect-ratio:auto;min-height:120px}
@@ -572,6 +574,7 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
     <p class="helper-tr" id="v-helper" hidden></p>
     <p class="sentence" id="v-sentence"></p>
     <p class="v-when" id="v-when" hidden></p>
+    <p class="v-when v-cult" id="v-cult" hidden></p>
     <div class="play-row">
       <button class="btn primary huge wide" id="v-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Luister</button>
       <button class="btn" id="v-slow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>Langzaam</button>
@@ -1187,6 +1190,24 @@ function byGroup(a, b) {
   return oa !== ob ? oa - ob : a.word.localeCompare(b.word, "nl");
 }
 const themeGroups = (th) => { const seen = new Set(userWords.filter((r) => r.theme === th && (!kind || kindOf(r) === kind)).map((r) => r.group || "")); return seen.size > 1 || !seen.has("") ? [...seen].sort((a, b) => (a ? groupIdx(a) : -1) - (b ? groupIdx(b) : -1) || a.localeCompare(b, "nl")) : []; };
+/* Feestkalender: wat is er nu en wat komt eraan (21 dagen), uit het veld datums ("JJJJ-MM-DD" of "begin/einde"). */
+function feSoon() {
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  const d = (x) => { const [y, m, dd] = String(x).split("-").map(Number); return new Date(y, m - 1, dd); };
+  const cur = new Map(), soon = new Map();
+  userWords.filter((r) => r.theme === "feest" && Array.isArray(r.datums)).forEach((r) => r.datums.forEach((x) => {
+    const [a, b] = String(x).split("/"), A = d(a), B = b ? d(b) : A;
+    if (isNaN(A) || isNaN(B)) return;
+    if (A <= now && now <= B) cur.set(r.id, [A, r]);
+    else if (A > now && (A - now) / 864e5 <= 21 && (!soon.has(r.id) || A < soon.get(r.id)[0])) soon.set(r.id, [A, r]);
+  }));
+  cur.forEach((v, k) => soon.delete(k));
+  const fmt = (x) => x.toLocaleDateString("nl-BE", { day: "numeric", month: "short" });
+  const nu = [...cur.values()].sort((a, b) => a[0] - b[0]).slice(0, 2).map(([, r]) => r.word);
+  const bk = [...soon.values()].sort((a, b) => a[0] - b[0]).slice(0, 2).map(([A, r]) => `${r.word} (${fmt(A)})`);
+  if (!nu.length && !bk.length) return "";
+  return `<small class="fe-soon">📅 ${[nu.length ? `Nu: ${esc(nu.join(", "))}` : "", bk.length ? `Binnenkort: ${esc(bk.join(", "))}` : ""].filter(Boolean).join(" · ")}</small>`;
+}
 function allWords() {
   const showStarter = prefs.get("starter", true);
   const own = userWords.slice().sort((a, b) => a.word.localeCompare(b.word, "nl"));
@@ -1227,7 +1248,7 @@ function renderTiles() {
   list = [];
   const rd = oeLesRead(), nxL = OE_LES.find((l) => !rd.has(l.title.nl));
   const learn = `<button class="learn-tile" data-learn><span class="lt-ic" aria-hidden="true">🎓</span><span class="lt-tx"><b>${esc(L("Leer Nederlands", "Apprends le néerlandais", "Learn Dutch")).split("\n").map((x, i) => i ? `<em>${x}</em>` : x).join("")}</b><small>${esc(L("Grammatica, luisteren, schrijven en oefeningen", "Grammaire, écoute, écriture et exercices", "Grammar, listening, writing and exercises")).replace(/\n/g, "<br>")}</small>${rd.size && nxL ? `<small class="lt-nx">${esc(OE_SEC.next.nl)}: ${esc(nxL.title.nl)}</small>` : ""}</span><span class="lt-go" aria-hidden="true">›</span></button>`;
-  $("grid").innerHTML = learn + `<h2 class="tiles-h">${esc(L("Kies een thema", "Choisis un thème", "Choose a theme"))}</h2><div class="tiles">` + tiles.map((x) => `<button class="tile${x.id === "feest" ? " feest" : ""}" data-tile="${x.id}" style="--c:${x.c}">${x.id === "feest" ? `<i class="fe-ic" aria-hidden="true">🎉</i>` : ""}${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : ""}<i class="dot"></i><span><b>${esc(x.name.split("\n")[0])}</b>${x.name.includes("\n") ? `<em>${esc(x.name.split("\n")[1])}</em>` : ""}${x.id === "fav" && !x.n ? `<small class="tile-note">${L("Tik op ♡ bij een woord", "Touche ♡ sur un mot", "Tap ♡ on a word").split("\n").map(esc).join("<br>")}</small>` : ""}${x.id === "feest" ? `<small class="fe-sub">${L("Een cultuurkalender", "Un calendrier des cultures", "A culture calendar").split("\n").map(esc).join("<br>")}</small>` : ""}${x.id === "woordenboek" ? `<small class="tile-note">${L("(woorden zonder afbeelding)", "(mots sans image)", "(words without pictures)").split("\n").map(esc).join("<br>")}</small>` : ""}<small>${x.n} ${x.n === 1 ? "woord" : "woorden"}</small></span></button>`).join("") + "</div>";
+  $("grid").innerHTML = learn + `<h2 class="tiles-h">${esc(L("Kies een thema", "Choisis un thème", "Choose a theme"))}</h2><div class="tiles">` + tiles.map((x) => `<button class="tile${x.id === "feest" ? " feest" : ""}" data-tile="${x.id}" style="--c:${x.c}">${x.id === "feest" ? `<i class="fe-ic" aria-hidden="true">🎉</i>` : ""}${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : ""}<i class="dot"></i><span><b>${esc(x.name.split("\n")[0])}</b>${x.name.includes("\n") ? `<em>${esc(x.name.split("\n")[1])}</em>` : ""}${x.id === "fav" && !x.n ? `<small class="tile-note">${L("Tik op ♡ bij een woord", "Touche ♡ sur un mot", "Tap ♡ on a word").split("\n").map(esc).join("<br>")}</small>` : ""}${x.id === "feest" ? `<small class="fe-sub">${L("Een cultuurkalender", "Un calendrier des cultures", "A culture calendar").split("\n").map(esc).join("<br>")}</small>${feSoon()}` : ""}${x.id === "woordenboek" ? `<small class="tile-note">${L("(woorden zonder afbeelding)", "(mots sans image)", "(words without pictures)").split("\n").map(esc).join("<br>")}</small>` : ""}<small>${x.n} ${x.n === 1 ? "woord" : "woorden"}</small></span></button>`).join("") + "</div>";
 }
 /* ---------- installeren als app ---------- */
 let instPrompt = null, instOpen = false;
@@ -1375,6 +1396,11 @@ function renderViewLang() {
   $("v-when").innerHTML = (wMain ? `<span>📅 <b>${esc(WL[wTx(l) ? l : "nl"])}</b> ${esc(wMain)}</span>${wHelp ? `<span class="tr" lang="${helpLang}">${esc(wHelp)}</span>` : ""}` : "")
     + (uMain ? `<span class="uit">${esc(uMain)}</span>${uHelp ? `<span class="tr" lang="${helpLang}">${esc(uHelp)}</span>` : ""}` : "");
   $("v-when").hidden = !wMain && !uMain;
+  const cTx = (x) => (x === "fr" ? r.cultuurFr : x === "en" ? r.cultuurEn : r.cultuur) || "";
+  const CL = { nl: "In andere culturen", fr: "Dans d'autres cultures", en: "In other cultures" };
+  const cMain = cTx(l) || cTx("nl"), cL = cTx(l) ? l : "nl", cHelp = l === "nl" && helpLang !== "nl" ? cTx(helpLang) : "";
+  $("v-cult").innerHTML = cMain ? `<span>🌍 <b>${esc(CL[cL])}</b>${cHelp ? ` <span class="tr" lang="${helpLang}">(${esc(CL[helpLang])})</span>` : ""}</span><span class="uit">${esc(cMain)}</span>${cHelp ? `<span class="tr" lang="${helpLang}">${esc(cHelp)}</span>` : ""}` : "";
+  $("v-cult").hidden = !cMain;
   $("v-slow").classList.toggle("wide", !sent);
   $("v-src").textContent = t(l === "fr" ? "srcFr" : l === "en" ? "srcEn" : r.hasAudio ? "srcOwn" : r.ttsW ? "srcTts" : "srcNl");
 }
@@ -2299,6 +2325,66 @@ const OE_LU = [
       { q: L3("Wat geeft de zorgkundige aan meneer?", "Que donne l'aide-soignante à monsieur ?", "What does the care assistant give the gentleman?"), o: ["Een handdoek", "Een washandje", "Zeep"], line: 4 },
       { q: L3("Welke trui kiest meneer?", "Quel pull monsieur choisit-il ?", "Which jumper does the gentleman choose?"), o: ["De blauwe", "De grijze", "De rode"], line: 5 },
     ] },
+  { lv: 1, title: L3("Een nieuwe bewoner", "Un nouveau résident", "A new resident"), sub: L3("Een zorgkundige en een nieuwe bewoner", "Une aide-soignante et un nouveau résident", "A care assistant and a new resident"),
+    sp: { F: { n: "Fatima", p: 1.08 }, M: { n: "Meneer Maes", p: 0.85 } },
+    lines: [
+      ["F", "Goedemiddag, meneer Maes. Welkom in ons huis. Ik ben Fatima.", "Bonjour, monsieur Maes. Bienvenue dans notre maison. Je suis Fatima.", "Good afternoon, Mr Maes. Welcome to our home. I'm Fatima."],
+      ["M", "Dag Fatima. Alles is nieuw voor mij.", "Bonjour Fatima. Tout est nouveau pour moi.", "Hello Fatima. Everything is new to me."],
+      ["F", "Dat begrijp ik. Dit is uw kamer. Hier is de bel, naast uw bed.", "Je comprends. Voici votre chambre. Voici la sonnette, à côté de votre lit.", "I understand. This is your room. Here is the call button, next to your bed."],
+      ["M", "En waar is het toilet?", "Et où sont les toilettes ?", "And where is the toilet?"],
+      ["F", "Achter die deur. Om zes uur eten we samen in de eetzaal.", "Derrière cette porte. À six heures, nous mangeons ensemble dans la salle à manger.", "Behind that door. At six o'clock we eat together in the dining room."],
+      ["M", "Dank u. Dat is goed om te weten.", "Merci. C'est bon à savoir.", "Thank you. That's good to know."],
+    ],
+    qs: [
+      { q: L3("Waar is de bel?", "Où est la sonnette ?", "Where is the call button?"), o: ["Naast het bed", "Achter de deur", "In de eetzaal"], line: 2 },
+      { q: L3("Waar is het toilet?", "Où sont les toilettes ?", "Where is the toilet?"), o: ["Achter de deur", "Naast het bed", "In de gang"], line: 4 },
+      { q: L3("Hoe laat is het avondeten?", "À quelle heure est le repas du soir ?", "What time is dinner?"), o: ["Om zes uur", "Om vijf uur", "Om zeven uur"], line: 4 },
+    ] },
+  { lv: 1, title: L3("Aankleden", "S'habiller", "Getting dressed"), sub: L3("Een zorgkundige en een bewoner", "Une aide-soignante et une résidente", "A care assistant and a resident"),
+    sp: { N: { n: "Nadia", p: 1.1 }, J: { n: "Mevrouw Janssens", p: 0.9 } },
+    lines: [
+      ["N", "Goedemorgen, mevrouw Janssens. Zullen we u aankleden?", "Bonjour, madame Janssens. On vous habille ?", "Good morning, Mrs Janssens. Shall we get you dressed?"],
+      ["J", "Ja, graag. Het is koud vandaag.", "Oui, volontiers. Il fait froid aujourd'hui.", "Yes, please. It's cold today."],
+      ["N", "Dan neemt u een warme trui. De blauwe of de rode?", "Alors vous prenez un pull chaud. Le bleu ou le rouge ?", "Then you'll wear a warm jumper. The blue one or the red one?"],
+      ["J", "De rode, alstublieft. En mijn zwarte broek.", "Le rouge, s'il vous plaît. Et mon pantalon noir.", "The red one, please. And my black trousers."],
+      ["N", "Goed. Eerst uw sokken, dan uw schoenen.", "Bien. D'abord vos chaussettes, puis vos chaussures.", "Good. First your socks, then your shoes."],
+      ["J", "Dank u. Nu ben ik klaar voor het ontbijt.", "Merci. Maintenant je suis prête pour le petit-déjeuner.", "Thank you. Now I'm ready for breakfast."],
+    ],
+    qs: [
+      { q: L3("Hoe is het weer?", "Quel temps fait-il ?", "What is the weather like?"), o: ["Koud", "Warm", "Het regent."], line: 1 },
+      { q: L3("Welke trui kiest mevrouw?", "Quel pull madame choisit-elle ?", "Which jumper does the lady choose?"), o: ["De rode", "De blauwe", "De groene"], line: 3 },
+      { q: L3("Wat doet mevrouw eerst aan?", "Que met madame en premier ?", "What does the lady put on first?"), o: ["Haar sokken", "Haar schoenen", "Haar jas"], line: 4 },
+    ] },
+  { lv: 1, title: L3("Bezoek aan het onthaal", "Une visite à l'accueil", "A visit at reception"), sub: L3("Een medewerker en een kleinzoon", "Une employée et un petit-fils", "A staff member and a grandson"),
+    sp: { E: { n: "Medewerker", p: 1.08 }, T: { n: "Tom", p: 0.95 } },
+    lines: [
+      ["T", "Goedemiddag. Ik kom op bezoek bij mijn oma, mevrouw Wouters.", "Bonjour. Je viens rendre visite à ma grand-mère, madame Wouters.", "Good afternoon. I'm here to visit my grandmother, Mrs Wouters."],
+      ["E", "Welkom. Mevrouw Wouters zit in de cafetaria.", "Bienvenue. Madame Wouters est à la cafétéria.", "Welcome. Mrs Wouters is in the cafeteria."],
+      ["T", "Waar is de cafetaria?", "Où est la cafétéria ?", "Where is the cafeteria?"],
+      ["E", "Op de eerste verdieping. U kunt de lift nemen, links van de trap.", "Au premier étage. Vous pouvez prendre l'ascenseur, à gauche de l'escalier.", "On the first floor. You can take the lift, to the left of the stairs."],
+      ["T", "Mag ik bloemen meebrengen naar haar kamer?", "Je peux apporter des fleurs dans sa chambre ?", "May I bring flowers to her room?"],
+      ["E", "Ja, natuurlijk. Ik geef u een vaas.", "Oui, bien sûr. Je vous donne un vase.", "Yes, of course. I'll give you a vase."],
+    ],
+    qs: [
+      { q: L3("Waar is mevrouw Wouters?", "Où est madame Wouters ?", "Where is Mrs Wouters?"), o: ["In de cafetaria", "In haar kamer", "In de tuin"], line: 1 },
+      { q: L3("Waar is de lift?", "Où est l'ascenseur ?", "Where is the lift?"), o: ["Links van de trap", "Rechts van de deur", "Naast het onthaal"], line: 3 },
+      { q: L3("Wat geeft de medewerker aan Tom?", "Que donne l'employée à Tom ?", "What does the staff member give Tom?"), o: ["Een vaas", "Een kop koffie", "Een sleutel"], line: 5 },
+    ] },
+  { lv: 1, title: L3("Het avondeten", "Le repas du soir", "Dinner"), sub: L3("Een zorgkundige en een bewoner", "Un aide-soignant et une résidente", "A care assistant and a resident"),
+    sp: { K: { n: "Kevin", p: 0.95 }, V: { n: "Mevrouw Vermeulen", p: 0.9 } },
+    lines: [
+      ["K", "Smakelijk, mevrouw Vermeulen. Vandaag is er soep en brood met kaas.", "Bon appétit, madame Vermeulen. Aujourd'hui, il y a de la soupe et du pain avec du fromage.", "Enjoy your meal, Mrs Vermeulen. Today there is soup and bread with cheese."],
+      ["V", "Is de soep warm?", "La soupe est chaude ?", "Is the soup hot?"],
+      ["K", "Ja, ze is heel warm. Wacht even, dan kan ze afkoelen.", "Oui, elle est très chaude. Attendez un peu, elle va refroidir.", "Yes, it's very hot. Wait a moment, then it can cool down."],
+      ["V", "Mag ik nog een glas water?", "Je peux avoir encore un verre d'eau ?", "May I have another glass of water?"],
+      ["K", "Natuurlijk. Water drinken is goed voor u.", "Bien sûr. Boire de l'eau, c'est bon pour vous.", "Of course. Drinking water is good for you."],
+      ["V", "U bent vriendelijk. Dank u wel.", "Vous êtes gentil. Merci beaucoup.", "You're kind. Thank you very much."],
+    ],
+    qs: [
+      { q: L3("Wat eet mevrouw?", "Que mange madame ?", "What does the lady eat?"), o: ["Soep en brood met kaas", "Vis met aardappelen", "Pasta met saus"], line: 0 },
+      { q: L3("Waarom moet mevrouw even wachten?", "Pourquoi madame doit-elle attendre un peu ?", "Why must the lady wait a moment?"), o: ["De soep is heel warm.", "Het brood is op.", "De soep is koud."], line: 2 },
+      { q: L3("Wat vraagt mevrouw nog?", "Que demande encore madame ?", "What else does the lady ask for?"), o: ["Een glas water", "Een kop koffie", "Een dessert"], line: 3 },
+    ] },
   { lv: 2, title: L3("De overdracht", "La transmission", "The handover"), sub: L3("Twee collega's bij de wissel van de dienst", "Deux collègues au changement d'équipe", "Two colleagues at the change of shift"),
     sp: { S: { n: "Sara", p: 1.1 }, A: { n: "Ahmed", p: 0.85 } },
     lines: [
@@ -2347,6 +2433,72 @@ const OE_LU = [
       { q: L3("Waarom was meneer gisteren niet buiten?", "Pourquoi monsieur n'est-il pas sorti hier ?", "Why didn't the gentleman go outside yesterday?"), o: ["Het regende.", "Hij was ziek.", "Hij had bezoek."], line: 1 },
       { q: L3("Waarom moet meneer zijn jas aandoen?", "Pourquoi monsieur doit-il mettre son manteau ?", "Why does the gentleman have to put his coat on?"), o: ["Het waait.", "Het sneeuwt.", "Het is donker."], line: 2 },
       { q: L3("Wat neemt meneer mee?", "Que prend monsieur avec lui ?", "What does the gentleman take with him?"), o: ["Zijn bril", "Zijn pet", "Zijn wandelstok"], line: 5 },
+    ] },
+  { lv: 2, title: L3("Ziek melden", "Se déclarer malade", "Calling in sick"), sub: L3("Een zorgkundige belt de hoofdverpleegkundige", "Un aide-soignant appelle l'infirmière en chef", "A care assistant calls the head nurse"),
+    sp: { M: { n: "Mehmet", p: 0.85 }, H: { n: "Hoofdverpleegkundige", p: 1.05 } },
+    lines: [
+      ["H", "Goedemorgen, met de hoofdverpleegkundige.", "Bonjour, ici l'infirmière en chef.", "Good morning, head nurse speaking."],
+      ["M", "Goedemorgen, met Mehmet. Ik ben ziek. Ik heb koorts en ik moet hoesten.", "Bonjour, c'est Mehmet. Je suis malade. J'ai de la fièvre et je tousse.", "Good morning, it's Mehmet. I'm ill. I have a fever and I keep coughing."],
+      ["H", "Dat is jammer. Ga je vandaag naar de dokter?", "C'est dommage. Tu vas chez le médecin aujourd'hui ?", "That's a pity. Are you going to the doctor today?"],
+      ["M", "Ja, om elf uur. Ik breng het doktersbriefje zo snel mogelijk binnen.", "Oui, à onze heures. J'apporte le certificat médical dès que possible.", "Yes, at eleven. I'll hand in the doctor's note as soon as possible."],
+      ["H", "Goed. Ik zoek een collega voor je dienst. Hoe lang blijf je thuis, denk je?", "Bien. Je cherche un collègue pour ton service. Tu restes à la maison combien de temps, à ton avis ?", "Fine. I'll find a colleague for your shift. How long do you think you'll stay home?"],
+      ["M", "Ik denk twee of drie dagen. Ik bel morgen opnieuw.", "Je pense deux ou trois jours. Je rappelle demain.", "I think two or three days. I'll call again tomorrow."],
+      ["H", "Prima. Rust goed uit en beterschap!", "Parfait. Repose-toi bien et bon rétablissement !", "Great. Get plenty of rest and get well soon!"],
+    ],
+    qs: [
+      { q: L3("Wat heeft Mehmet?", "Qu'est-ce qu'a Mehmet ?", "What is wrong with Mehmet?"), o: ["Koorts en hoest", "Pijn in zijn rug", "Hoofdpijn"], line: 1 },
+      { q: L3("Hoe laat gaat Mehmet naar de dokter?", "À quelle heure Mehmet va-t-il chez le médecin ?", "What time is Mehmet going to the doctor?"), o: ["Om elf uur", "Om tien uur", "Om twee uur"], line: 3 },
+      { q: L3("Wat doet de hoofdverpleegkundige?", "Que fait l'infirmière en chef ?", "What does the head nurse do?"), o: ["Ze zoekt een collega voor zijn dienst.", "Ze belt de dokter.", "Ze komt bij hem thuis."], line: 4 },
+      { q: L3("Wanneer belt Mehmet opnieuw?", "Quand Mehmet rappelle-t-il ?", "When will Mehmet call again?"), o: ["Morgen", "Vanavond", "Over een week"], line: 5 },
+    ] },
+  { lv: 2, title: L3("Een nieuwe collega", "Une nouvelle collègue", "A new colleague"), sub: L3("Twee collega's op de eerste werkdag", "Deux collègues le premier jour de travail", "Two colleagues on the first working day"),
+    sp: { J: { n: "Joke", p: 1.05 }, P: { n: "Priya", p: 1.12 } },
+    lines: [
+      ["J", "Hallo, jij bent Priya, toch? Ik ben Joke. Vandaag werk je met mij mee.", "Salut, tu es Priya, non ? Je suis Joke. Aujourd'hui, tu travailles avec moi.", "Hi, you're Priya, right? I'm Joke. Today you're working with me."],
+      ["P", "Ja, dat klopt. Ik ben een beetje zenuwachtig.", "Oui, c'est ça. Je suis un peu nerveuse.", "Yes, that's right. I'm a bit nervous."],
+      ["J", "Dat is normaal. Kom, eerst gaan we naar de kleedkamer. Daar is je kluisje.", "C'est normal. Viens, d'abord on va au vestiaire. Ton casier est là.", "That's normal. Come on, first we go to the changing room. Your locker is there."],
+      ["P", "Waar vind ik mijn werkkledij?", "Où est-ce que je trouve ma tenue de travail ?", "Where do I find my work clothes?"],
+      ["J", "In de kast naast de deur. Neem een broek en een jasje in jouw maat.", "Dans l'armoire à côté de la porte. Prends un pantalon et une veste à ta taille.", "In the cupboard next to the door. Take trousers and a tunic in your size."],
+      ["P", "Oké. En waar drinken we koffie in de pauze?", "D'accord. Et où est-ce qu'on boit le café pendant la pause ?", "Okay. And where do we have coffee during the break?"],
+      ["J", "In de personeelsruimte, om tien uur. Vraag gerust alles wat je niet weet.", "Dans la salle du personnel, à dix heures. N'hésite pas à demander tout ce que tu ne sais pas.", "In the staff room, at ten o'clock. Feel free to ask anything you don't know."],
+    ],
+    qs: [
+      { q: L3("Hoe voelt Priya zich?", "Comment se sent Priya ?", "How does Priya feel?"), o: ["Een beetje zenuwachtig", "Heel moe", "Boos"], line: 1 },
+      { q: L3("Waar is het kluisje?", "Où est le casier ?", "Where is the locker?"), o: ["In de kleedkamer", "In de personeelsruimte", "In de gang"], line: 2 },
+      { q: L3("Waar ligt de werkkledij?", "Où se trouve la tenue de travail ?", "Where are the work clothes?"), o: ["In de kast naast de deur", "In het kluisje", "Op de kamer van Joke"], line: 4 },
+      { q: L3("Wanneer is de pauze?", "Quand est la pause ?", "When is the break?"), o: ["Om tien uur", "Om twaalf uur", "Om negen uur"], line: 6 },
+    ] },
+  { lv: 2, title: L3("Een verjaardag", "Un anniversaire", "A birthday"), sub: L3("Een animator en een bewoner", "Une animatrice et une résidente", "An activity coordinator and a resident"),
+    sp: { A: { n: "Animator", p: 1.08 }, D: { n: "Mevrouw Dubois", p: 0.88 } },
+    lines: [
+      ["A", "Gelukkige verjaardag, mevrouw Dubois! Vandaag wordt u negentig jaar.", "Joyeux anniversaire, madame Dubois ! Aujourd'hui, vous avez quatre-vingt-dix ans.", "Happy birthday, Mrs Dubois! Today you turn ninety."],
+      ["D", "Dank u. Negentig jaar, dat is oud, hè?", "Merci. Quatre-vingt-dix ans, c'est vieux, hein ?", "Thank you. Ninety years, that's old, isn't it?"],
+      ["A", "Het is een mooie leeftijd. Om drie uur is er taart in de cafetaria.", "C'est un bel âge. À trois heures, il y a du gâteau à la cafétéria.", "It's a lovely age. At three o'clock there's cake in the cafeteria."],
+      ["D", "Komt mijn familie ook?", "Ma famille vient aussi ?", "Is my family coming too?"],
+      ["A", "Ja, uw zoon en uw twee kleindochters komen. Ze brengen bloemen mee.", "Oui, votre fils et vos deux petites-filles viennent. Ils apportent des fleurs.", "Yes, your son and your two granddaughters are coming. They're bringing flowers."],
+      ["D", "Wat fijn. Dan doe ik mijn mooie kleed aan.", "Comme c'est bien. Alors je mets ma belle robe.", "How lovely. Then I'll put on my nice dress."],
+      ["A", "Goed idee. Na de taart zingen we samen een liedje.", "Bonne idée. Après le gâteau, nous chantons ensemble une chanson.", "Good idea. After the cake we'll sing a song together."],
+    ],
+    qs: [
+      { q: L3("Hoe oud wordt mevrouw Dubois?", "Quel âge a madame Dubois aujourd'hui ?", "How old is Mrs Dubois turning?"), o: ["Negentig jaar", "Tachtig jaar", "Honderd jaar"], line: 0 },
+      { q: L3("Wanneer is er taart?", "Quand y a-t-il du gâteau ?", "When is there cake?"), o: ["Om drie uur", "Om twee uur", "Om vier uur"], line: 2 },
+      { q: L3("Wie komt er op bezoek?", "Qui vient en visite ?", "Who is coming to visit?"), o: ["Haar zoon en twee kleindochters", "Haar dochter en haar man", "Haar buurvrouw"], line: 4 },
+      { q: L3("Wat doen ze na de taart?", "Que font-ils après le gâteau ?", "What do they do after the cake?"), o: ["Ze zingen een liedje.", "Ze gaan wandelen.", "Ze spelen kaart."], line: 6 },
+    ] },
+  { lv: 2, title: L3("Naar de kapper", "Chez le coiffeur", "To the hairdresser"), sub: L3("Een zorgkundige en een bewoner", "Une aide-soignante et un résident", "A care assistant and a resident"),
+    sp: { L: { n: "Lisa", p: 1.08 }, G: { n: "Meneer Goossens", p: 0.85 } },
+    lines: [
+      ["G", "Mijn haar is te lang. Kan ik naar de kapper?", "Mes cheveux sont trop longs. Je peux aller chez le coiffeur ?", "My hair is too long. Can I go to the hairdresser?"],
+      ["L", "Ja, de kapper komt elke donderdag in het huis.", "Oui, le coiffeur vient chaque jeudi dans la maison.", "Yes, the hairdresser comes to the home every Thursday."],
+      ["G", "Moet ik een afspraak maken?", "Je dois prendre rendez-vous ?", "Do I need to make an appointment?"],
+      ["L", "Ja. Ik schrijf u in voor donderdag om tien uur. Is dat goed?", "Oui. Je vous inscris pour jeudi à dix heures. Ça vous va ?", "Yes. I'll put you down for Thursday at ten. Is that all right?"],
+      ["G", "Liever om elf uur. Om tien uur komt de kinesist.", "Plutôt à onze heures. À dix heures, le kiné vient.", "I'd rather have eleven. The physio comes at ten."],
+      ["L", "Geen probleem, dan wordt het elf uur. Ik breng u naar het kapsalon.", "Pas de problème, alors ce sera onze heures. Je vous accompagne au salon de coiffure.", "No problem, eleven o'clock then. I'll take you to the hair salon."],
+    ],
+    qs: [
+      { q: L3("Wanneer komt de kapper?", "Quand vient le coiffeur ?", "When does the hairdresser come?"), o: ["Elke donderdag", "Elke maandag", "Elke dag"], line: 1 },
+      { q: L3("Waarom wil meneer niet om tien uur?", "Pourquoi monsieur ne veut-il pas à dix heures ?", "Why doesn't the gentleman want ten o'clock?"), o: ["Dan komt de kinesist.", "Dan slaapt hij.", "Dan eet hij."], line: 4 },
+      { q: L3("Hoe laat is de afspraak?", "À quelle heure est le rendez-vous ?", "What time is the appointment?"), o: ["Om elf uur", "Om tien uur", "Om twaalf uur"], line: 5 },
     ] },
   { lv: 3, title: L3("Het brandalarm", "L'alarme incendie", "The fire alarm"), sub: L3("Een oefening met de hoofdverpleegkundige", "Un exercice avec l'infirmière en chef", "A drill with the head nurse"),
     sp: { M: { n: "Hoofdverpleegkundige", p: 1.05 }, A: { n: "Ahmed", p: 0.85 } },
@@ -2398,6 +2550,74 @@ const OE_LU = [
       { q: L3("Hoeveel bewoners zijn ziek?", "Combien de résidents sont malades ?", "How many residents are ill?"), o: ["Drie", "Twee", "Vijf"], line: 0 },
       { q: L3("Wanneer ontsmet je je handen?", "Quand se désinfecte-t-on les mains ?", "When do you disinfect your hands?"), o: ["Voor en na elke zorg", "Alleen 's morgens", "Alleen na het eten"], line: 2 },
       { q: L3("Waar eten de gezonde bewoners deze week?", "Où mangent les résidents en bonne santé cette semaine ?", "Where do the healthy residents eat this week?"), o: ["In hun eigen kamer", "In de eetzaal", "In de cafetaria"], line: 6 },
+    ] },
+  { lv: 3, title: L3("Een bezorgde zoon", "Un fils inquiet", "A worried son"), sub: L3("Een verpleegkundige en de zoon van een bewoner", "Une infirmière et le fils d'une résidente", "A nurse and a resident's son"),
+    sp: { V: { n: "Verpleegkundige", p: 1.06 }, B: { n: "Meneer Bogaerts", p: 0.85 } },
+    lines: [
+      ["B", "Mag ik u even storen? Ik maak me zorgen over mijn moeder.", "Je peux vous déranger un instant ? Je m'inquiète pour ma mère.", "May I bother you for a moment? I'm worried about my mother."],
+      ["V", "Natuurlijk. Gaat u zitten. Wat is er aan de hand?", "Bien sûr. Asseyez-vous. Qu'est-ce qui se passe ?", "Of course. Please sit down. What's the matter?"],
+      ["B", "Ze vergeet de laatste tijd veel. Gisteren wist ze niet meer dat ik op bezoek was geweest.", "Ces derniers temps, elle oublie beaucoup. Hier, elle ne savait plus que j'étais venu la voir.", "She's been forgetting a lot lately. Yesterday she no longer knew I had visited."],
+      ["V", "Dat hebben wij ook gemerkt. Ze vraagt soms twee keer na elkaar hetzelfde.", "Nous l'avons remarqué aussi. Elle pose parfois deux fois de suite la même question.", "We've noticed that too. Sometimes she asks the same thing twice in a row."],
+      ["B", "Moet ze niet naar een dokter?", "Elle ne devrait pas voir un médecin ?", "Shouldn't she see a doctor?"],
+      ["V", "Ik schrijf het in haar dossier en ik bespreek het met de huisarts. Hij komt vrijdag langs.", "Je l'écris dans son dossier et j'en parle au médecin traitant. Il passe vendredi.", "I'll write it in her file and discuss it with the GP. He's coming on Friday."],
+      ["B", "Kunt u mij daarna bellen?", "Vous pouvez m'appeler après ?", "Could you call me afterwards?"],
+      ["V", "Ja, zeker. Ik bel u vrijdagnamiddag. Als u nog vragen hebt, mag u altijd langskomen.", "Oui, bien sûr. Je vous appelle vendredi après-midi. Si vous avez encore des questions, vous pouvez toujours passer.", "Yes, certainly. I'll call you on Friday afternoon. If you have any more questions, you can always drop by."],
+    ],
+    qs: [
+      { q: L3("Waarom maakt meneer zich zorgen?", "Pourquoi monsieur s'inquiète-t-il ?", "Why is the gentleman worried?"), o: ["Zijn moeder vergeet veel.", "Zijn moeder eet niet.", "Zijn moeder is gevallen."], line: 2 },
+      { q: L3("Wat heeft het personeel gemerkt?", "Qu'a remarqué le personnel ?", "What has the staff noticed?"), o: ["Ze vraagt twee keer hetzelfde.", "Ze slaapt de hele dag.", "Ze wil niet meer wandelen."], line: 3 },
+      { q: L3("Wanneer komt de huisarts?", "Quand vient le médecin traitant ?", "When is the GP coming?"), o: ["Vrijdag", "Morgen", "Maandag"], line: 5 },
+      { q: L3("Wat belooft de verpleegkundige?", "Que promet l'infirmière ?", "What does the nurse promise?"), o: ["Ze belt hem vrijdagnamiddag.", "Ze stuurt hem een brief.", "Ze geeft zijn moeder een pil."], line: 7 },
+    ] },
+  { lv: 3, title: L3("Mevrouw heeft geen honger", "Madame n'a pas faim", "The lady isn't hungry"), sub: L3("Twee collega's na het middageten", "Deux collègues après le repas de midi", "Two colleagues after lunch"),
+    sp: { S: { n: "Sara", p: 1.1 }, Y: { n: "Youssef", p: 0.85 } },
+    lines: [
+      ["Y", "Sara, heb je gezien dat mevrouw Hermans haar bord niet heeft leeggegeten?", "Sara, tu as vu que madame Hermans n'a pas fini son assiette ?", "Sara, did you see that Mrs Hermans didn't finish her plate?"],
+      ["S", "Ja. Ze eet al drie dagen heel weinig. Ze zegt dat ze geen honger heeft.", "Oui. Elle mange très peu depuis trois jours. Elle dit qu'elle n'a pas faim.", "Yes. She's been eating very little for three days. She says she isn't hungry."],
+      ["Y", "Misschien heeft ze moeite met kauwen. Ze klaagde gisteren over haar tanden.", "Peut-être qu'elle a du mal à mâcher. Hier, elle se plaignait de ses dents.", "Maybe she has trouble chewing. Yesterday she was complaining about her teeth."],
+      ["S", "Dat kan. Ik vraag aan de keuken of ze vanavond zachte voeding kan krijgen.", "C'est possible. Je demande à la cuisine si elle peut avoir des aliments mous ce soir.", "Could be. I'll ask the kitchen if she can have soft food tonight."],
+      ["Y", "Goed idee. Zullen we ook bijhouden hoeveel ze eet en drinkt?", "Bonne idée. On note aussi combien elle mange et boit ?", "Good idea. Shall we also keep track of how much she eats and drinks?"],
+      ["S", "Ja, dat schrijven we op de lijst. En ik meld het aan de verpleegkundige, zodat de tandarts kan komen kijken.", "Oui, on l'écrit sur la liste. Et je le signale à l'infirmière, pour que le dentiste puisse venir voir.", "Yes, we'll write it on the list. And I'll report it to the nurse, so the dentist can come and have a look."],
+    ],
+    qs: [
+      { q: L3("Hoe lang eet mevrouw al weinig?", "Depuis combien de temps madame mange-t-elle peu ?", "How long has the lady been eating little?"), o: ["Drie dagen", "Een week", "Sinds vanochtend"], line: 1 },
+      { q: L3("Wat denkt Youssef?", "Que pense Youssef ?", "What does Youssef think?"), o: ["Ze heeft moeite met kauwen.", "Ze vindt het eten niet lekker.", "Ze is verdrietig."], line: 2 },
+      { q: L3("Wat vraagt Sara aan de keuken?", "Que demande Sara à la cuisine ?", "What does Sara ask the kitchen?"), o: ["Zachte voeding voor vanavond", "Meer soep", "Een dessert"], line: 3 },
+      { q: L3("Wie kan er komen kijken?", "Qui peut venir voir ?", "Who can come and have a look?"), o: ["De tandarts", "De kapper", "De kinesist"], line: 5 },
+    ] },
+  { lv: 3, title: L3("Heimwee", "Le mal du pays", "Homesick"), sub: L3("Een zorgkundige en een bewoner", "Une aide-soignante et un résident", "A care assistant and a resident"),
+    sp: { A: { n: "Amina", p: 1.08 }, W: { n: "Meneer Willems", p: 0.84 } },
+    lines: [
+      ["A", "Meneer Willems, u kijkt zo verdrietig. Is er iets?", "Monsieur Willems, vous avez l'air si triste. Il y a quelque chose ?", "Mr Willems, you look so sad. Is something wrong?"],
+      ["W", "Ik mis mijn huis. Ik heb er vijftig jaar gewoond, met mijn vrouw.", "Ma maison me manque. J'y ai vécu cinquante ans, avec ma femme.", "I miss my house. I lived there for fifty years, with my wife."],
+      ["A", "Dat begrijp ik goed. Het is niet gemakkelijk om te verhuizen als je ouder bent.", "Je le comprends bien. Ce n'est pas facile de déménager quand on est plus âgé.", "I understand that well. It isn't easy to move when you're older."],
+      ["W", "Hier is alles anders. Ik ken nog bijna niemand.", "Ici, tout est différent. Je ne connais encore presque personne.", "Everything is different here. I hardly know anyone yet."],
+      ["A", "Wilt u mij iets vertellen over uw huis? Had u een tuin?", "Vous voulez me parler de votre maison ? Vous aviez un jardin ?", "Would you like to tell me about your house? Did you have a garden?"],
+      ["W", "Ja, met tomaten en rozen. Ik werkte er elke dag in.", "Oui, avec des tomates et des roses. J'y travaillais tous les jours.", "Yes, with tomatoes and roses. I worked in it every day."],
+      ["A", "Op woensdag is er een tuinclub hier in huis. Zal ik u meenemen? Dan leert u ook andere bewoners kennen.", "Le mercredi, il y a un club de jardinage ici dans la maison. Je vous y emmène ? Comme ça, vous rencontrez aussi d'autres résidents.", "On Wednesdays there's a gardening club here in the home. Shall I take you along? Then you'll get to know other residents too."],
+      ["W", "Dat zou ik fijn vinden. Dank u om even te luisteren.", "Ça me ferait plaisir. Merci d'avoir pris le temps d'écouter.", "I'd like that. Thank you for taking the time to listen."],
+    ],
+    qs: [
+      { q: L3("Wat mist meneer?", "Qu'est-ce qui manque à monsieur ?", "What does the gentleman miss?"), o: ["Zijn huis", "Zijn hond", "Zijn werk"], line: 1 },
+      { q: L3("Hoe lang woonde hij in zijn huis?", "Combien de temps a-t-il vécu dans sa maison ?", "How long did he live in his house?"), o: ["Vijftig jaar", "Vijftien jaar", "Dertig jaar"], line: 1 },
+      { q: L3("Wat stond er in zijn tuin?", "Qu'y avait-il dans son jardin ?", "What grew in his garden?"), o: ["Tomaten en rozen", "Appels en peren", "Aardappelen en bonen"], line: 5 },
+      { q: L3("Wat stelt Amina voor?", "Que propose Amina ?", "What does Amina suggest?"), o: ["De tuinclub op woensdag", "Een wandeling in het park", "Een telefoontje naar zijn familie"], line: 6 },
+    ] },
+  { lv: 3, title: L3("Een klacht over het eten", "Une plainte sur le repas", "A complaint about the food"), sub: L3("Een zorgkundige en een bewoner", "Un aide-soignant et une résidente", "A care assistant and a resident"),
+    sp: { K: { n: "Kevin", p: 0.95 }, C: { n: "Mevrouw Claes", p: 0.9 } },
+    lines: [
+      ["C", "Meneer, mijn eten is koud. En ik had om vis gevraagd, niet om vlees.", "Monsieur, mon repas est froid. Et j'avais demandé du poisson, pas de la viande.", "Excuse me, my food is cold. And I asked for fish, not meat."],
+      ["K", "Excuseer, mevrouw. Dat is niet in orde. Ik kijk het meteen na.", "Excusez-moi, madame. Ce n'est pas normal. Je vérifie tout de suite.", "I'm sorry, madam. That's not right. I'll check it straight away."],
+      ["C", "Dit is al de tweede keer deze week.", "C'est déjà la deuxième fois cette semaine.", "This is already the second time this week."],
+      ["K", "Dat begrijp ik, en dat is vervelend voor u. Op uw kaart staat inderdaad vis. Ik haal een nieuw, warm bord in de keuken.", "Je comprends, et c'est embêtant pour vous. Sur votre fiche, il y a bien du poisson. Je vais chercher une nouvelle assiette chaude à la cuisine.", "I understand, and that's annoying for you. Your card does say fish. I'll get a new, hot plate from the kitchen."],
+      ["C", "Dank u. Maar het mag niet opnieuw gebeuren.", "Merci. Mais ça ne doit pas se reproduire.", "Thank you. But it mustn't happen again."],
+      ["K", "Ik meld het aan de keukenverantwoordelijke, zodat ze het kunnen verbeteren. Als u wilt, kunt u het ook zelf zeggen op de bewonersraad.", "Je le signale au responsable de la cuisine, pour qu'ils puissent s'améliorer. Si vous voulez, vous pouvez aussi le dire vous-même au conseil des résidents.", "I'll report it to the kitchen manager so they can improve. If you like, you can also raise it yourself at the residents' council."],
+    ],
+    qs: [
+      { q: L3("Wat zijn de twee problemen?", "Quels sont les deux problèmes ?", "What are the two problems?"), o: ["Het eten is koud en het is vlees in plaats van vis.", "Het eten is te zout en te laat.", "Er is geen dessert en geen water."], line: 0 },
+      { q: L3("Hoeveel keer gebeurde het deze week?", "Combien de fois est-ce arrivé cette semaine ?", "How many times did it happen this week?"), o: ["Twee keer", "Eén keer", "Drie keer"], line: 2 },
+      { q: L3("Wat doet Kevin eerst?", "Que fait Kevin d'abord ?", "What does Kevin do first?"), o: ["Hij haalt een nieuw, warm bord.", "Hij belt de directeur.", "Hij warmt het bord op in de microgolfoven."], line: 3 },
+      { q: L3("Waar kan mevrouw het zelf zeggen?", "Où madame peut-elle le dire elle-même ?", "Where can the lady raise it herself?"), o: ["Op de bewonersraad", "Aan het onthaal", "Bij de dokter"], line: 5 },
     ] },
 ];
 // In de data staat het juiste antwoord altijd eerst; bij het tonen worden de keuzes geschud.
@@ -2572,11 +2792,24 @@ function openOefen() { oeSec = null; $("oefen").hidden = false; document.body.st
 // Taalkeuze onderaan elke pagina (Oefenen, Over deze app): de uitleg verschijnt dan ook in het Frans of Engels.
 const langBar = () => `<div class="langs oe-langs" role="group" aria-label="Vertaling tonen"><p>${bi(OE_UI.help)}</p><div>${[["nl", "Nederlands"], ["fr", "Français"], ["en", "English"]].map(([k, n]) => `<button data-help="${k}" lang="${k}" aria-pressed="${helpLang === k}">${n}</button>`).join("")}</div></div>`;
 let oeRedo = null, oeSec = null; // oeSec: open onderdeel in Oefenen (null = tegels)
+/* Slim herhalen: een fout beantwoord woord komt terug na 1, dan 3, dan 7 dagen. Per toestel bewaard. */
+const HERH_GAP = [1, 3, 7];
+const herhDay = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+function herhMark(r, ok) {
+  if (!r || !r.id || r.starter) return;
+  const h = prefs.get("herh", {}), today = herhDay(), e = h[r.id];
+  if (!ok) h[r.id] = { due: today + HERH_GAP[0], n: 0 };
+  else if (e && e.due <= today) { const n = e.n + 1; if (n >= HERH_GAP.length) delete h[r.id]; else h[r.id] = { due: today + HERH_GAP[n], n }; }
+  else return;
+  prefs.set("herh", h);
+}
+const herhDue = () => { const h = prefs.get("herh", {}), today = herhDay(); return Object.keys(h).filter((id) => h[id].due <= today).map(oeById).filter((r) => r && oeOk(r)); };
 const OE_SEC = {
   read: L3("Geslaagd", "Réussi", "Passed"), next: L3("Volgende les", "Leçon suivante", "Next lesson"), test: L3("Doe de test", "Faites le test", "Take the test"), testD: L3("Haal 8 op 10 en je bent geslaagd voor deze les.", "Obtenez 8 sur 10 et vous avez réussi cette leçon.", "Score 8 out of 10 to pass this lesson."), known: L3("Ik ken deze les", "Je connais cette leçon", "I know this lesson"), pass: L3("Geslaagd! Goed gedaan.", "Réussi ! Bien joué.", "Passed! Well done."), fail: L3("Nog niet geslaagd. Je hebt 8 op 10 nodig.", "Pas encore réussi. Il vous faut 8 sur 10.", "Not passed yet. You need 8 out of 10."), retry: L3("Oefen opnieuw", "Réessayer", "Try again"), reread: L3("Lees de les opnieuw", "Relire la leçon", "Read the lesson again"), toList: L3("Terug naar de lessen", "Retour aux leçons", "Back to the lessons"), lvC: { 1: "#3FA38C", 2: "var(--prac)", 3: "#7A6BC2" }, les: L3("Les", "Leçon", "Lesson"),
   sub: L3("Kies wat je wil leren", "Choisis ce que tu veux apprendre", "Choose what you want to learn"),
   quiz: { c: "var(--rood)", name: L3("Quiz", "Quiz", "Quiz") },
   mix: { c: "#3FA38C", name: L3("Alles door elkaar", "Tout mélangé", "All mixed") },
+  herh: { c: "#C9506E", name: L3("Herhalen", "Répéter", "Review"), cnt: (k) => L3(`${k} ${k === 1 ? "woord" : "woorden"} om te herhalen`, `${k} mot${k === 1 ? "" : "s"} à revoir`, `${k} word${k === 1 ? "" : "s"} to review`), none: L3("Nu niets te herhalen", "Rien à revoir maintenant", "Nothing to review now") },
   ex: { c: "var(--prac)", name: L3("Oefeningen", "Exercices", "Exercises"), sub: L3("Kies een soort oefening", "Choisis un type d'exercice", "Choose a type of exercise"), cnt: (k) => L3(`${k} soorten`, `${k} types`, `${k} types`) },
   lu: { c: "#E0A23A", name: L3("Luisteren", "Écouter", "Listening"), sub: L3("Kies een gesprek", "Choisis une conversation", "Choose a conversation"), cnt: (k) => L3(`${k} gesprekken`, `${k} conversations`, `${k} conversations`) },
   sw: { c: "#4F86C6", name: L3("Schrijven", "Écrire", "Writing"), sub: L3("Schrijf zelf woorden en zinnen", "Écris toi-même des mots et des phrases", "Write words and sentences yourself") },
@@ -2593,12 +2826,13 @@ function oeHub() {
   const items = oeItems(oePool()).concat(oeDtItems()).filter(oeLvOk), n = (t) => items.filter((i) => i.t === t).length, all = oeLvl === "all";
   const lesIdx = OE_LES.map((l, i) => i).filter((i) => all || OE_LES[i].lv === +oeLvl);
   const luIdx = OE_LU.map((c, i) => i).filter((i) => all || OE_LU[i].lv === +oeLvl);
+  const hDue = herhDue();
   const swPool = oePool(), swN = (k) => swItems(swPool, k).length, swK = Object.keys(SW_T).filter((k) => (all || SW_T[k].lv === +oeLvl) && swN(k));
   $("oe-title").innerHTML = bi(OE_UI.title);
   const hT = oeSec ? OE_SEC[oeSec].name : OE_UI.title, hS = oeSec ? OE_SEC[oeSec].sub : OE_SEC.sub;
   oeSet(`${`<div class="hero oe-hero"><div class="in"><div class="logos">${document.querySelector(".hero .logos").innerHTML}</div><div class="brand"><h1>${esc(hT.nl)}${helpLang !== "nl" && hT[helpLang] && hT[helpLang] !== hT.nl ? ` <span class="oe-htr" lang="${helpLang}">${esc(hT[helpLang])}</span>` : ""}<small>${esc(flat(both(hS.nl, hS[helpLang])))}</small></h1><div class="oe-hbtns">${oeSec ? `<button type="button" class="oe-hclose" id="oe-hback">${esc(OE_UI.back.nl)}</button>` : ""}<button type="button" class="oe-hclose" id="oe-hclose">${esc(OE_UI.close.nl)}</button></div></div></div><svg class="golf" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,120 L0,96 C320,40 760,0 1440,64 L1440,120 Z"/></svg></div>`}${oeSec === "ex" || oeSec === "sw" ? `<label class="f oe-th"><span>${bi(OE_UI.theme)}</span><select id="oe-th"><option value="all">${esc(flat(both(OE_UI.allTh.nl, OE_UI.allTh[helpLang])))}</option>${themes.map((x) => `<option value="${x.id}"${x.id === oeTheme ? " selected" : ""}>${esc(flat(themeName(x.id)))}</option>`).join("")}</select></label>` : ""}
     <div class="oe-lv" role="group" aria-label="${esc(OE_UI.lvl.nl)}"><span>${bi(OE_UI.lvl)}</span><div>${["1", "2", "3", "all"].map((v) => `<button data-lv="${v}" aria-pressed="${oeLvl === v}">${v === "all" ? esc(OE_UI.lvAll.nl) : v}</button>`).join("")}</div>${all ? "" : `<small>${bi(OE_UI.lvD[oeLvl])}</small>`}</div>
-    ${!oeSec ? `<div class="tiles oe-sec">${["gr", "lu", "sw", "ex", "quiz", "mix"].map((k) => { const x = OE_SEC[k], cnt = { quiz: OE_UI.quizD, mix: OE_UI.mixD, ex: OE_SEC.ex.cnt(Object.keys(OE_T).filter(n).length), lu: OE_SEC.lu.cnt(luIdx.length), sw: OE_SEC.ex.cnt(swK.length), gr: OE_SEC.gr.cnt(lesIdx.length) }[k]; const off = k === "mix" ? !items.length : k === "quiz" ? false : !{ ex: Object.keys(OE_T).some(n), lu: luIdx.length, sw: swK.length, gr: lesIdx.length }[k]; return `<button class="tile" data-sec="${k}" style="--c:${x.c}"${off ? " disabled" : ""}><i class="dot"></i><span><b>${esc(x.name.nl)}</b>${helpLang !== "nl" && x.name[helpLang] && x.name[helpLang] !== x.name.nl ? `<em lang="${helpLang}">${esc(x.name[helpLang])}</em>` : ""}<small>${esc(cnt.nl)}</small></span></button>`; }).join("")}</div><div class="oe-thhub">${`<label class="f oe-th"><span>${bi(OE_UI.themeHub)}</span><select id="oe-th"><option value="all">${esc(flat(both(OE_UI.allTh.nl, OE_UI.allTh[helpLang])))}</option>${themes.map((x) => `<option value="${x.id}"${x.id === oeTheme ? " selected" : ""}>${esc(flat(themeName(x.id)))}</option>`).join("")}</select></label>`}</div>` : ""}
+    ${!oeSec ? `<div class="tiles oe-sec">${(hDue.length ? ["herh", "gr", "lu", "sw", "ex", "quiz", "mix"] : ["gr", "lu", "sw", "ex", "quiz", "mix", "herh"]).map((k) => { const x = OE_SEC[k], cnt = { herh: hDue.length ? OE_SEC.herh.cnt(hDue.length) : OE_SEC.herh.none, quiz: OE_UI.quizD, mix: OE_UI.mixD, ex: OE_SEC.ex.cnt(Object.keys(OE_T).filter(n).length), lu: OE_SEC.lu.cnt(luIdx.length), sw: OE_SEC.ex.cnt(swK.length), gr: OE_SEC.gr.cnt(lesIdx.length) }[k]; const off = k === "herh" ? !hDue.length : k === "mix" ? !items.length : k === "quiz" ? false : !{ ex: Object.keys(OE_T).some(n), lu: luIdx.length, sw: swK.length, gr: lesIdx.length }[k]; return `<button class="tile" data-sec="${k}" style="--c:${x.c}"${off ? " disabled" : ""}><i class="dot"></i><span><b>${esc(x.name.nl)}</b>${helpLang !== "nl" && x.name[helpLang] && x.name[helpLang] !== x.name.nl ? `<em lang="${helpLang}">${esc(x.name[helpLang])}</em>` : ""}<small>${esc(cnt.nl)}</small></span></button>`; }).join("")}</div><div class="oe-thhub">${`<label class="f oe-th"><span>${bi(OE_UI.themeHub)}</span><select id="oe-th"><option value="all">${esc(flat(both(OE_UI.allTh.nl, OE_UI.allTh[helpLang])))}</option>${themes.map((x) => `<option value="${x.id}"${x.id === oeTheme ? " selected" : ""}>${esc(flat(themeName(x.id)))}</option>`).join("")}</select></label>`}</div>` : ""}
     ${oeSec === "ex" ? `<div class="oe-tiles">
       ${Object.keys(OE_T).filter((k) => all || n(k)).map((k) => `<button class="oe-tile" data-t="${k}"${n(k) ? "" : " disabled"}><b>${bi(OE_T[k].name)}</b><small>${n(k) ? bi(OE_T[k].d) : bi(OE_UI.none)}</small></button>`).join("")}
     </div>` : ""}
@@ -2614,7 +2848,7 @@ function oeHub() {
   if ($("oe-hclose")) $("oe-hclose").onclick = () => $("oe-close").click();
   if ($("oe-th")) $("oe-th").onchange = (e) => { oeTheme = e.target.value; prefs.set("oeTheme", oeTheme); oeHub(); };
   $("oe-body").querySelectorAll("[data-lv]").forEach((b) => (b.onclick = () => { oeLvl = b.dataset.lv; prefs.set("oeLvl", oeLvl); oeHub(); }));
-  $("oe-body").querySelectorAll("[data-sec]").forEach((b) => (b.onclick = () => { const k = b.dataset.sec; if (k === "quiz") openQuiz(); else if (k === "mix") oeStart("mix", null, null, null, true); else { oeSec = k; oeHub(); } }));
+  $("oe-body").querySelectorAll("[data-sec]").forEach((b) => (b.onclick = () => { const k = b.dataset.sec; if (k === "quiz") openQuiz(); else if (k === "herh") oeStart("mix", herhDue()); else if (k === "mix") oeStart("mix", null, null, null, true); else { oeSec = k; oeHub(); } }));
   $("oe-body").querySelectorAll(".oe-tile[data-t]").forEach((b) => (b.onclick = () => oeStart(b.dataset.t, null, null, null, true)));
   $("oe-body").querySelectorAll("[data-sw]").forEach((b) => (b.onclick = () => swStart(b.dataset.sw)));
   $("oe-body").querySelectorAll("[data-l]").forEach((b) => (b.onclick = () => oeLesson(+b.dataset.l)));
@@ -2632,7 +2866,13 @@ function oeStart(type, words, back, tag, lvf, les) {
   if (type !== "mix") items = items.filter((i) => i.t === type);
   if (tag) items = items.filter((i) => i.tt === tag);
   else if (lvf) items = items.filter(oeLvOk);
-  items = shuffle(items).slice(0, 10);
+  items = shuffle(items);
+  if (type === "mix" && !words && !tag) {
+    const dw = new Set(herhDue().map((r) => r.id)), seen = new Set(), pick = [];
+    items.forEach((i) => { if (pick.length < 3 && i.r && dw.has(i.r.id) && !seen.has(i.r.id)) { seen.add(i.r.id); pick.push(i); } });
+    if (pick.length) items = shuffle(pick.concat(items.filter((i) => !pick.includes(i)).slice(0, 10 - pick.length)));
+  }
+  items = items.slice(0, 10);
   if (!items.length) { toast(flat(both(OE_UI.none.nl, OE_UI.none[helpLang]))); return; }
   oeRun = { items, i: 0, score: 0, type, words, back: back || oeHub, tag, lvf, les };
   oeShow();
@@ -2721,6 +2961,7 @@ function oeShow() {
 }
 function oeAnswer(ok, full) {
   const run = oeRun, it = run.items[run.i]; run.done = true; run.lastOk = ok; if (ok) run.score++;
+  if (!it.hm) { it.hm = 1; herhMark(it.r, ok); }
   const last = run.i === run.items.length - 1;
   const fb = document.createElement("div"); fb.className = "oe-fb " + (ok ? "ok" : "bad");
   fb.innerHTML = `<p>${bi(ok ? OE_UI.good : OE_UI.almost)}<span class="oe-say">${esc(full)}</span></p><button class="oe-listen" aria-label="${esc(t("listen"))}">${OE_SPK}</button>`;

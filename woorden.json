@@ -25579,6 +25579,9 @@
       "sentenceEn": "I whisper something in your ear.",
       "group": "Contact met mensen",
       "soort": "handeling",
+      "cultuur": "In veel culturen is fluisteren waar anderen bij zijn onbeleefd: het lijkt alsof je geheimen hebt of over hen praat. Fluister alleen als het echt nodig is.",
+      "cultuurFr": "Dans beaucoup de cultures, chuchoter devant d'autres personnes est impoli : on dirait que tu as des secrets ou que tu parles d'elles. Ne chuchote que si c'est vraiment nécessaire.",
+      "cultuurEn": "In many cultures, whispering when others are around is rude: it looks as if you have secrets or are talking about them. Only whisper when it is really necessary.",
       "order": 7,
       "id": "wcontact-fluisteren",
       "createdAt": 1796760000006,
@@ -25615,6 +25618,9 @@
       "sentenceEn": "The new carer shakes hands with the lady.",
       "group": "Contact met mensen",
       "soort": "handeling",
+      "cultuur": "Sommige mensen geven geen hand aan iemand van het andere geslacht, bijvoorbeeld om hun geloof. Dat is niet onbeleefd bedoeld. Een knik of een hand op het hart is dan een mooie groet. In Japan buigt men eerder.",
+      "cultuurFr": "Certaines personnes ne serrent pas la main d'une personne de l'autre sexe, par exemple pour des raisons religieuses. Ce n'est pas impoli. Un signe de tête ou la main sur le cœur est alors une belle salutation. Au Japon, on s'incline plutôt.",
+      "cultuurEn": "Some people do not shake hands with someone of the opposite sex, for example because of their religion. It is not meant to be rude. A nod or a hand on the heart is then a nice greeting. In Japan, people tend to bow.",
       "order": 1,
       "id": "wcontact-handgeven",
       "createdAt": 1796760000000,
@@ -25651,6 +25657,9 @@
       "sentenceEn": "The lady nods yes.",
       "group": "Contact met mensen",
       "soort": "handeling",
+      "cultuur": "In Bulgarije en Albanië betekent knikken vaak \"nee\" en het hoofd schudden \"ja\". In India betekent het hoofd zacht heen en weer wiegen vaak \"ja\" of \"oké\".",
+      "cultuurFr": "En Bulgarie et en Albanie, hocher la tête veut souvent dire « non », et secouer la tête veut dire « oui ». En Inde, balancer doucement la tête de gauche à droite veut souvent dire « oui » ou « d'accord ».",
+      "cultuurEn": "In Bulgaria and Albania, nodding often means \"no\" and shaking your head means \"yes\". In India, gently tilting your head from side to side often means \"yes\" or \"okay\".",
       "order": 3,
       "id": "wcontact-knikken",
       "createdAt": 1796760000002,
@@ -25669,6 +25678,9 @@
       "sentenceEn": "The lady hugs her granddaughter.",
       "group": "Contact met mensen",
       "soort": "handeling",
+      "cultuur": "In sommige culturen knuffelt men veel, ook vrienden en kennissen. In andere culturen, zoals in Japan, raakt men elkaar weinig aan. Ook tussen man en vrouw is aanraken niet overal gewoon. Vraag bij twijfel of het mag.",
+      "cultuurFr": "Dans certaines cultures, on fait souvent des câlins, même aux amis et aux connaissances. Dans d'autres, comme au Japon, on se touche peu. Entre un homme et une femme, le contact n'est pas partout habituel non plus. En cas de doute, demande si c'est d'accord.",
+      "cultuurEn": "In some cultures people hug a lot, even friends and acquaintances. In others, such as Japan, people touch each other very little. Touching between a man and a woman is not normal everywhere either. If in doubt, ask if it is okay.",
       "order": 5,
       "id": "wcontact-knuffelen",
       "createdAt": 1796760000004,
@@ -25687,6 +25699,9 @@
       "sentenceEn": "The lady gives her husband a kiss.",
       "group": "Contact met mensen",
       "soort": "handeling",
+      "cultuur": "In België geeft men vaak één kus op de wang, in Nederland drie en in Frankrijk twee tot vier. In veel culturen kussen mannen en vrouwen elkaar niet in het openbaar.",
+      "cultuurFr": "En Belgique, on fait souvent une bise sur la joue, aux Pays-Bas trois, et en France deux à quatre. Dans beaucoup de cultures, les hommes et les femmes ne s'embrassent pas en public.",
+      "cultuurEn": "In Belgium people often give one kiss on the cheek, in the Netherlands three, and in France two to four. In many cultures, men and women do not kiss each other in public.",
       "order": 6,
       "id": "wcontact-kus",
       "createdAt": 1796760000005,
@@ -25705,6 +25720,9 @@
       "sentenceEn": "The gentleman calls his friend in the garden.",
       "group": "Contact met mensen",
       "soort": "handeling",
+      "cultuur": "In sommige culturen is luid praten en roepen gewoon en vriendelijk. In andere, zoals in Japan of in Scandinavië, vindt men het al snel onbeleefd. In het woonzorgcentrum praat je best rustig.",
+      "cultuurFr": "Dans certaines cultures, parler fort et crier est normal et amical. Dans d'autres, comme au Japon ou en Scandinavie, on trouve vite cela impoli. Au centre de soins, il vaut mieux parler calmement.",
+      "cultuurEn": "In some cultures, talking loudly and calling out is normal and friendly. In others, such as Japan or Scandinavia, people quickly find it rude. In the care home, it is best to speak calmly.",
       "order": 8,
       "id": "wcontact-roepen",
       "createdAt": 1796760000007,
@@ -25741,6 +25759,9 @@
       "sentenceEn": "The gentleman points to the lift.",
       "group": "Contact met mensen",
       "soort": "handeling",
+      "cultuur": "In veel landen in Azië, Afrika en het Midden-Oosten is het onbeleefd om met je vinger naar een persoon te wijzen. Wijs daar liever met je open hand.",
+      "cultuurFr": "Dans beaucoup de pays d'Asie, d'Afrique et du Moyen-Orient, il est impoli de montrer une personne du doigt. Là-bas, on montre plutôt avec la main ouverte.",
+      "cultuurEn": "In many countries in Asia, Africa and the Middle East, it is rude to point at a person with your finger. There, people point with an open hand instead.",
       "order": 4,
       "id": "wcontact-wijzen",
       "createdAt": 1796760000003,
@@ -25759,6 +25780,9 @@
       "sentenceEn": "The gentleman waves to his family.",
       "group": "Contact met mensen",
       "soort": "handeling",
+      "cultuur": "In veel landen in Azië en Afrika betekent wuiven met de handpalm naar beneden \"kom hier\". In Griekenland kan een open hand met gespreide vingers recht naar iemand toe een belediging zijn.",
+      "cultuurFr": "Dans beaucoup de pays d'Asie et d'Afrique, faire signe avec la paume vers le bas veut dire « viens ici ». En Grèce, une main ouverte, doigts écartés, tendue vers quelqu'un peut être une insulte.",
+      "cultuurEn": "In many countries in Asia and Africa, waving with your palm facing down means \"come here\". In Greece, an open hand with spread fingers pushed towards someone can be an insult.",
       "order": 2,
       "id": "wcontact-zwaaien",
       "createdAt": 1796760000001,
@@ -27429,6 +27453,11 @@
       "uitleg": "Een christelijk feest voor alle heiligen. Veel mensen gaan naar het kerkhof en zetten bloemen op het graf van hun familie. Vaak zijn dat chrysanten.",
       "uitlegFr": "Une fête chrétienne pour tous les saints. Beaucoup de gens vont au cimetière et mettent des fleurs sur la tombe de leur famille. Ce sont souvent des chrysanthèmes.",
       "uitlegEn": "A Christian feast for all the saints. Many people go to the cemetery and put flowers on the grave of their family. These are often chrysanthemums.",
+      "datums": [
+        "2026-11-01",
+        "2027-11-01",
+        "2028-11-01"
+      ],
       "order": 24,
       "id": "wfeest-allerheiligen",
       "createdAt": 1796660000023,
@@ -27452,6 +27481,11 @@
       "uitleg": "We denken aan de mensen die gestorven zijn. We steken een kaarsje aan of bidden voor hen.",
       "uitlegFr": "Nous pensons aux personnes décédées. Nous allumons une bougie ou nous prions pour elles.",
       "uitlegEn": "We remember the people who have died. We light a candle or pray for them.",
+      "datums": [
+        "2026-11-02",
+        "2027-11-02",
+        "2028-11-02"
+      ],
       "order": 25,
       "id": "wfeest-allerzielen",
       "createdAt": 1796660000024,
@@ -27475,6 +27509,11 @@
       "uitleg": "Een vrije dag voor alle werkende mensen. Vakbonden houden stoeten en toespraken.",
       "uitlegFr": "Un jour de congé pour tous les travailleurs. Les syndicats organisent des défilés et des discours.",
       "uitlegEn": "A day off for all working people. Trade unions hold marches and speeches.",
+      "datums": [
+        "2026-05-01",
+        "2027-05-01",
+        "2028-05-01"
+      ],
       "order": 9,
       "id": "wfeest-arbeid",
       "createdAt": 1796660000008,
@@ -27498,6 +27537,9 @@
       "uitleg": "Het feest van broers en zussen. Een zus zet een gekleurde stip (tika) op het voorhoofd van haar broer en geeft hem een bloemenslinger. Ze wenst hem een lang en gelukkig leven. De broer geeft haar een geschenk. In Nepal is het de laatste dag van het feest Tihar. In India heet het Bhai Dooj.",
       "uitlegFr": "La fête des frères et sœurs. Une sœur met un point coloré (tika) sur le front de son frère et lui offre une guirlande de fleurs. Elle lui souhaite une vie longue et heureuse. Le frère lui offre un cadeau. Au Népal, c'est le dernier jour de la fête de Tihar. En Inde, on l'appelle Bhai Dooj.",
       "uitlegEn": "The festival of brothers and sisters. A sister puts a coloured dot (tika) on her brother's forehead and gives him a flower garland. She wishes him a long and happy life. The brother gives her a present. In Nepal it is the last day of the Tihar festival. In India it is called Bhai Dooj.",
+      "datums": [
+        "2027-10-31"
+      ],
       "order": 23,
       "id": "wfeest-bhaitika",
       "createdAt": 1796660000022,
@@ -27521,6 +27563,11 @@
       "uitleg": "Een vrolijk feest met verkleden, muziek en stoeten op straat. Daarna begint voor christenen de vasten.",
       "uitlegFr": "Une fête joyeuse avec des déguisements, de la musique et des défilés dans la rue. Ensuite, le carême commence pour les chrétiens.",
       "uitlegEn": "A cheerful party with dressing up, music and parades in the street. After that, Lent begins for Christians.",
+      "datums": [
+        "2026-02-17",
+        "2027-02-09",
+        "2028-02-29"
+      ],
       "order": 4,
       "id": "wfeest-carnaval",
       "createdAt": 1796660000003,
@@ -27544,6 +27591,10 @@
       "uitleg": "Het Joodse lichtjesfeest. Acht avonden lang steken Joden een kaarsje meer aan op de chanoekia, een kandelaar met negen armen. Ze eten lekkere dingen gebakken in olie, zoals donuts en aardappelkoekjes.",
       "uitlegFr": "La fête juive des lumières. Pendant huit soirs, les juifs allument une bougie de plus sur la hanoukkia, un chandelier à neuf branches. Ils mangent de bonnes choses frites dans l'huile, comme des beignets et des galettes de pommes de terre.",
       "uitlegEn": "The Jewish festival of lights. For eight evenings Jews light one more candle on the hanukkiah, a candlestick with nine branches. They eat tasty food fried in oil, like doughnuts and potato pancakes.",
+      "datums": [
+        "2026-12-05/2026-12-12",
+        "2027-12-25/2028-01-01"
+      ],
       "order": 27.5,
       "id": "wfeest-chanoeka",
       "createdAt": 1796665000005,
@@ -27567,6 +27618,10 @@
       "uitleg": "Het nieuwe jaar volgens de maankalender. Het wordt gevierd in China, Vietnam, Korea en door veel Aziaten in de wereld. Families eten samen, hangen rode lampionnen op en kinderen krijgen geld in een rode envelop. Rood brengt geluk.",
       "uitlegFr": "La nouvelle année selon le calendrier lunaire. On la fête en Chine, au Vietnam, en Corée et dans beaucoup de familles asiatiques dans le monde. Les familles mangent ensemble, accrochent des lanternes rouges et les enfants reçoivent de l'argent dans une enveloppe rouge. Le rouge porte bonheur.",
       "uitlegEn": "The new year according to the lunar calendar. It is celebrated in China, Vietnam, Korea and by many Asian families around the world. Families eat together, hang red lanterns and children get money in a red envelope. Red brings good luck.",
+      "datums": [
+        "2027-02-06",
+        "2028-01-26"
+      ],
       "order": 2.6,
       "id": "wfeest-chineesnieuwjaar",
       "createdAt": 1796666000001,
@@ -27590,6 +27645,11 @@
       "uitleg": "Een Mexicaans feest, in het Spaans Día de los Muertos. Families denken aan wie gestorven is, maar het is geen droevige dag. Ze maken thuis een altaar met foto's, kaarsen, oranje bloemen, zoet brood en suikeren schedels.",
       "uitlegFr": "Une fête mexicaine, en espagnol Día de los Muertos. Les familles pensent à leurs défunts, mais ce n'est pas un jour triste. À la maison, elles font un autel avec des photos, des bougies, des fleurs orange, du pain sucré et des crânes en sucre.",
       "uitlegEn": "A Mexican festival, in Spanish Día de los Muertos. Families remember those who have died, but it is not a sad day. At home they make an altar with photos, candles, orange flowers, sweet bread and sugar skulls.",
+      "datums": [
+        "2026-11-01/2026-11-02",
+        "2027-11-01/2027-11-02",
+        "2028-11-01/2028-11-02"
+      ],
       "order": 26.5,
       "id": "wfeest-dagvandedoden",
       "createdAt": 1796720000002,
@@ -27613,6 +27673,9 @@
       "uitleg": "Het feest van het licht. Het licht wint van het donker, het goede wint van het kwade. Hindoes steken olielampjes aan, bidden en eten samen lekkere dingen.",
       "uitlegFr": "La fête des lumières. La lumière l'emporte sur l'obscurité, le bien l'emporte sur le mal. Les hindous allument des lampes à huile, prient et mangent ensemble de bonnes choses.",
       "uitlegEn": "The festival of light. Light wins over darkness, good wins over evil. Hindus light oil lamps, pray and eat tasty food together.",
+      "datums": [
+        "2027-10-29"
+      ],
       "order": 22,
       "id": "wfeest-diwali",
       "createdAt": 1796660000021,
@@ -27636,6 +27699,11 @@
       "uitleg": "Een christelijk feest. Drie koningen brachten geschenken aan het kindje Jezus. We eten een taart met een boon in. Wie de boon vindt, is koning of koningin en krijgt een kroon.",
       "uitlegFr": "Une fête chrétienne. Trois rois ont apporté des cadeaux à l'enfant Jésus. Nous mangeons une galette avec une fève. Celui qui trouve la fève est le roi ou la reine et reçoit une couronne.",
       "uitlegEn": "A Christian feast. Three kings brought gifts to the baby Jesus. We eat a cake with a bean inside. Whoever finds the bean is king or queen and gets a crown.",
+      "datums": [
+        "2026-01-06",
+        "2027-01-06",
+        "2028-01-06"
+      ],
       "order": 2,
       "id": "wfeest-driekoningen",
       "createdAt": 1796660000001,
@@ -27659,6 +27727,9 @@
       "uitleg": "Het goede wint van het kwade. Hindoes vieren dat de god Rama de kwade koning Ravana versloeg.",
       "uitlegFr": "Le bien l'emporte sur le mal. Les hindous fêtent la victoire du dieu Rama sur le méchant roi Ravana.",
       "uitlegEn": "Good wins over evil. Hindus celebrate that the god Rama defeated the evil king Ravana.",
+      "datums": [
+        "2027-10-09"
+      ],
       "order": 21,
       "id": "wfeest-dussehra",
       "createdAt": 1796660000020,
@@ -27682,6 +27753,9 @@
       "uitleg": "Het feest van Ganesh, de god met het olifantenhoofd. Hij helpt bij een nieuw begin en neemt moeilijkheden weg. Mensen bidden, zingen en brengen bloemen en snoep.",
       "uitlegFr": "La fête de Ganesh, le dieu à tête d'éléphant. Il aide à prendre un nouveau départ et enlève les obstacles. Les gens prient, chantent et apportent des fleurs et des bonbons.",
       "uitlegEn": "The festival of Ganesh, the god with the elephant head. He helps with a new start and removes difficulties. People pray, sing and bring flowers and sweets.",
+      "datums": [
+        "2027-09-04"
+      ],
       "order": 18,
       "id": "wfeest-ganesh",
       "createdAt": 1796660000017,
@@ -27705,6 +27779,11 @@
       "uitleg": "Een dag voor opa en oma. Kleinkinderen komen op bezoek of geven een kaartje of bloemen.",
       "uitlegFr": "Une journée pour papi et mamie. Les petits-enfants leur rendent visite ou leur offrent une carte ou des fleurs.",
       "uitlegEn": "A day for grandpa and grandma. Grandchildren come to visit or give a card or flowers.",
+      "datums": [
+        "2026-09-13",
+        "2027-09-12",
+        "2028-09-10"
+      ],
       "order": 19,
       "id": "wfeest-grootouderdag",
       "createdAt": 1796660000018,
@@ -27728,6 +27807,11 @@
       "uitleg": "Een feest dat uit Ierland en Amerika komt. Kinderen verkleden zich als heks, spook of monster en gaan langs de deuren om snoep te vragen. Mensen zetten een uitgeholde pompoen met een kaarsje erin voor het raam.",
       "uitlegFr": "Une fête qui vient d'Irlande et d'Amérique. Les enfants se déguisent en sorcière, en fantôme ou en monstre et passent de porte en porte pour demander des bonbons. Les gens mettent une citrouille creusée avec une bougie à la fenêtre.",
       "uitlegEn": "A festival that comes from Ireland and America. Children dress up as a witch, ghost or monster and go from door to door to ask for sweets. People put a hollowed-out pumpkin with a candle inside in the window.",
+      "datums": [
+        "2026-10-31",
+        "2027-10-31",
+        "2028-10-31"
+      ],
       "order": 24.5,
       "id": "wfeest-halloween",
       "createdAt": 1796720000001,
@@ -27751,6 +27835,11 @@
       "uitleg": "Een christelijk feest: Jezus gaat naar de hemel. Het is een vrije dag.",
       "uitlegFr": "Une fête chrétienne : Jésus monte au ciel. C'est un jour férié.",
       "uitlegEn": "A Christian feast: Jesus goes up to heaven. It is a public holiday.",
+      "datums": [
+        "2026-05-14",
+        "2027-05-06",
+        "2028-05-25"
+      ],
       "order": 10,
       "id": "wfeest-hemelvaart",
       "createdAt": 1796660000009,
@@ -27774,6 +27863,9 @@
       "uitleg": "Het feest van de lente en de kleuren. Mensen gooien gekleurd poeder naar elkaar. Er is muziek, dans en lekker eten.",
       "uitlegFr": "La fête du printemps et des couleurs. Les gens se lancent de la poudre colorée. Il y a de la musique, de la danse et de bons plats.",
       "uitlegEn": "The festival of spring and colours. People throw coloured powder at each other. There is music, dancing and good food.",
+      "datums": [
+        "2027-03-22"
+      ],
       "order": 6,
       "id": "wfeest-holi",
       "createdAt": 1796660000005,
@@ -27797,6 +27889,9 @@
       "uitleg": "De verjaardag van de god Krishna. Mensen zingen, dansen en vasten tot middernacht. Dan wordt Krishna geboren en eten ze samen.",
       "uitlegFr": "L'anniversaire du dieu Krishna. Les gens chantent, dansent et jeûnent jusqu'à minuit. Alors Krishna naît et ils mangent ensemble.",
       "uitlegEn": "The birthday of the god Krishna. People sing, dance and fast until midnight. Then Krishna is born and they eat together.",
+      "datums": [
+        "2027-08-25"
+      ],
       "order": 17,
       "id": "wfeest-janmashtami",
       "createdAt": 1796660000016,
@@ -27820,6 +27915,10 @@
       "uitleg": "De Grote Verzoendag, de belangrijkste dag voor Joden. Ze vasten een hele dag, bidden in de synagoge en vragen vergeving.",
       "uitlegFr": "Le Grand Pardon, le jour le plus important pour les juifs. Ils jeûnent toute une journée, prient à la synagogue et demandent pardon.",
       "uitlegEn": "The Day of Atonement, the most important day for Jews. They fast for a whole day, pray in the synagogue and ask for forgiveness.",
+      "datums": [
+        "2026-09-21",
+        "2027-10-11"
+      ],
       "order": 19.5,
       "id": "wfeest-jomkipoer",
       "createdAt": 1796665000003,
@@ -27843,6 +27942,11 @@
       "uitleg": "Een christelijk feest: de geboorte van Jezus. We zetten een kerstboom en eten samen een feestmaal met de familie. Ook 26 december is een vrije dag.",
       "uitlegFr": "Une fête chrétienne : la naissance de Jésus. Nous installons un sapin de Noël et partageons un repas de fête en famille. Le 26 décembre est aussi un jour férié.",
       "uitlegEn": "A Christian feast: the birth of Jesus. We put up a Christmas tree and eat a festive meal with the family. 26 December is also a public holiday.",
+      "datums": [
+        "2026-12-25",
+        "2027-12-25",
+        "2028-12-25"
+      ],
       "order": 28,
       "id": "wfeest-kerstmis",
       "createdAt": 1796660000027,
@@ -27866,6 +27970,11 @@
       "uitleg": "Een herdenking, geen feest. Kwibuka betekent 'herinneren' in het Kinyarwanda. Rwandezen in Rwanda en in de hele wereld herdenken de genocide tegen de Tutsi in 1994. In honderd dagen werden bijna een miljoen mensen vermoord. Mensen steken een kaars aan en zijn samen stil.",
       "uitlegFr": "Une commémoration, pas une fête. Kwibuka signifie « se souvenir » en kinyarwanda. Les Rwandais, au Rwanda et dans le monde entier, commémorent le génocide contre les Tutsi en 1994. En cent jours, près d'un million de personnes ont été tuées. Les gens allument une bougie et font silence ensemble.",
       "uitlegEn": "A day of remembrance, not a celebration. Kwibuka means 'to remember' in Kinyarwanda. Rwandans in Rwanda and around the world remember the genocide against the Tutsi in 1994. In one hundred days almost a million people were killed. People light a candle and are silent together.",
+      "datums": [
+        "2026-04-07",
+        "2027-04-07",
+        "2028-04-07"
+      ],
       "order": 8.7,
       "id": "wfeest-kwibuka",
       "createdAt": 1796668000000,
@@ -27889,6 +27998,9 @@
       "uitleg": "Een belangrijke nacht voor de god Shiva. Hindoes vasten, bidden en blijven de hele nacht wakker in de tempel.",
       "uitlegFr": "Une nuit importante pour le dieu Shiva. Les hindous jeûnent, prient et restent éveillés toute la nuit au temple.",
       "uitlegEn": "An important night for the god Shiva. Hindus fast, pray and stay awake all night in the temple.",
+      "datums": [
+        "2027-03-06"
+      ],
       "order": 5,
       "id": "wfeest-mahashivaratri",
       "createdAt": 1796660000004,
@@ -27912,6 +28024,11 @@
       "uitleg": "Het feest van de langste dag van het jaar, vooral in Zweden en de andere Noordse landen. Mensen maken kransen van bloemen voor in hun haar. Ze dansen rond een hoge paal vol bloemen en eten samen buiten.",
       "uitlegFr": "La fête du jour le plus long de l'année, surtout en Suède et dans les autres pays nordiques. Les gens font des couronnes de fleurs pour leurs cheveux. Ils dansent autour d'un grand mât fleuri et mangent ensemble dehors.",
       "uitlegEn": "The festival of the longest day of the year, especially in Sweden and the other Nordic countries. People make flower crowns for their hair. They dance around a tall pole full of flowers and eat together outside.",
+      "datums": [
+        "2026-06-21",
+        "2027-06-21",
+        "2028-06-21"
+      ],
       "order": 14.5,
       "id": "wfeest-midzomer",
       "createdAt": 1796720000000,
@@ -27935,6 +28052,11 @@
       "uitleg": "We bedanken onze moeder. Kinderen geven bloemen, een kaartje of een klein geschenk.",
       "uitlegFr": "Nous remercions notre mère. Les enfants offrent des fleurs, une carte ou un petit cadeau.",
       "uitlegEn": "We thank our mother. Children give flowers, a card or a small present.",
+      "datums": [
+        "2026-05-10",
+        "2027-05-09",
+        "2028-05-14"
+      ],
       "order": 11,
       "id": "wfeest-moederdag",
       "createdAt": 1796660000010,
@@ -27958,6 +28080,11 @@
       "uitleg": "Het feest van België. In 1831 werd Leopold I de eerste koning van België. In Brussel is er een defilé, en 's avonds vuurwerk.",
       "uitlegFr": "La fête de la Belgique. En 1831, Léopold Ier est devenu le premier roi des Belges. À Bruxelles, il y a un défilé et, le soir, un feu d'artifice.",
       "uitlegEn": "The national holiday of Belgium. In 1831 Leopold I became the first king of Belgium. In Brussels there is a parade, and fireworks in the evening.",
+      "datums": [
+        "2026-07-21",
+        "2027-07-21",
+        "2028-07-21"
+      ],
       "order": 15,
       "id": "wfeest-nationalefeestdag",
       "createdAt": 1796660000014,
@@ -27981,6 +28108,9 @@
       "uitleg": "Negen nachten feest voor de godin Durga. Mensen bidden en dansen samen in een grote kring, met kleine stokjes.",
       "uitlegFr": "Neuf nuits de fête pour la déesse Durga. Les gens prient et dansent ensemble en grand cercle, avec de petits bâtons.",
       "uitlegEn": "Nine nights of celebration for the goddess Durga. People pray and dance together in a big circle, with small sticks.",
+      "datums": [
+        "2027-09-30/2027-10-08"
+      ],
       "order": 20,
       "id": "wfeest-navratri",
       "createdAt": 1796660000019,
@@ -28004,6 +28134,11 @@
       "uitleg": "Het nieuwe jaar begint. We wensen elkaar een gelukkig nieuwjaar. Vaak geven we elkaar drie kussen.",
       "uitlegFr": "La nouvelle année commence. Nous nous souhaitons une bonne année. Souvent, nous nous faisons trois bises.",
       "uitlegEn": "The new year begins. We wish each other a happy New Year. Often we give each other three kisses.",
+      "datums": [
+        "2026-01-01",
+        "2027-01-01",
+        "2028-01-01"
+      ],
       "order": 1,
       "id": "wfeest-nieuwjaar",
       "createdAt": 1796660000000,
@@ -28027,6 +28162,9 @@
       "uitleg": "Het grootste islamitische feest. Moslims denken aan de profeet Ibrahim (Abraham). Families komen samen en delen eten met wie het moeilijk heeft.",
       "uitlegFr": "La plus grande fête musulmane. Les musulmans se souviennent du prophète Ibrahim (Abraham). Les familles se réunissent et partagent un repas avec ceux qui sont dans le besoin.",
       "uitlegEn": "The biggest Muslim feast. Muslims remember the prophet Ibrahim (Abraham). Families come together and share food with people in need.",
+      "datums": [
+        "2027-05-16"
+      ],
       "order": 12,
       "id": "wfeest-offerfeest",
       "createdAt": 1796660000011,
@@ -28050,6 +28188,11 @@
       "uitleg": "Een christelijk feest voor Maria, de moeder van Jezus. Het is een vrije dag. In Antwerpen is het ook moederdag.",
       "uitlegFr": "Une fête chrétienne pour Marie, la mère de Jésus. C'est un jour férié. À Anvers, c'est aussi la fête des Mères.",
       "uitlegEn": "A Christian feast for Mary, the mother of Jesus. It is a public holiday. In Antwerp it is also Mother's Day.",
+      "datums": [
+        "2026-08-15",
+        "2027-08-15",
+        "2028-08-15"
+      ],
       "order": 16,
       "id": "wfeest-olvhemelvaart",
       "createdAt": 1796660000015,
@@ -28073,6 +28216,11 @@
       "uitleg": "Veel orthodoxe christenen vieren Kerstmis op 7 januari, onder andere in Oekraïne, Servië, Ethiopië en Eritrea. Zij volgen een oude kalender. Ze gaan naar de kerk, steken een kaars aan bij een icoon en eten samen een feestmaal.",
       "uitlegFr": "Beaucoup de chrétiens orthodoxes fêtent Noël le 7 janvier, par exemple en Ukraine, en Serbie, en Éthiopie et en Érythrée. Ils suivent un ancien calendrier. Ils vont à l'église, allument une bougie devant une icône et partagent un repas de fête.",
       "uitlegEn": "Many Orthodox Christians celebrate Christmas on 7 January, for example in Ukraine, Serbia, Ethiopia and Eritrea. They follow an old calendar. They go to church, light a candle at an icon and share a festive meal.",
+      "datums": [
+        "2026-01-07",
+        "2027-01-07",
+        "2028-01-07"
+      ],
       "order": 2.3,
       "id": "wfeest-orthodoxekerstmis",
       "createdAt": 1796666000000,
@@ -28096,6 +28244,11 @@
       "uitleg": "De laatste avond van het jaar. Om middernacht klinken we op het nieuwe jaar en kijken we naar het vuurwerk.",
       "uitlegFr": "Le dernier soir de l'année. À minuit, nous trinquons à la nouvelle année et regardons le feu d'artifice.",
       "uitlegEn": "The last evening of the year. At midnight we toast to the new year and watch the fireworks.",
+      "datums": [
+        "2026-12-31",
+        "2027-12-31",
+        "2028-12-31"
+      ],
       "order": 29,
       "id": "wfeest-oudejaarsavond",
       "createdAt": 1796660000028,
@@ -28119,6 +28272,11 @@
       "uitleg": "Het belangrijkste christelijke feest: Jezus is opgestaan uit de dood. Kinderen zoeken paaseieren in de tuin. In België zeggen we dat de klokken uit Rome de eieren brengen.",
       "uitlegFr": "La fête chrétienne la plus importante : Jésus est ressuscité. Les enfants cherchent des œufs de Pâques dans le jardin. En Belgique, on dit que les cloches de Rome apportent les œufs.",
       "uitlegEn": "The most important Christian feast: Jesus rose from the dead. Children look for Easter eggs in the garden. In Belgium we say that the bells from Rome bring the eggs.",
+      "datums": [
+        "2026-04-05",
+        "2027-03-28",
+        "2028-04-16"
+      ],
       "order": 8,
       "id": "wfeest-pasen",
       "createdAt": 1796660000007,
@@ -28142,6 +28300,10 @@
       "uitleg": "Een Joods feest. Joden denken aan de bevrijding uit Egypte. Ze eten matses: plat brood zonder gist. Op de eerste avond is er een feestmaal met de familie, de seder.",
       "uitlegFr": "Une fête juive. Les juifs se souviennent de la sortie d'Égypte. Ils mangent des matsot : du pain plat sans levure. Le premier soir, il y a un repas de fête en famille, le seder.",
       "uitlegEn": "A Jewish festival. Jews remember the escape from Egypt. They eat matzah: flat bread without yeast. On the first evening there is a festive meal with the family, the seder.",
+      "datums": [
+        "2026-04-02/2026-04-09",
+        "2027-04-22/2027-04-29"
+      ],
       "order": 8.5,
       "id": "wfeest-pesach",
       "createdAt": 1796665000000,
@@ -28165,6 +28327,11 @@
       "uitleg": "Een christelijk feest: de Heilige Geest komt bij de leerlingen van Jezus. Pinkstermaandag is een vrije dag.",
       "uitlegFr": "Une fête chrétienne : le Saint-Esprit descend sur les disciples de Jésus. Le lundi de Pentecôte est un jour férié.",
       "uitlegEn": "A Christian feast: the Holy Spirit comes to the disciples of Jesus. Whit Monday is a public holiday.",
+      "datums": [
+        "2026-05-24",
+        "2027-05-16",
+        "2028-06-04"
+      ],
       "order": 13,
       "id": "wfeest-pinksteren",
       "createdAt": 1796660000012,
@@ -28188,6 +28355,10 @@
       "uitleg": "Een vrolijk Joods feest. Joden vieren dat koningin Esther haar volk redde. Uit de rol van Esther wordt voorgelezen, en bij de naam van de slechte Haman maken kinderen lawaai met een ratel. Mensen verkleden zich en eten driehoekige koekjes.",
       "uitlegFr": "Une fête juive joyeuse. Les juifs fêtent la reine Esther qui a sauvé son peuple. On lit le rouleau d'Esther et, au nom du méchant Haman, les enfants font du bruit avec une crécelle. Les gens se déguisent et mangent des biscuits en triangle.",
       "uitlegEn": "A cheerful Jewish festival. Jews celebrate that Queen Esther saved her people. The scroll of Esther is read aloud, and at the name of the evil Haman children make noise with a rattle. People dress up and eat triangle-shaped biscuits.",
+      "datums": [
+        "2026-03-03",
+        "2027-03-23"
+      ],
       "order": 4.5,
       "id": "wfeest-purim",
       "createdAt": 1796666000002,
@@ -28211,6 +28382,9 @@
       "uitleg": "De vastenmaand van de islam. Van zonsopgang tot zonsondergang eten en drinken moslims niet. Na zonsondergang breken ze het vasten, vaak met een dadel en water: dat heet de iftar. Na de ramadan komt het Suikerfeest.",
       "uitlegFr": "Le mois de jeûne de l'islam. Du lever au coucher du soleil, les musulmans ne mangent pas et ne boivent pas. Après le coucher du soleil, ils rompent le jeûne, souvent avec une datte et de l'eau : c'est l'iftar. Après le ramadan vient l'Aïd el-Fitr.",
       "uitlegEn": "The fasting month of Islam. From sunrise to sunset Muslims do not eat or drink. After sunset they break the fast, often with a date and water: this is called iftar. After Ramadan comes Eid al-Fitr.",
+      "datums": [
+        "2027-02-08/2027-03-08"
+      ],
       "order": 6.9,
       "id": "wfeest-ramadan",
       "createdAt": 1796667000000,
@@ -28234,6 +28408,10 @@
       "uitleg": "Het Joodse Nieuwjaar. Joden eten appel met honing en wensen elkaar een zoet nieuw jaar. In de synagoge blaast men op een ramshoorn, de sjofar.",
       "uitlegFr": "Le Nouvel An juif. Les juifs mangent de la pomme avec du miel et se souhaitent une année douce. À la synagogue, on souffle dans une corne de bélier, le chofar.",
       "uitlegEn": "The Jewish New Year. Jews eat apple with honey and wish each other a sweet new year. In the synagogue a ram's horn is blown, the shofar.",
+      "datums": [
+        "2026-09-12/2026-09-13",
+        "2027-10-02/2027-10-03"
+      ],
       "order": 19.3,
       "id": "wfeest-rosjhasjana",
       "createdAt": 1796665000002,
@@ -28257,6 +28435,11 @@
       "uitleg": "Sinterklaas brengt speelgoed en snoep voor brave kinderen. Hij heeft een rode mantel, een mijter en een staf. We eten speculaas, chocolade en mandarijnen.",
       "uitlegFr": "Saint Nicolas apporte des jouets et des bonbons aux enfants sages. Il porte un manteau rouge, une mitre et une crosse. Nous mangeons des spéculoos, du chocolat et des mandarines.",
       "uitlegEn": "Saint Nicholas brings toys and sweets for good children. He has a red cloak, a mitre and a staff. We eat speculoos biscuits, chocolate and mandarins.",
+      "datums": [
+        "2026-12-06",
+        "2027-12-06",
+        "2028-12-06"
+      ],
       "order": 27,
       "id": "wfeest-sinterklaas",
       "createdAt": 1796660000026,
@@ -28280,6 +28463,10 @@
       "uitleg": "Een Joods feest. Joden vieren dat Mozes de Tora kreeg, de wetten van God. Het is ook een oogstfeest. Mensen lezen en leren samen, soms de hele nacht.",
       "uitlegFr": "Une fête juive. Les juifs fêtent le jour où Moïse a reçu la Torah, les lois de Dieu. C'est aussi une fête des moissons. Les gens lisent et étudient ensemble, parfois toute la nuit.",
       "uitlegEn": "A Jewish festival. Jews celebrate that Moses received the Torah, the laws of God. It is also a harvest festival. People read and study together, sometimes all night.",
+      "datums": [
+        "2026-05-22/2026-05-23",
+        "2027-06-11/2027-06-12"
+      ],
       "order": 13.5,
       "id": "wfeest-sjavoeot",
       "createdAt": 1796665000001,
@@ -28303,6 +28490,10 @@
       "uitleg": "Het Loofhuttenfeest. Joden eten een week lang in een hut met takken op het dak, de soeka. Ze denken aan de lange tocht door de woestijn. Op het einde dansen ze met de Tora-rollen: dat is Simchat Tora.",
       "uitlegFr": "La fête des Cabanes. Pendant une semaine, les juifs mangent dans une cabane avec des branches sur le toit, la souccah. Ils se souviennent du long voyage dans le désert. À la fin, ils dansent avec les rouleaux de la Torah : c'est Simhat Torah.",
       "uitlegEn": "The Feast of Tabernacles. For a week Jews eat in a hut with branches on the roof, the sukkah. They remember the long journey through the desert. At the end they dance with the Torah scrolls: that is Simchat Torah.",
+      "datums": [
+        "2026-09-26/2026-10-04",
+        "2027-10-16/2027-10-24"
+      ],
       "order": 19.7,
       "id": "wfeest-soekot",
       "createdAt": 1796665000004,
@@ -28326,6 +28517,9 @@
       "uitleg": "Een islamitisch feest. Na een maand vasten (de ramadan) eten moslims samen met familie en vrienden. Er zijn veel zoetigheden.",
       "uitlegFr": "Une fête musulmane. Après un mois de jeûne (le ramadan), les musulmans mangent ensemble en famille et entre amis. Il y a beaucoup de douceurs.",
       "uitlegEn": "A Muslim feast. After a month of fasting (Ramadan), Muslims eat together with family and friends. There are lots of sweets.",
+      "datums": [
+        "2027-03-09"
+      ],
       "order": 7,
       "id": "wfeest-suikerfeest",
       "createdAt": 1796660000006,
@@ -28349,6 +28543,11 @@
       "uitleg": "Een groot feest in de Verenigde Staten. Families komen samen en zeggen dankjewel voor alles wat goed was dat jaar. Ze eten kalkoen, veenbessensaus en pompoentaart.",
       "uitlegFr": "Une grande fête aux États-Unis. Les familles se réunissent et disent merci pour tout ce qui a été bon pendant l'année. Elles mangent de la dinde, de la sauce aux canneberges et de la tarte à la citrouille.",
       "uitlegEn": "A big holiday in the United States. Families come together and give thanks for everything that was good that year. They eat turkey, cranberry sauce and pumpkin pie.",
+      "datums": [
+        "2026-11-26",
+        "2027-11-25",
+        "2028-11-23"
+      ],
       "order": 27.3,
       "id": "wfeest-thanksgiving",
       "createdAt": 1796720000003,
@@ -28372,6 +28571,11 @@
       "uitleg": "We bedanken onze vader. Kinderen geven een kaartje of een klein geschenk.",
       "uitlegFr": "Nous remercions notre père. Les enfants offrent une carte ou un petit cadeau.",
       "uitlegEn": "We thank our father. Children give a card or a small present.",
+      "datums": [
+        "2026-06-14",
+        "2027-06-13",
+        "2028-06-11"
+      ],
       "order": 14,
       "id": "wfeest-vaderdag",
       "createdAt": 1796660000013,
@@ -28395,6 +28599,11 @@
       "uitleg": "De dag van de liefde. Verliefde mensen geven elkaar een kaartje, bloemen of chocolade.",
       "uitlegFr": "Le jour de l'amour. Les amoureux s'offrent une carte, des fleurs ou du chocolat.",
       "uitlegEn": "The day of love. People in love give each other a card, flowers or chocolate.",
+      "datums": [
+        "2026-02-14",
+        "2027-02-14",
+        "2028-02-14"
+      ],
       "order": 3,
       "id": "wfeest-valentijn",
       "createdAt": 1796660000002,
@@ -28418,6 +28627,11 @@
       "uitleg": "Op 11 november 1918 stopte de Eerste Wereldoorlog. We denken aan de soldaten die gestorven zijn. De klaproos is het teken van deze dag.",
       "uitlegFr": "Le 11 novembre 1918, la Première Guerre mondiale s'est terminée. Nous pensons aux soldats morts. Le coquelicot est le symbole de ce jour.",
       "uitlegEn": "On 11 November 1918 the First World War ended. We remember the soldiers who died. The poppy is the symbol of this day.",
+      "datums": [
+        "2026-11-11",
+        "2027-11-11",
+        "2028-11-11"
+      ],
       "order": 26,
       "id": "wfeest-wapenstilstand",
       "createdAt": 1796660000025,
@@ -35163,11 +35377,11 @@
       "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "1f50b5184ed1f169eb78e7927f7f7ffb6ac0a2f8586184eb7f36da9a41475f0c2c7e09522cc1",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "c1dd6c545ed829cd5b95bb141cd7cfeec25a78c48e208c6e0b9a8cac5e8389fe0162",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "53d31ef3d6154173c834863848ad53c12a176658d2daa9429b1d5d6212e233a0964fe4290bcd780c3756501483",
-      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "8445f3c0dd17ab6549dde7e697b25ee6f4ed5a4882c6ae7ccf32c168eefe499e7a7a066a92b9ff3ba8",
-      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "2456cc4921eaff54d7fd385ec08de0a1eb606a2414fd99c37bf3c56fc960a65c10ea50bf9a69"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "dc0f587b093c176c7def2312fd3212f4e9a99e668c6c97abf0784663d03f81c2558328a4a325",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "6d8530975f96aa2e4c5044978d3c907f342bef7986759c90d2bfbfad0199065f0e1c",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "d99c565ca609d9d609e5e0cd0adcd4b6de2076242271602985dace3bc133527fe42e7e74c4457e431c976aaf76",
+      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "f6388cf05cc1385b9d28b024b117a4c6be43d5e195a136ebee9fe5a17bd2e549f9e38ec72ac39c9285",
+      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "18d12bd9dd9a6fa5f2715cfa36ea830a09b7dd1bc4baa0c1a461329305f228a6b2621603e8d2"
     }
   }
 }
