@@ -33852,6 +33852,22 @@
       "ttsS": "tts/3bcf7994c70febff.mp3"
     },
     {
+      "word": "dak",
+      "article": "het",
+      "theme": "alledaags",
+      "sentence": "Er ligt sneeuw op het dak.",
+      "wordFr": "le toit",
+      "sentenceFr": "Il y a de la neige sur le toit.",
+      "wordEn": "roof",
+      "sentenceEn": "There is snow on the roof.",
+      "group": "Kamer en meubels",
+      "id": "wplaats-dak",
+      "createdAt": 1796772000000,
+      "image": "media/wplaats-dak.jpg?v=0e1aea12",
+      "ttsW": "tts/6e4a6bba690889d8.mp3",
+      "ttsS": "tts/d04759e4940cf85a.mp3"
+    },
+    {
       "word": "dorp",
       "article": "het",
       "theme": "alledaags",
@@ -33869,6 +33885,57 @@
       "ttsS": "tts/63c20c02fbcdc17e.mp3"
     },
     {
+      "word": "eiland",
+      "article": "het",
+      "theme": "alledaags",
+      "sentence": "Mevrouw ging vroeger op vakantie naar een eiland.",
+      "wordFr": "l'île",
+      "sentenceFr": "Autrefois, madame partait en vacances sur une île.",
+      "wordEn": "island",
+      "sentenceEn": "The lady used to go on holiday to an island.",
+      "group": "Plaatsen en gebouwen",
+      "order": 9,
+      "id": "wplaats-eiland",
+      "createdAt": 1796772000003,
+      "image": "media/wplaats-eiland.jpg?v=382c5fd4",
+      "ttsW": "tts/331e6a17541ae1c0.mp3",
+      "ttsS": "tts/74a2a88cc513ba1c.mp3"
+    },
+    {
+      "word": "haven",
+      "article": "de",
+      "theme": "alledaags",
+      "sentence": "Meneer werkte vroeger in de haven van Antwerpen.",
+      "wordFr": "le port",
+      "sentenceFr": "Autrefois, monsieur travaillait au port d'Anvers.",
+      "wordEn": "port",
+      "sentenceEn": "The gentleman used to work in the port of Antwerp.",
+      "group": "Plaatsen en gebouwen",
+      "order": 8,
+      "id": "wplaats-haven",
+      "createdAt": 1796772000002,
+      "image": "media/wplaats-haven.jpg?v=f0ae45e8",
+      "ttsW": "tts/2b67afcec8d3ea80.mp3",
+      "ttsS": "tts/56be2fc3d8818a32.mp3"
+    },
+    {
+      "word": "hotel",
+      "article": "het",
+      "theme": "alledaags",
+      "sentence": "Uw dochter slaapt vannacht in een hotel in Tienen.",
+      "wordFr": "l'hôtel",
+      "sentenceFr": "Votre fille dort cette nuit dans un hôtel à Tirlemont.",
+      "wordEn": "hotel",
+      "sentenceEn": "Your daughter is staying in a hotel in Tienen tonight.",
+      "group": "Plaatsen en gebouwen",
+      "order": 10,
+      "id": "wplaats-hotel",
+      "createdAt": 1796772000004,
+      "image": "media/wplaats-hotel.jpg?v=94121cfe",
+      "ttsW": "tts/22f723d1ef1f21c3.mp3",
+      "ttsS": "tts/931ecb54f0d7bb14.mp3"
+    },
+    {
       "word": "kelder",
       "article": "de",
       "theme": "alledaags",
@@ -33883,6 +33950,23 @@
       "image": "media/wplaats-kelder.jpg?v=56b28d40",
       "ttsW": "tts/a4cf0e4eb734cc67.mp3",
       "ttsS": "tts/ecaaa77a04917912.mp3"
+    },
+    {
+      "word": "museum",
+      "article": "het",
+      "theme": "alledaags",
+      "sentence": "Woensdag gaan we met de bewoners naar het museum.",
+      "wordFr": "le musée",
+      "sentenceFr": "Mercredi, nous allons au musée avec les résidents.",
+      "wordEn": "museum",
+      "sentenceEn": "On Wednesday we are going to the museum with the residents.",
+      "group": "Plaatsen en gebouwen",
+      "order": 7,
+      "id": "wplaats-museum",
+      "createdAt": 1796772000001,
+      "image": "media/wplaats-museum.jpg?v=585f3088",
+      "ttsW": "tts/55b34f1e8c0b1291.mp3",
+      "ttsS": "tts/8b3ab3f399c4e35c.mp3"
     },
     {
       "word": "rivier",
@@ -35569,11 +35653,11 @@
       "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "7c5a99fa530b4daf31bc88714073e5c8f8fd0028ebd148401c70166f8be3e2654cece51a7a9d",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "f6eea905e5874e2157c62956d7f850a9009ede919828c1c669da55c8d8e57003a70e",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "ced71e935ecfd422c80486ac08ae2a4bdbd587e3ec1e93bba84865a241a905721c7c194fdff8defd771508747e",
-      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "e12a3f3d4cb698836ae14b3de4fe37df0b38185e0cfa42af7fa861f50ab4343bd6b8103aa5a628ac43",
-      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "b8fa964dbb17e8fb0fbd8762e98f71b43fed25a14c9ae49769df1897e505b9b956f444637522"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "ceed443665bbe6b871b897a2f05d2cbf80b7a2422a866b74b58b7060c2db51e66a9506308ecb",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "359c5d157e2616786c38b6e60be5b1c23068e5f1183506ce0fa58354d92e785f92c2",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "abdd2958597eb069dda9dadeeebb5dbc6f011f2ed85d8b39fc85a2fa9776ad10207d09100ffd3250e69a2a73af",
+      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "beeb1fc614c7a9df8d70fbb8e39d08a9858bfc22d5e35a104e43753ebe182c54f95aedee1b9c1ebc9d",
+      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "a528b66124db553aad8fe5b799bb0121fb0aba0113db7f75e827d82fbef55e1e143a60cd0bb8"
     }
   }
 }

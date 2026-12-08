@@ -1345,5 +1345,10 @@
 "wplaats-woonkamer": "n|woonkamers|woonkamertje",
 "wplaats-kelder": "n|kelders|keldertje",
 "wplaats-balkon": "n|balkons|balkonnetje",
-"wplaats-voordeur": "n|voordeuren|voordeurtje"
+"wplaats-voordeur": "n|voordeuren|voordeurtje",
+"wplaats-dak": "n|daken|dakje",
+"wplaats-museum": "n|musea|museumpje",
+"wplaats-haven": "n|havens|havenje",
+"wplaats-eiland": "n|eilanden|eilandje",
+"wplaats-hotel": "n|hotels|hotelletje"
 }
