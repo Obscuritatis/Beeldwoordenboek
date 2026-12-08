@@ -33852,6 +33852,23 @@
       "ttsS": "tts/3bcf7994c70febff.mp3"
     },
     {
+      "word": "brug",
+      "article": "de",
+      "theme": "alledaags",
+      "sentence": "We wandelen samen over de brug.",
+      "wordFr": "le pont",
+      "sentenceFr": "Nous traversons le pont ensemble à pied.",
+      "wordEn": "bridge",
+      "sentenceEn": "We walk across the bridge together.",
+      "group": "Plaatsen en gebouwen",
+      "order": 14,
+      "id": "wplaats-brug",
+      "createdAt": 1796773000003,
+      "image": "media/wplaats-brug.jpg?v=8b64225f",
+      "ttsW": "tts/32ef18a5555b450c.mp3",
+      "ttsS": "tts/9337181095739ade.mp3"
+    },
+    {
       "word": "dak",
       "article": "het",
       "theme": "alledaags",
@@ -33902,6 +33919,23 @@
       "ttsS": "tts/74a2a88cc513ba1c.mp3"
     },
     {
+      "word": "gevangenis",
+      "article": "de",
+      "theme": "alledaags",
+      "sentence": "Meneer kijkt naar een film over een gevangenis.",
+      "wordFr": "la prison",
+      "sentenceFr": "Monsieur regarde un film sur une prison.",
+      "wordEn": "prison",
+      "sentenceEn": "The gentleman is watching a film about a prison.",
+      "group": "Plaatsen en gebouwen",
+      "order": 11,
+      "id": "wplaats-gevangenis",
+      "createdAt": 1796773000000,
+      "image": "media/wplaats-gevangenis.jpg?v=22ea1e29",
+      "ttsW": "tts/ac96a4a1c1e9fe6c.mp3",
+      "ttsS": "tts/485ea6acc01b186c.mp3"
+    },
+    {
       "word": "haven",
       "article": "de",
       "theme": "alledaags",
@@ -33950,6 +33984,23 @@
       "image": "media/wplaats-kelder.jpg?v=56b28d40",
       "ttsW": "tts/a4cf0e4eb734cc67.mp3",
       "ttsS": "tts/ecaaa77a04917912.mp3"
+    },
+    {
+      "word": "kerkhof",
+      "article": "het",
+      "theme": "alledaags",
+      "sentence": "Met Allerheiligen gaat de familie naar het kerkhof.",
+      "wordFr": "le cimetière",
+      "sentenceFr": "À la Toussaint, la famille va au cimetière.",
+      "wordEn": "cemetery",
+      "sentenceEn": "On All Saints' Day the family goes to the cemetery.",
+      "group": "Plaatsen en gebouwen",
+      "order": 13,
+      "id": "wplaats-kerkhof",
+      "createdAt": 1796773000002,
+      "image": "media/wplaats-kerkhof.jpg?v=eae78888",
+      "ttsW": "tts/7bcc123ce3c22ba9.mp3",
+      "ttsS": "tts/0aafe2545c58cdac.mp3"
     },
     {
       "word": "museum",
@@ -34003,6 +34054,23 @@
       "ttsS": "tts/abf93325907f7cb6.mp3"
     },
     {
+      "word": "schuur",
+      "article": "de",
+      "theme": "alledaags",
+      "sentence": "Meneer werkte vroeger op een boerderij met een grote schuur.",
+      "wordFr": "la grange",
+      "sentenceFr": "Autrefois, monsieur travaillait dans une ferme avec une grande grange.",
+      "wordEn": "barn",
+      "sentenceEn": "The gentleman used to work on a farm with a big barn.",
+      "group": "Plaatsen en gebouwen",
+      "order": 15,
+      "id": "wplaats-schuur",
+      "createdAt": 1796773000004,
+      "image": "media/wplaats-schuur.jpg?v=88371a4a",
+      "ttsW": "tts/28d237036d318fdc.mp3",
+      "ttsS": "tts/0f3d9839ce54d54b.mp3"
+    },
+    {
       "word": "slaapkamer",
       "article": "de",
       "theme": "alledaags",
@@ -34017,6 +34085,23 @@
       "image": "media/wplaats-slaapkamer.jpg?v=410e059a",
       "ttsW": "tts/ce2cce70c837e9a9.mp3",
       "ttsS": "tts/f5422dc5033607fd.mp3"
+    },
+    {
+      "word": "vliegveld",
+      "article": "het",
+      "theme": "alledaags",
+      "sentence": "Uw zoon komt morgen aan op het vliegveld van Zaventem.",
+      "wordFr": "l'aéroport",
+      "sentenceFr": "Votre fils arrive demain à l'aéroport de Zaventem.",
+      "wordEn": "airport",
+      "sentenceEn": "Your son arrives at Zaventem airport tomorrow.",
+      "group": "Plaatsen en gebouwen",
+      "order": 16,
+      "id": "wplaats-vliegveld",
+      "createdAt": 1796773000005,
+      "image": "media/wplaats-vliegveld.jpg?v=29dbe151",
+      "ttsW": "tts/a6f8ad3b6db152d0.mp3",
+      "ttsS": "tts/7922b7a453468ea8.mp3"
     },
     {
       "word": "voordeur",
@@ -34066,6 +34151,23 @@
       "image": "media/wplaats-zee.jpg?v=df89fcc0",
       "ttsW": "tts/cf17afc793033c49.mp3",
       "ttsS": "tts/9350f17b94cc3c0d.mp3"
+    },
+    {
+      "word": "zwembad",
+      "article": "het",
+      "theme": "alledaags",
+      "sentence": "Vroeger ging mevrouw elke week naar het zwembad.",
+      "wordFr": "la piscine",
+      "sentenceFr": "Autrefois, madame allait à la piscine chaque semaine.",
+      "wordEn": "swimming pool",
+      "sentenceEn": "The lady used to go to the swimming pool every week.",
+      "group": "Plaatsen en gebouwen",
+      "order": 12,
+      "id": "wplaats-zwembad",
+      "createdAt": 1796773000001,
+      "image": "media/wplaats-zwembad.jpg?v=c38b971d",
+      "ttsW": "tts/bfa00fba9acf9e81.mp3",
+      "ttsS": "tts/f954cb2721a0b241.mp3"
     },
     {
       "word": "aankleden",
@@ -35653,11 +35755,11 @@
       "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "ceed443665bbe6b871b897a2f05d2cbf80b7a2422a866b74b58b7060c2db51e66a9506308ecb",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "359c5d157e2616786c38b6e60be5b1c23068e5f1183506ce0fa58354d92e785f92c2",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "abdd2958597eb069dda9dadeeebb5dbc6f011f2ed85d8b39fc85a2fa9776ad10207d09100ffd3250e69a2a73af",
-      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "beeb1fc614c7a9df8d70fbb8e39d08a9858bfc22d5e35a104e43753ebe182c54f95aedee1b9c1ebc9d",
-      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "a528b66124db553aad8fe5b799bb0121fb0aba0113db7f75e827d82fbef55e1e143a60cd0bb8"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "2331fe1f8911ce4d1c04f53b9ec1cc77723d809515d71c9a2a6519a8152168c1726a3f99b94f",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "7720547d484d1e9d535440f41bcff1afbc7e711c1688288490ce621c51884d34a74d",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "81d6fc0a805bab9aba2d8b0fdf320a300f5bc082a69c855aa314d0da4162c67c6309da35ad032951f7d6f3c1f6",
+      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "0137f476acaafd7f8077748c653043e811fbbbcbed4c774c602d55989d1bae8c84a377eb7839c7a5e5",
+      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "0daa013ccb94d14581868d14fc5076db3feecc6a16d2b15e2a655ff179f9ac61cdd7bb931b76"
     }
   }
 }

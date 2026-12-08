@@ -1350,5 +1350,11 @@
 "wplaats-museum": "n|musea|museumpje",
 "wplaats-haven": "n|havens|havenje",
 "wplaats-eiland": "n|eilanden|eilandje",
-"wplaats-hotel": "n|hotels|hotelletje"
+"wplaats-hotel": "n|hotels|hotelletje",
+"wplaats-gevangenis": "n|gevangenissen|-",
+"wplaats-zwembad": "n|zwembaden|zwembadje",
+"wplaats-kerkhof": "n|kerkhoven|kerkhofje",
+"wplaats-brug": "n|bruggen|bruggetje",
+"wplaats-schuur": "n|schuren|schuurtje",
+"wplaats-vliegveld": "n|vliegvelden|vliegveldje"
 }
