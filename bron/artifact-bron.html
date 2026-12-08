@@ -287,6 +287,7 @@ html body .tiles .tile.feest span{padding-right:84px;box-sizing:border-box}
 .tile.feest small{color:#fff;opacity:.95}
 .tile.feest em{color:#fff}
 .tile.feest .fe-sub{font:700 .9rem var(--font-body)}
+.tile.feest .fe-go{text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-weight:700}
 .tile.feest .fe-soon{display:block;margin-top:2px;padding:4px 10px;border-radius:10px;background:rgba(255,255,255,.22);font:600 .85rem var(--font-body);line-height:1.35}
 .v-cult{background:#e8f1fa}.v-cult b{font-weight:600}
 html body .fab{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
@@ -1203,10 +1204,11 @@ function feSoon() {
   }));
   cur.forEach((v, k) => soon.delete(k));
   const fmt = (x) => x.toLocaleDateString("nl-BE", { day: "numeric", month: "short" });
-  const nu = [...cur.values()].sort((a, b) => a[0] - b[0]).slice(0, 2).map(([, r]) => r.word);
-  const bk = [...soon.values()].sort((a, b) => a[0] - b[0]).slice(0, 2).map(([A, r]) => `${r.word} (${fmt(A)})`);
+  const go = (r, x) => `<u class="fe-go" data-fe="${esc(r.id)}">${esc(x)}</u>`;
+  const nu = [...cur.values()].sort((a, b) => a[0] - b[0]).slice(0, 2).map(([, r]) => go(r, r.word));
+  const bk = [...soon.values()].sort((a, b) => a[0] - b[0]).slice(0, 2).map(([A, r]) => `${go(r, r.word)} (${esc(fmt(A))})`);
   if (!nu.length && !bk.length) return "";
-  return `<small class="fe-soon">📅 ${[nu.length ? `Nu: ${esc(nu.join(", "))}` : "", bk.length ? `Binnenkort: ${esc(bk.join(", "))}` : ""].filter(Boolean).join(" · ")}</small>`;
+  return `<small class="fe-soon">📅 ${[nu.length ? `Nu: ${nu.join(", ")}` : "", bk.length ? `Binnenkort: ${bk.join(", ")}` : ""].filter(Boolean).join(" · ")}</small>`;
 }
 function allWords() {
   const showStarter = prefs.get("starter", true);
@@ -3229,7 +3231,7 @@ $("tabbar").addEventListener("click", (e) => { const b = e.target.closest("[data
   stopAudio(); synth && synth.cancel(); ["view", "quiz", "oefen", "settings", "speech-help", "about", "vt"].forEach((id) => { if (!$(id).hidden) closeOverlay(id); });
   if (k === "quiz") { openOefen(); return; } if (k === "vt") { openVertaal(); return; } if (k === "set") { $("btn-settings").click(); syncTabs(); return; }
   filter = k === "fav" ? "fav" : "all"; sub = ""; renderChips(); renderGrid(); window.scrollTo({ top: 0, behavior: "smooth" }); });
-$("grid").addEventListener("click", (e) => { if (e.target.closest("[data-home]")) { goHome(); window.scrollTo({ top: 0 }); return; } if (e.target.closest("[data-learn]")) { $("tabbar").querySelector('[data-tab="quiz"]').click(); return; } const kt = e.target.closest("[data-kind]"), kb = e.target.closest("[data-kback]"); if (kt || kb) { kind = kt ? kt.dataset.kind : ""; sub = ""; renderGrid(); window.scrollTo({ top: Math.max(0, document.querySelector(".hero").offsetHeight - 10), behavior: "smooth" }); return; } const tl = e.target.closest("[data-tile]"); if (!tl) return; filter = tl.dataset.tile; sub = ""; renderChips(); renderGrid(); window.scrollTo({ top: Math.max(0, document.querySelector(".hero").offsetHeight - 10), behavior: "smooth" }); });
+$("grid").addEventListener("click", (e) => { if (e.target.closest("[data-home]")) { goHome(); window.scrollTo({ top: 0 }); return; } if (e.target.closest("[data-learn]")) { $("tabbar").querySelector('[data-tab="quiz"]').click(); return; } const fg = e.target.closest("[data-fe]"); if (fg) { filter = "feest"; sub = ""; kind = ""; renderChips(); renderGrid(); window.scrollTo({ top: Math.max(0, document.querySelector(".hero").offsetHeight - 10) }); const fi = list.findIndex((r) => r.id === fg.dataset.fe); if (fi >= 0) openView(fi); return; } const kt = e.target.closest("[data-kind]"), kb = e.target.closest("[data-kback]"); if (kt || kb) { kind = kt ? kt.dataset.kind : ""; sub = ""; renderGrid(); window.scrollTo({ top: Math.max(0, document.querySelector(".hero").offsetHeight - 10), behavior: "smooth" }); return; } const tl = e.target.closest("[data-tile]"); if (!tl) return; filter = tl.dataset.tile; sub = ""; renderChips(); renderGrid(); window.scrollTo({ top: Math.max(0, document.querySelector(".hero").offsetHeight - 10), behavior: "smooth" }); });
 addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > document.querySelector(".hero").offsetHeight - 20), { passive: true });
 $("f-theme").addEventListener("change", (e) => { filter = e.target.value; sub = ""; prefs.set("filter", filter); renderChips(); renderGrid(); });
 $("f-group").addEventListener("change", (e) => { sub = e.target.value; renderGrid(); });
