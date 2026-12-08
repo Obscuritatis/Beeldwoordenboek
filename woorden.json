@@ -27118,6 +27118,29 @@
       "ttsS": "tts/a11044b107a241ce.mp3"
     },
     {
+      "word": "Dag van de Doden",
+      "article": "",
+      "theme": "feest",
+      "sentence": "Met de Dag van de Doden zet mijn familie een foto van opa op het altaar.",
+      "wordFr": "le Jour des morts",
+      "sentenceFr": "Pour le Jour des morts, ma famille met une photo de grand-père sur l'autel.",
+      "wordEn": "Day of the Dead",
+      "sentenceEn": "On the Day of the Dead my family puts a photo of grandpa on the altar.",
+      "soort": "gebeurtenis",
+      "wanneer": "1 en 2 november",
+      "wanneerFr": "les 1er et 2 novembre",
+      "wanneerEn": "1 and 2 November",
+      "uitleg": "Een Mexicaans feest, in het Spaans Día de los Muertos. Families denken aan wie gestorven is, maar het is geen droevige dag. Ze maken thuis een altaar met foto's, kaarsen, oranje bloemen, zoet brood en suikeren schedels.",
+      "uitlegFr": "Une fête mexicaine, en espagnol Día de los Muertos. Les familles pensent à leurs défunts, mais ce n'est pas un jour triste. À la maison, elles font un autel avec des photos, des bougies, des fleurs orange, du pain sucré et des crânes en sucre.",
+      "uitlegEn": "A Mexican festival, in Spanish Día de los Muertos. Families remember those who have died, but it is not a sad day. At home they make an altar with photos, candles, orange flowers, sweet bread and sugar skulls.",
+      "order": 26.5,
+      "id": "wfeest-dagvandedoden",
+      "createdAt": 1796720000002,
+      "image": "media/wfeest-dagvandedoden.jpg?v=5f2c15e8",
+      "ttsW": "tts/d6a98be399b1fc8d.mp3",
+      "ttsS": "tts/947cfba246dff9cb.mp3"
+    },
+    {
       "word": "Diwali",
       "article": "",
       "theme": "feest",
@@ -27231,6 +27254,29 @@
       "image": "media/wfeest-grootouderdag.jpg?v=bdb291d0",
       "ttsW": "tts/2a0e4b9d88f4ba43.mp3",
       "ttsS": "tts/156de1073becfec3.mp3"
+    },
+    {
+      "word": "Halloween",
+      "article": "",
+      "theme": "feest",
+      "sentence": "Met Halloween komen er kinderen verkleed aan de deur. Heeft u snoepjes?",
+      "wordFr": "Halloween",
+      "sentenceFr": "Pour Halloween, des enfants déguisés viennent à la porte. Vous avez des bonbons ?",
+      "wordEn": "Halloween",
+      "sentenceEn": "At Halloween children in costumes come to the door. Do you have sweets?",
+      "soort": "gebeurtenis",
+      "wanneer": "31 oktober",
+      "wanneerFr": "le 31 octobre",
+      "wanneerEn": "31 October",
+      "uitleg": "Een feest dat uit Ierland en Amerika komt. Kinderen verkleden zich als heks, spook of monster en gaan langs de deuren om snoep te vragen. Mensen zetten een uitgeholde pompoen met een kaarsje erin voor het raam.",
+      "uitlegFr": "Une fête qui vient d'Irlande et d'Amérique. Les enfants se déguisent en sorcière, en fantôme ou en monstre et passent de porte en porte pour demander des bonbons. Les gens mettent une citrouille creusée avec une bougie à la fenêtre.",
+      "uitlegEn": "A festival that comes from Ireland and America. Children dress up as a witch, ghost or monster and go from door to door to ask for sweets. People put a hollowed-out pumpkin with a candle inside in the window.",
+      "order": 24.5,
+      "id": "wfeest-halloween",
+      "createdAt": 1796720000001,
+      "image": "media/wfeest-halloween.jpg?v=39a5cec8",
+      "ttsW": "tts/570de2af23760984.mp3",
+      "ttsS": "tts/aade8635c13bd46e.mp3"
     },
     {
       "word": "Hemelvaart",
@@ -27392,6 +27438,29 @@
       "image": "media/wfeest-mahashivaratri.jpg?v=3e4dcfb4",
       "ttsW": "tts/b653b3f6e5a0daae.mp3",
       "ttsS": "tts/026ece757169616d.mp3"
+    },
+    {
+      "word": "Midzomer",
+      "article": "",
+      "theme": "feest",
+      "sentence": "Met Midzomer dansen de Zweden rond een paal vol bloemen.",
+      "wordFr": "la Saint-Jean",
+      "sentenceFr": "Pour la fête de la Saint-Jean, les Suédois dansent autour d'un mât fleuri.",
+      "wordEn": "Midsummer",
+      "sentenceEn": "At Midsummer the Swedes dance around a pole full of flowers.",
+      "soort": "gebeurtenis",
+      "wanneer": "rond 21 juni (de langste dag van het jaar)",
+      "wanneerFr": "vers le 21 juin (le jour le plus long de l'année)",
+      "wanneerEn": "around 21 June (the longest day of the year)",
+      "uitleg": "Het feest van de langste dag van het jaar, vooral in Zweden en de andere Noordse landen. Mensen maken kransen van bloemen voor in hun haar. Ze dansen rond een hoge paal vol bloemen en eten samen buiten.",
+      "uitlegFr": "La fête du jour le plus long de l'année, surtout en Suède et dans les autres pays nordiques. Les gens font des couronnes de fleurs pour leurs cheveux. Ils dansent autour d'un grand mât fleuri et mangent ensemble dehors.",
+      "uitlegEn": "The festival of the longest day of the year, especially in Sweden and the other Nordic countries. People make flower crowns for their hair. They dance around a tall pole full of flowers and eat together outside.",
+      "order": 14.5,
+      "id": "wfeest-midzomer",
+      "createdAt": 1796720000000,
+      "image": "media/wfeest-midzomer.jpg?v=c4e3baf8",
+      "ttsW": "tts/d42b83cb0d4e6d58.mp3",
+      "ttsS": "tts/86c00eb9fd4beb4b.mp3"
     },
     {
       "word": "moederdag",
@@ -27806,6 +27875,29 @@
       "image": "media/wfeest-suikerfeest.jpg?v=0fb5788e",
       "ttsW": "tts/3540e5919ecbffff.mp3",
       "ttsS": "tts/7a59ed459c1e0c64.mp3"
+    },
+    {
+      "word": "Thanksgiving",
+      "article": "",
+      "theme": "feest",
+      "sentence": "Met Thanksgiving eet de familie van mijn collega kalkoen.",
+      "wordFr": "Thanksgiving",
+      "sentenceFr": "Pour Thanksgiving, la famille de ma collègue mange de la dinde.",
+      "wordEn": "Thanksgiving",
+      "sentenceEn": "At Thanksgiving my colleague's family eats turkey.",
+      "soort": "gebeurtenis",
+      "wanneer": "vierde donderdag van november",
+      "wanneerFr": "le quatrième jeudi de novembre",
+      "wanneerEn": "fourth Thursday of November",
+      "uitleg": "Een groot feest in de Verenigde Staten. Families komen samen en zeggen dankjewel voor alles wat goed was dat jaar. Ze eten kalkoen, veenbessensaus en pompoentaart.",
+      "uitlegFr": "Une grande fête aux États-Unis. Les familles se réunissent et disent merci pour tout ce qui a été bon pendant l'année. Elles mangent de la dinde, de la sauce aux canneberges et de la tarte à la citrouille.",
+      "uitlegEn": "A big holiday in the United States. Families come together and give thanks for everything that was good that year. They eat turkey, cranberry sauce and pumpkin pie.",
+      "order": 27.3,
+      "id": "wfeest-thanksgiving",
+      "createdAt": 1796720000003,
+      "image": "media/wfeest-thanksgiving.jpg?v=8b833131",
+      "ttsW": "tts/23477566dd99b143.mp3",
+      "ttsS": "tts/1279e7b65c6e593a.mp3"
     },
     {
       "word": "vaderdag",
@@ -34468,11 +34560,11 @@
       "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "26ee1d39f20efbd78b7fa243314021008094e41de882c7c7e8679662eb574ae5daf74b4a00f8",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "e2601e80759c9cf3f5d4eeb7416f9d07549d2d21ab43f445e8184088cc827fa8c447",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "8e93856e2e7c42371585dbe1daec69e1e1add13f09e6affea80b872183f8176a93be49caea02affae8f7fed927",
-      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "63af8c7b71edd2c12ad1a15edd3957e03d50ba8edbb291175fd75f021e1f23c75a92db2a1a0ea7c832",
-      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "dd936465eefc0cca6f5ad768bfda02fda50df9f5a5ea53895a4796f0bcb646902a890bfe8bc4"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "b117b353ef17cc76ead204302084390b6878522d400a58dd3968e3860a84e873b5f007eb9ae4",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "6a124715baefc2ba86b78f110d5b845cf3420ff2f29e51efc1e5dd9a4d5ba47c5d8f",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "25d4e4a35e07a22b9f2f4c7a5904ec4c6e133b92e3ccd558856ef9c576e2ca1b00f83885240914b99543310475",
+      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "8e0db31eaac8f50e7d0a18cc01f0f71ff458b5ffa9df66368d61eac12054c175376c0ff2386ffd24ae",
+      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "e42a6c7201beaf305da8caaf3e1cceaa1126afc558a181da8e6040dcfd318f6ee888e2123769"
     }
   }
 }
