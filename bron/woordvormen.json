@@ -1340,5 +1340,10 @@
 "wplaats-zee": "n|zeeën|zeetje",
 "wplaats-dorp": "n|dorpen|dorpje",
 "wplaats-bos": "n|bossen|bosje",
-"wplaats-rivier": "n|rivieren|riviertje"
+"wplaats-rivier": "n|rivieren|riviertje",
+"wplaats-slaapkamer": "n|slaapkamers|slaapkamertje",
+"wplaats-woonkamer": "n|woonkamers|woonkamertje",
+"wplaats-kelder": "n|kelders|keldertje",
+"wplaats-balkon": "n|balkons|balkonnetje",
+"wplaats-voordeur": "n|voordeuren|voordeurtje"
 }

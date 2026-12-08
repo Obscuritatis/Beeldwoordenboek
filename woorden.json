@@ -33802,6 +33802,22 @@
       "ttsS": "tts/47d4be7a15b1e1ce.mp3"
     },
     {
+      "word": "balkon",
+      "article": "het",
+      "theme": "alledaags",
+      "sentence": "Zullen we even op het balkon gaan zitten?",
+      "wordFr": "le balcon",
+      "sentenceFr": "On va s'asseoir un moment sur le balcon ?",
+      "wordEn": "balcony",
+      "sentenceEn": "Shall we sit on the balcony for a while?",
+      "group": "Kamer en meubels",
+      "id": "wplaats-balkon",
+      "createdAt": 1796771000003,
+      "image": "media/wplaats-balkon.jpg?v=6550b94c",
+      "ttsW": "tts/31f090a1dbb91f57.mp3",
+      "ttsS": "tts/7329a7d963352c1a.mp3"
+    },
+    {
       "word": "boot",
       "article": "de",
       "theme": "alledaags",
@@ -33853,6 +33869,22 @@
       "ttsS": "tts/63c20c02fbcdc17e.mp3"
     },
     {
+      "word": "kelder",
+      "article": "de",
+      "theme": "alledaags",
+      "sentence": "De extra dozen staan in de kelder.",
+      "wordFr": "la cave",
+      "sentenceFr": "Les cartons en plus sont à la cave.",
+      "wordEn": "cellar",
+      "sentenceEn": "The extra boxes are in the cellar.",
+      "group": "Kamer en meubels",
+      "id": "wplaats-kelder",
+      "createdAt": 1796771000002,
+      "image": "media/wplaats-kelder.jpg?v=56b28d40",
+      "ttsW": "tts/a4cf0e4eb734cc67.mp3",
+      "ttsS": "tts/ecaaa77a04917912.mp3"
+    },
+    {
       "word": "rivier",
       "article": "de",
       "theme": "alledaags",
@@ -33885,6 +33917,54 @@
       "image": "media/wplaats-schip.jpg?v=00519342",
       "ttsW": "tts/6bd6fa0d252d7cf5.mp3",
       "ttsS": "tts/abf93325907f7cb6.mp3"
+    },
+    {
+      "word": "slaapkamer",
+      "article": "de",
+      "theme": "alledaags",
+      "sentence": "Ik breng u naar uw slaapkamer om te rusten.",
+      "wordFr": "la chambre",
+      "sentenceFr": "Je vous emmène dans votre chambre pour vous reposer.",
+      "wordEn": "bedroom",
+      "sentenceEn": "I'll take you to your bedroom to rest.",
+      "group": "Kamer en meubels",
+      "id": "wplaats-slaapkamer",
+      "createdAt": 1796771000000,
+      "image": "media/wplaats-slaapkamer.jpg?v=410e059a",
+      "ttsW": "tts/ce2cce70c837e9a9.mp3",
+      "ttsS": "tts/f5422dc5033607fd.mp3"
+    },
+    {
+      "word": "voordeur",
+      "article": "de",
+      "theme": "alledaags",
+      "sentence": "Uw familie staat aan de voordeur.",
+      "wordFr": "la porte d'entrée",
+      "sentenceFr": "Votre famille est à la porte d'entrée.",
+      "wordEn": "front door",
+      "sentenceEn": "Your family is at the front door.",
+      "group": "Kamer en meubels",
+      "id": "wplaats-voordeur",
+      "createdAt": 1796771000004,
+      "image": "media/wplaats-voordeur.jpg?v=171dd921",
+      "ttsW": "tts/eacb51861955c408.mp3",
+      "ttsS": "tts/d417d253dbe107ff.mp3"
+    },
+    {
+      "word": "woonkamer",
+      "article": "de",
+      "theme": "alledaags",
+      "sentence": "In de woonkamer kijken we samen televisie.",
+      "wordFr": "le salon",
+      "sentenceFr": "Dans le salon, nous regardons la télévision ensemble.",
+      "wordEn": "living room",
+      "sentenceEn": "In the living room we watch television together.",
+      "group": "Kamer en meubels",
+      "id": "wplaats-woonkamer",
+      "createdAt": 1796771000001,
+      "image": "media/wplaats-woonkamer.jpg?v=edd13fd1",
+      "ttsW": "tts/10684c20ba428973.mp3",
+      "ttsS": "tts/93a584d62b091df8.mp3"
     },
     {
       "word": "zee",
@@ -35489,11 +35569,11 @@
       "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "535f0b0fe923e1ecd2d961f88370c174f38e500916e6c11dbc11ac745d346505e37ba51f0de2",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "d1e1eb7349d37a4a5ea83f78c3e9e2b32155ff87f97e70b24ab8c5bbe7b762e9f150",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "45ac11024af5bbc90cfbe351b7a67fb5656424731531d41ebbddf7f5a3b85b9d6807cdcde699f1a4599b9d5ec9",
-      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "859a69f4265057b191076cdae0793872e70802daef9c700041d9888ea83e73a2581ec97dd92a604ea2",
-      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "98e50deab5046c7359b684ab820e993069e43c9f327aaca158d20a010fb00c5ef44adb84363a"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "7c5a99fa530b4daf31bc88714073e5c8f8fd0028ebd148401c70166f8be3e2654cece51a7a9d",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "f6eea905e5874e2157c62956d7f850a9009ede919828c1c669da55c8d8e57003a70e",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "ced71e935ecfd422c80486ac08ae2a4bdbd587e3ec1e93bba84865a241a905721c7c194fdff8defd771508747e",
+      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "e12a3f3d4cb698836ae14b3de4fe37df0b38185e0cfa42af7fa861f50ab4343bd6b8103aa5a628ac43",
+      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "b8fa964dbb17e8fb0fbd8762e98f71b43fed25a14c9ae49769df1897e505b9b956f444637522"
     }
   }
 }
