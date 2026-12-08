@@ -1238,5 +1238,10 @@
 "wehbo-verband": "n|de verbanden|-",
 "wehbo-wonde": "n|de wonden|het wondje",
 "wehbo-brandwonde": "n|de brandwonden|-",
-"wehbo-koelen": "v|ik koel|ik koelde|ik heb gekoeld"
+"wehbo-koelen": "v|ik koel|ik koelde|ik heb gekoeld",
+"wehbo-val": "n|de vallen|-",
+"wehbo-bewusteloos": "n|de bewusteloze personen|-",
+"wehbo-zijligging": "n|de stabiele zijliggingen|-",
+"wehbo-hartmassage": "n|de hartmassages|-",
+"wehbo-beademing": "n|de beademingen|-"
 }
