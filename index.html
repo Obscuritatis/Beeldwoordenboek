@@ -2,7 +2,7 @@
 <html lang="nl" data-site="1">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-R+TjieYx4RTVSKB2BdIDH2qzQoI4CnRBtisjLp/e6oQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Qr+KPl1UOA9cvGdVR/aTtkJo2HSucEfcyRdB1scf+E4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A32035">
@@ -772,6 +772,7 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
       <label class="f"><span>Naam of omschrijving (optioneel, alleen zichtbaar in de beheer-app)</span><input id="lg-name" maxlength="40" placeholder="bv. Katrien L. of Keuken 1"></label>
       <button type="button" class="btn primary" id="lg-add">+ Maak een logincode</button>
     </div>
+    <label class="f lg-search"><span>Zoek een naam of code</span><input id="lg-q" type="search" placeholder="Zoek op naam of code" autocomplete="off"></label>
     <p class="lg-meta" id="lg-count"></p>
     <ul class="lg-list" id="lg-list"></ul>
     <div class="lg-test">
@@ -3311,11 +3312,14 @@ async function lgHash(c) { const k = await crypto.subtle.importKey("raw", new Te
 const lgDate = (t) => (t ? new Date(t).toLocaleDateString("nl-BE", { day: "numeric", month: "long", year: "numeric" }) : "");
 let lgConfirm = null;
 function renderLogins() {
-  const l = [...logins].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-  const act = l.filter((x) => x.active !== false).length;
-  $("lg-count").textContent = l.length ? `${l.length} ${l.length === 1 ? "login" : "logins"}, waarvan ${act} actief.` : "Nog geen logins. Maak er hierboven een.";
+  // gesorteerd op naam (zonder naam achteraan, nieuwste eerst), met zoekveld (Johan, 2026-12-09)
+  const all = [...logins].sort((a, b) => (!a.name - !b.name) || String(a.name || "").localeCompare(String(b.name || ""), "nl", { sensitivity: "base" }) || (b.createdAt || 0) - (a.createdAt || 0));
+  const act = all.filter((x) => x.active !== false).length;
+  const q = ($("lg-q").value || "").trim().toLowerCase(), qc = lgNorm(q);
+  const l = q ? all.filter((x) => String(x.name || "").toLowerCase().includes(q) || (qc && lgNorm(x.code || "").includes(qc))) : all;
+  $("lg-count").textContent = !all.length ? "Nog geen logins. Maak er hierboven een." : `${all.length} ${all.length === 1 ? "login" : "logins"}, waarvan ${act} actief.` + (q ? ` ${l.length} gevonden voor "${$("lg-q").value.trim()}".` : "");
   $("lg-list").innerHTML = l.map((x) => { const on = x.active !== false; return `<li class="lg-item${on ? "" : " off"}"><div class="lg-top"><span class="lg-code">${esc(lgFmt(x.code))}</span><span class="lg-st">${on ? "Actief" : "Geblokkeerd"}</span></div>
-    <div class="lg-meta">${x.name ? `<b>${esc(x.name)}</b> · ` : ""}gemaakt op ${esc(lgDate(x.createdAt))}<br>${x.uses ? `${x.uses} keer geopend, laatst op ${esc(lgDate(x.lastUsed))}` : "Nog niet gebruikt"}</div>
+    <div class="lg-meta">${x.name ? `<b>${esc(x.name)}</b> · ` : ""}gemaakt op ${esc(lgDate(x.createdAt))}</div>
     ${lgConfirm === x.id ? `<div class="confirm"><p>Deze code verdwijnt definitief. Wie ermee aangemeld is, wordt afgemeld.</p><div class="row2"><button type="button" class="btn" data-lg-no>Niet verwijderen</button><button type="button" class="btn danger" data-lg-yes="${esc(x.id)}">Ja, verwijderen</button></div></div>`
       : `<div class="lg-btns"><button type="button" class="btn" data-lg-copy="${esc(x.code)}">Kopieer</button><button type="button" class="btn" data-lg-tog="${esc(x.id)}">${on ? "Blokkeer" : "Deblokkeer"}</button><button type="button" class="btn danger" data-lg-del="${esc(x.id)}">Verwijder</button></div>`}</li>`; }).join("");
   const ses = lgSession();
@@ -3344,6 +3348,7 @@ $("lg-add").onclick = async () => {
   const r = { id: "lg" + Date.now().toString(36), code, name: $("lg-name").value.trim().slice(0, 40), active: true, createdAt: Date.now() };
   try { await store.saveLogin(r); logins = logins.filter((x) => x.id !== r.id).concat([r]); $("lg-name").value = ""; renderLogins(); toast("Logincode " + lgFmt(code) + " gemaakt"); } catch (_) { toast("Opslaan lukte niet"); }
 };
+$("lg-q").oninput = () => renderLogins();
 $("lg-list").onclick = async (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.lgCopy) { try { await navigator.clipboard.writeText(lgFmt(b.dataset.lgCopy)); toast("Code gekopieerd"); } catch (_) { toast(lgFmt(b.dataset.lgCopy)); } return; }
