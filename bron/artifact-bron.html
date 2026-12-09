@@ -378,6 +378,7 @@ html body .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0
 .oe-tile.oe-mix{grid-column:1/-1;background:var(--rood-zacht);border-color:color-mix(in srgb,var(--rood) 30%,#fff)}
 .oe-tile:disabled{opacity:.5;cursor:default}
 #oefen.oe-home>.inner>.bar{display:none}
+.oe-ltop{flex-direction:row;align-items:center;margin:12px 0 14px;padding:4px;border-top:0}
 #oefen{overflow-x:hidden}#oefen.oe-wide>.inner{max-width:960px}
 html body #oefen .tile .oe-ldot{display:grid;place-items:center;width:28px;height:28px;font:800 .9rem/1 var(--font-display);font-style:normal;color:#fff;background:color-mix(in srgb,var(--c) 85%,#000)}
 .lpath{position:relative;display:flex;flex-direction:column;gap:12px;margin:8px 0 18px;padding-left:0}
@@ -787,10 +788,10 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
   <div class="inner about">
     <div class="bar"><button class="btn" id="ab-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Terug</button></div>
     <h2 id="ab-title">Over deze app</h2>
+    <div id="ab-langs"></div>
     <p class="ab-lead" id="ab-lead">Het Beeldwoordenboek helpt collega's die Nederlands leren. Je ziet een foto, leest het woord en hoort hoe je het uitspreekt.</p>
     <div class="ab-card" id="ab-contact" hidden><h3 id="ab-c-h">Contact</h3><p id="ab-c-p">Zie je een fout of mis je een woord? Neem contact op met:</p><ul class="ab-people" id="ab-people"></ul><p class="ab-empty" id="ab-empty" hidden>Nog geen contactpersonen. Voeg ze hieronder toe.</p><div id="ab-edit" hidden></div><button type="button" class="btn" id="ab-edit-btn" hidden>Contactpersonen aanpassen</button></div>
     <div id="ab-static"></div>
-    <div id="ab-langs"></div>
     <p class="ab-foot">© 2026 Alexianen Zorggroep Tienen · Beeldwoordenboek</p>
   </div>
 </section>
@@ -2795,6 +2796,8 @@ function oeRestore() {
 function openOefen() { oeSec = null; $("oefen").hidden = false; document.body.style.overflow = "hidden"; oeHub(); syncTabs(); }
 // Taalkeuze onderaan elke pagina (Oefenen, Over deze app): de uitleg verschijnt dan ook in het Frans of Engels.
 const langBar = () => `<div class="langs oe-langs" role="group" aria-label="Vertaling tonen"><p>${bi(OE_UI.help)}</p><div>${[["nl", "Nederlands"], ["fr", "Français"], ["en", "English"]].map(([k, n]) => `<button data-help="${k}" lang="${k}" aria-pressed="${helpLang === k}">${n}</button>`).join("")}</div></div>`;
+// taalkeuze bovenaan (zoals op de startpagina), zodat niemand naar onderen moet scrollen (Johan, 2026-12-09)
+const langTop = () => `<div class="langs oe-langs oe-ltop" role="group" aria-label="${esc(OE_UI.help.nl)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>${[["nl", "Nederlands"], ["fr", "Français"], ["en", "English"]].map(([k, n]) => `<button data-help="${k}" lang="${k}" aria-pressed="${helpLang === k}">${n}</button>`).join("")}</div>`;
 let oeRedo = null, oeSec = null; // oeSec: open onderdeel in Oefenen (null = tegels)
 /* Slim herhalen: een fout beantwoord woord komt terug na 1, dan 3, dan 7 dagen. Per toestel bewaard. */
 const HERH_GAP = [1, 3, 7];
@@ -2819,7 +2822,8 @@ const OE_SEC = {
   sw: { c: "#4F86C6", name: L3("Schrijven", "Écrire", "Writing"), sub: L3("Schrijf zelf woorden en zinnen", "Écris toi-même des mots et des phrases", "Write words and sentences yourself") },
   gr: { c: "#7A6BC2", name: L3("Grammatica", "Grammaire", "Grammar"), sub: L3("Korte lessen over het maken van zinnen", "Courtes leçons pour faire des phrases", "Short lessons on making sentences"), cnt: (k) => L3(`${k} lessen`, `${k} leçons`, `${k} lessons`) },
 };
-function oeSet(html, back) { $("oefen").classList.remove("oe-home", "oe-wide"); oeBack = back || null; $("oe-back").hidden = !back; $("oe-body").innerHTML = html + langBar(); $("oefen").scrollTop = 0; }
+function oeSet(html, back) { $("oefen").classList.remove("oe-home", "oe-wide"); oeBack = back || null; $("oe-back").hidden = !back; if (html.startsWith('<div class="hero oe-hero">')) { const k = html.indexOf("</svg></div>", html.indexOf('class="golf"')) + 12; html = html.slice(0, k) + langTop() + html.slice(k); } else html = langTop() + html;
+  $("oe-body").innerHTML = html; $("oefen").scrollTop = 0; }
 function oeHub() {
   luStop();
   oeMem({ sec: oeSec });
@@ -3181,7 +3185,7 @@ function renderAbout() {
   $("ab-c-h").innerHTML = bi(AB_TX.cH); $("ab-c-p").innerHTML = bi(AB_TX.cP);
   $("ab-static").innerHTML = AB_TX.cards.map(([h, ps]) => `<div class="ab-card"><h3>${bi(h)}</h3>${ps.map((x) => `<p>${bi(x)}</p>`).join("")}</div>`).join("");
   setLabel($("ab-close"), t("back"));
-  $("ab-langs").innerHTML = langBar();
+  $("ab-langs").innerHTML = langTop();
 }
 $("about-link").addEventListener("click", () => { contactsEditing = false; renderContacts(); renderAbout(); });
 $("ab-close").addEventListener("click", () => closeOverlay("about"));
