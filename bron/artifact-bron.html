@@ -378,6 +378,16 @@ html body .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0
 .oe-tile.oe-mix{grid-column:1/-1;background:var(--rood-zacht);border-color:color-mix(in srgb,var(--rood) 30%,#fff)}
 .oe-tile:disabled{opacity:.5;cursor:default}
 #oefen.oe-home>.inner>.bar{display:none}
+/* rode banner bovenaan op de pagina's zonder hero (Johan, 2026-12-09) */
+:is(#oefen,#about,#settings,#quiz,#speech-help,#vt)>.inner>.bar{position:relative;background:var(--rood);color:#fff;width:100vw;box-sizing:border-box;margin:calc(-12px - env(safe-area-inset-top,0px)) 0 0 calc(50% - 50vw);padding:calc(18px + env(safe-area-inset-top,0px)) max(16px,calc(50vw - 280px)) 58px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+:is(#oefen,#about,#settings,#quiz,#speech-help,#vt)>.inner>.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46px;background:var(--bg);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0,120 L0,96 C320,40 760,0 1440,64 L1440,120 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0,120 L0,96 C320,40 760,0 1440,64 L1440,120 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+:is(#oefen,#about,#settings,#quiz,#speech-help,#vt)>.inner>.bar h2{order:-1;flex:1 1 100%;text-align:left;color:#fff;font:800 1.7rem/1.1 var(--font-display);margin:0 0 6px}
+:is(#oefen,#about,#settings,#quiz,#speech-help,#vt)>.inner>.bar h2 .oe-tr{color:#fff;opacity:.9}
+:is(#oefen,#about,#settings,#quiz,#speech-help,#vt)>.inner>.bar .btn{background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:6px 16px;min-height:0;box-shadow:none;font-weight:700}
+:is(#oefen,#about,#settings,#quiz,#speech-help,#vt)>.inner>.bar .btn svg{width:16px;height:16px}
+:is(#oefen,#about,#settings,#quiz,#speech-help,#vt)>.inner>.bar .btn:last-child:not(:first-child){margin-left:auto}
+#about>.inner>.bar .btn{margin-left:0!important}
+#quiz>.inner>.bar .q-score{color:#fff;margin-left:auto;font-weight:700}
 .oe-ltop{flex-direction:row;align-items:center;margin:12px 0 14px;padding:4px;border-top:0}
 #oefen{overflow-x:hidden}#oefen.oe-wide>.inner{max-width:960px}
 html body #oefen .tile .oe-ldot{display:grid;place-items:center;width:28px;height:28px;font:800 .9rem/1 var(--font-display);font-style:normal;color:#fff;background:color-mix(in srgb,var(--c) 85%,#000)}
@@ -396,7 +406,7 @@ html body #oefen .tile .oe-ldot{display:grid;place-items:center;width:28px;heigh
 .lp-st.ok{background:#DDF1E4;color:#1F6B41}.lp-st.nx{background:var(--c);color:#fff}
 .oe-gtiles{margin-top:2px}
 html body .hero.oe-hero{margin:calc(-12px - env(safe-area-inset-top,0px)) 0 14px calc(50% - 50vw);width:100vw;box-sizing:border-box}
-html body .hero.oe-hero .in{padding-bottom:34px}
+html body .hero.oe-hero .in{padding-bottom:58px}
 .oe-hbtns{display:flex;gap:8px;flex:none}.oe-htr{display:block;font:600 1rem var(--font-body);opacity:.9;margin-top:4px}
 .oe-hclose{background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:6px 16px;font:inherit;font-weight:700;cursor:pointer;flex:none}
 .tiles.oe-sec .tile:disabled{opacity:.45;cursor:default}
@@ -786,8 +796,7 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
 </section>
 <section lang="nl" class="overlay" id="about" hidden aria-modal="true" role="dialog" aria-labelledby="ab-title">
   <div class="inner about">
-    <div class="bar"><button class="btn" id="ab-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Terug</button></div>
-    <h2 id="ab-title">Over deze app</h2>
+    <div class="bar"><button class="btn" id="ab-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Terug</button><h2 id="ab-title">Over deze app</h2></div>
     <div id="ab-langs"></div>
     <p class="ab-lead" id="ab-lead">Het Beeldwoordenboek helpt collega's die Nederlands leren. Je ziet een foto, leest het woord en hoort hoe je het uitspreekt.</p>
     <div class="ab-card" id="ab-contact" hidden><h3 id="ab-c-h">Contact</h3><p id="ab-c-p">Zie je een fout of mis je een woord? Neem contact op met:</p><ul class="ab-people" id="ab-people"></ul><p class="ab-empty" id="ab-empty" hidden>Nog geen contactpersonen. Voeg ze hieronder toe.</p><div id="ab-edit" hidden></div><button type="button" class="btn" id="ab-edit-btn" hidden>Contactpersonen aanpassen</button></div>
@@ -810,6 +819,7 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
     <div class="bar">
       <button class="btn" id="q-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Stoppen</button>
       <span class="q-score" id="q-score" aria-live="polite"></span>
+      <h2>Quiz</h2>
     </div>
     <h2 class="q-ask" id="q-title">Welk woord hoort bij de foto?</h2>
     <div class="big-pic" id="q-pic"></div>
