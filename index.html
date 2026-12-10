@@ -2,7 +2,7 @@
 <html lang="nl" data-site="1">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NoBTYQTwlBlMoG/lUHn/La8J/YD5hoagOHYvfjrAVtQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UNvfidBIT5LlqTIxo48NRg7adBO97PiBEphxStWQmsA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A32035">
@@ -1611,6 +1611,7 @@ const SW_T = {
   swzin: { lv: 3, name: L3("Dictee: zinnen", "Dictée : phrases", "Dictation: sentences"), d: L3("Luister en schrijf de hele zin.", "Écoute et écris toute la phrase.", "Listen and write the whole sentence.") },
 };
 const SW_UI = {
+  syn: (w) => L3(`Ook goed! Dat woord betekent hetzelfde. Het woord op deze kaart is: ${w}`, `Juste aussi ! Ce mot a le même sens. Le mot de cette carte est : ${w}`, `Also correct! That word means the same. The word on this card is: ${w}`),
   ph: L3("Schrijf hier", "Écris ici", "Write here"), phZin: L3("Schrijf hier de hele zin", "Écris ici toute la phrase", "Write the whole sentence here"),
   letters: (n) => L3(`${n} letters`, `${n} lettres`, `${n} letters`), hear: L3("Luister opnieuw", "Réécouter", "Listen again"), slow: L3("Trager", "Plus lent", "Slower"),
   hint: L3("Hulp: eerste letter", "Aide : première lettre", "Help: first letter"),
@@ -2994,7 +2995,11 @@ function oeShow() {
       if (run.done || !inp.value.trim()) return;
       const got = inp.value; run.pick = got;
       const want = zin ? r.sentence : r.word, alts = zin ? [] : [spoken(r)];
-      const res = swCheck(got, want, alts), ok = res > 0;
+      // woorden met dezelfde betekenis zijn ook juist (niet bij een dictee: daar schrijf je wat je hoort) (Johan, 2026-12-10)
+      const synA = zin || it.t === "swdic" ? [] : synOf(r).flatMap((x) => [x.say, synBare(x.say)]);
+      let res = swCheck(got, want, alts), viaSyn = false;
+      if (!res && synA.length) { res = swCheck(got, synA[0], synA.slice(1)); viaSyn = res > 0; }
+      const ok = res > 0;
       inp.readOnly = true; inp.classList.add(ok ? "ok" : "bad"); chk.remove(); if (hb && hb.isConnected) hb.remove();
       const full = zin ? r.sentence : it.t === "swvul" ? it.s.replace("___", r.word) : spoken(r);
       it.x = L3(`${spoken(r)} = ${[r.wordFr, r.wordEn].filter(Boolean).join(" · ")}`, `${spoken(r)} = ${r.wordFr || ""}${r.sentenceFr ? `. ${r.sentenceFr}` : ""}`, `${spoken(r)} = ${r.wordEn || ""}${r.sentenceEn ? `. ${r.sentenceEn}` : ""}`);
@@ -3002,7 +3007,8 @@ function oeShow() {
       const extra = document.createElement("div"); extra.className = "sw-cmp";
       let x = "";
       if (!ok) x += `<p class="oe-lbl">${bi(SW_UI.you)}</p><p class="sw-got">${esc(got)}</p><p class="sw-want">${swDiff(got, want, zin)}</p>`;
-      if (res === 1) x += `<p>${bi(SW_UI.acc)}</p><p class="sw-want">${esc(want)}</p>`;
+      if (viaSyn) x += `<p>${bi(SW_UI.syn(spoken(r)))}</p>`;
+      else if (res === 1) x += `<p>${bi(SW_UI.acc)}</p><p class="sw-want">${esc(want)}</p>`;
       if (zin && ok && (!/^\s*[A-ZÀ-Ý]/.test(got) || !/[.?!]\s*$/.test(got))) x += `<p>${bi(SW_UI.cap)}</p>`;
       if (x) { extra.innerHTML = x; $("oe-card").querySelector(".oe-fb").after(extra); }
     };
