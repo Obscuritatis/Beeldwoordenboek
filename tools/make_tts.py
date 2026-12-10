@@ -75,6 +75,16 @@ for r in order:
     if not r.get("word"):
         continue
     r["ttsW"] = get(spoken(r))
+    # andere woorden met dezelfde betekenis (veld syn): "de cinema (vaak in Vlaanderen), de bioscoopzaal"
+    sy = {}
+    for x in re.split(r"[,;]", r.get("syn") or ""):
+        x = re.sub(r"\s*\([^)]*\)\s*$", "", x).strip()
+        if x:
+            sy[x] = get(x)
+    if sy:
+        r["ttsY"] = sy
+    else:
+        r.pop("ttsY", None)
     if (r.get("sentence") or "").strip():
         r["ttsS"] = get(r["sentence"])
     else:
