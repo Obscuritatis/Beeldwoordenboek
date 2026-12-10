@@ -1409,5 +1409,13 @@
 "wb-computer": "n|de computers|-",
 "wb-mail": "n|de mails|het mailtje",
 "wb-uitstapje": "n|de uitstapjes|-",
-"wb-verluchten": "v|ik verlucht|ik verluchtte|ik heb verlucht"
+"wb-verluchten": "v|ik verlucht|ik verluchtte|ik heb verlucht",
+"wplaats-fabriek": "n|de fabrieken|het fabriekje",
+"wplaats-politiebureau": "n|de politiebureaus|-",
+"wplaats-bioscoop": "n|de bioscopen|-",
+"wplaats-garage": "n|de garages|-",
+"wplaats-theater": "n|de theaters|-",
+"wb-cinema": "n|de cinema's|-",
+"wb-politiekantoor": "n|de politiekantoren|-",
+"wb-schouwburg": "n|de schouwburgen|-"
 }

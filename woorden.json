@@ -4195,6 +4195,23 @@
       "ttsS": "tts/f69fa6ff15aa24e6.mp3"
     },
     {
+      "word": "cinema",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Er speelt een mooie film in de cinema.",
+      "wordFr": "le cinéma",
+      "sentenceFr": "Un beau film passe au cinéma.",
+      "wordEn": "cinema",
+      "sentenceEn": "A nice film is showing at the cinema.",
+      "group": "Vrije tijd en hobby's",
+      "pos": "zn",
+      "order": 1497,
+      "id": "wb-cinema",
+      "createdAt": 1796979000005,
+      "ttsW": "tts/348227c79330726b.mp3",
+      "ttsS": "tts/19cfae038a0693d0.mp3"
+    },
+    {
       "word": "coiffeur",
       "article": "de",
       "theme": "woordenboek",
@@ -17271,6 +17288,23 @@
       "ttsS": "tts/c4a84a80749e687c.mp3"
     },
     {
+      "word": "politiekantoor",
+      "article": "het",
+      "theme": "woordenboek",
+      "sentence": "Het politiekantoor is vlak bij het station.",
+      "wordFr": "le commissariat",
+      "sentenceFr": "Le commissariat est près de la gare.",
+      "wordEn": "police station",
+      "sentenceEn": "The police station is near the railway station.",
+      "group": "Wonen en onderweg",
+      "pos": "zn",
+      "order": 1498,
+      "id": "wb-politiekantoor",
+      "createdAt": 1796979000006,
+      "ttsW": "tts/c56f0e678d9bd3de.mp3",
+      "ttsS": "tts/1733c2506d19b5f0.mp3"
+    },
+    {
       "word": "populair",
       "article": "",
       "theme": "woordenboek",
@@ -18831,6 +18865,23 @@
         "de poetshulp": "tts/a12784f0764e6b17.mp3"
       },
       "ttsS": "tts/f7a05ae584830218.mp3"
+    },
+    {
+      "word": "schouwburg",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "In de schouwburg speelt vanavond een toneelstuk.",
+      "wordFr": "le théâtre",
+      "sentenceFr": "Ce soir, il y a une pièce au théâtre.",
+      "wordEn": "theatre",
+      "sentenceEn": "There's a play at the theatre tonight.",
+      "group": "Vrije tijd en hobby's",
+      "pos": "zn",
+      "order": 1499,
+      "id": "wb-schouwburg",
+      "createdAt": 1796979000007,
+      "ttsW": "tts/dbf1356e7a864739.mp3",
+      "ttsS": "tts/5a0045ae3d4a1bda.mp3"
     },
     {
       "word": "schreeuwen",
@@ -35310,6 +35361,27 @@
       "ttsS": "tts/7329a7d963352c1a.mp3"
     },
     {
+      "word": "bioscoop",
+      "article": "de",
+      "theme": "alledaags",
+      "sentence": "Vroeger ging mevrouw elke week naar de bioscoop.",
+      "wordFr": "le cinéma",
+      "sentenceFr": "Autrefois, madame allait au cinéma chaque semaine.",
+      "wordEn": "cinema",
+      "sentenceEn": "The lady used to go to the cinema every week.",
+      "group": "Plaatsen en gebouwen",
+      "syn": "de cinema (vaak in Vlaanderen)",
+      "order": 19,
+      "id": "wplaats-bioscoop",
+      "createdAt": 1796979000002,
+      "image": "media/wplaats-bioscoop.jpg?v=d1fcd6eb",
+      "ttsW": "tts/6d8084e32b4304fd.mp3",
+      "ttsY": {
+        "de cinema": "tts/348227c79330726b.mp3"
+      },
+      "ttsS": "tts/dcd362bc947ed217.mp3"
+    },
+    {
       "word": "boot",
       "article": "de",
       "theme": "alledaags",
@@ -35409,6 +35481,40 @@
       "image": "media/wplaats-eiland.jpg?v=382c5fd4",
       "ttsW": "tts/331e6a17541ae1c0.mp3",
       "ttsS": "tts/74a2a88cc513ba1c.mp3"
+    },
+    {
+      "word": "fabriek",
+      "article": "de",
+      "theme": "alledaags",
+      "sentence": "Meneer werkte vroeger veertig jaar in een fabriek.",
+      "wordFr": "l'usine",
+      "sentenceFr": "Autrefois, monsieur a travaillé quarante ans dans une usine.",
+      "wordEn": "factory",
+      "sentenceEn": "The gentleman used to work in a factory for forty years.",
+      "group": "Plaatsen en gebouwen",
+      "order": 17,
+      "id": "wplaats-fabriek",
+      "createdAt": 1796979000000,
+      "image": "media/wplaats-fabriek.jpg?v=281e644a",
+      "ttsW": "tts/5a25a5f3c7b8e3ee.mp3",
+      "ttsS": "tts/8b4bf047bc8ba4b7.mp3"
+    },
+    {
+      "word": "garage",
+      "article": "de",
+      "theme": "alledaags",
+      "sentence": "De auto van uw zoon staat in de garage.",
+      "wordFr": "le garage",
+      "sentenceFr": "La voiture de votre fils est dans le garage.",
+      "wordEn": "garage",
+      "sentenceEn": "Your son's car is in the garage.",
+      "group": "Plaatsen en gebouwen",
+      "order": 20,
+      "id": "wplaats-garage",
+      "createdAt": 1796979000003,
+      "image": "media/wplaats-garage.jpg?v=287c235f",
+      "ttsW": "tts/ffbe0c0e507e1c98.mp3",
+      "ttsS": "tts/b110089d8ba7c7d2.mp3"
     },
     {
       "word": "gevangenis",
@@ -35512,6 +35618,27 @@
       "ttsS": "tts/8b3ab3f399c4e35c.mp3"
     },
     {
+      "word": "politiebureau",
+      "article": "het",
+      "theme": "alledaags",
+      "sentence": "Uw verloren portemonnee ligt op het politiebureau.",
+      "wordFr": "le commissariat",
+      "sentenceFr": "Votre porte-monnaie perdu est au commissariat.",
+      "wordEn": "police station",
+      "sentenceEn": "Your lost purse is at the police station.",
+      "group": "Plaatsen en gebouwen",
+      "syn": "het politiekantoor (vaak in Vlaanderen)",
+      "order": 18,
+      "id": "wplaats-politiebureau",
+      "createdAt": 1796979000001,
+      "image": "media/wplaats-politiebureau.jpg?v=7a0d6ccf",
+      "ttsW": "tts/3bf18a955efe21a4.mp3",
+      "ttsY": {
+        "het politiekantoor": "tts/c56f0e678d9bd3de.mp3"
+      },
+      "ttsS": "tts/a21715396928d2fa.mp3"
+    },
+    {
       "word": "rivier",
       "article": "de",
       "theme": "alledaags",
@@ -35577,6 +35704,27 @@
       "image": "media/wplaats-slaapkamer.jpg?v=410e059a",
       "ttsW": "tts/ce2cce70c837e9a9.mp3",
       "ttsS": "tts/f5422dc5033607fd.mp3"
+    },
+    {
+      "word": "theater",
+      "article": "het",
+      "theme": "alledaags",
+      "sentence": "Vanavond gaan we met de bewoners naar het theater.",
+      "wordFr": "le théâtre",
+      "sentenceFr": "Ce soir, nous allons au théâtre avec les résidents.",
+      "wordEn": "theatre",
+      "sentenceEn": "Tonight we're going to the theatre with the residents.",
+      "group": "Plaatsen en gebouwen",
+      "syn": "de schouwburg",
+      "order": 21,
+      "id": "wplaats-theater",
+      "createdAt": 1796979000004,
+      "image": "media/wplaats-theater.jpg?v=6f9b0cb4",
+      "ttsW": "tts/8afd785d7d50b332.mp3",
+      "ttsY": {
+        "de schouwburg": "tts/dbf1356e7a864739.mp3"
+      },
+      "ttsS": "tts/ef2693d018e4e2ec.mp3"
     },
     {
       "word": "vliegveld",
@@ -37264,12 +37412,12 @@
       "d3fbc5dd888bac973c03a1ace73bd1a4cec618697f2ac1b92a3301ad203149b9"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "ea37c0ab0aae0ced8150689f4d1c5f151724cbcb186c3598d3cd07bf5e3b9124de14a9913de3",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "a28cd7a618d31106783eca393f6f25b39e1e2e94058871233860c13dfe130fc345d7",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "78a3b4f68860e888c0659ea0b5510b37cff0657242bb302ba0398eaea352efe66c8dc5890d1ee9289085d57523",
-      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "61e847185d58f34b09d0d2f832f6587cf02a0273fefaba08c8ffc68eab8088eb22449339fe31ca9987",
-      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "e8c6deff8b24c67cf87d73974a7a0809571c97975410b6579aa33a568fe49fa3951ea11995a0",
-      "d3fbc5dd888bac973c03a1ace73bd1a4cec618697f2ac1b92a3301ad203149b9": "1d1d73676edbdf08a99a87caf5591fa567d3b3a8be521138f481d2e3f5ff27e7775dae32c916f14408330f"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "fee78899425121f0d4d9a1e0beb5091aaa5bc589a66bf29e120723d180c419e6aa94cdd0a0a4",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "152adb4f940a1b3171a56bfc2c81a51701036d943d473c138de68237d340d54e9660",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "5d69b930db9c86f073c74a6f2addf960938b83cb3bd7f2f12b5b9d6ca79b884169fd9c3c4a0811946c1fdb7167",
+      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "bd04e92a3deb8e9b15d4ca768ffe37166a775ca30864faabe8b6f875f90196397197e0c0351892d126",
+      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "ff798e8d73871945ddb455dfae55c991df8784fe8af102b1a99c33b5b2d65c1429652104d0c0",
+      "d3fbc5dd888bac973c03a1ace73bd1a4cec618697f2ac1b92a3301ad203149b9": "139d60cca281605b82f1df9058899576e2d7cce150feb2bc3df3298a4432f22d0997fbb988266623cda17c"
     }
   }
 }
