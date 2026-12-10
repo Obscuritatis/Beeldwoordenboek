@@ -2,7 +2,7 @@
 <html lang="nl" data-site="1">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Q4M1AuMxy8yCTzUO2oKuzrAKq1F7O0i48fGVPAwdbCY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aVduzN0CeBxqKMHm/VU/HZaENlsE26D8ZWShTkzOyBo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A32035">
@@ -651,6 +651,7 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
         <div class="seg" role="radiogroup" aria-label="Soort">
           <label><input type="radio" name="soort" value="woord" checked><span>woord</span></label>
           <label><input type="radio" name="soort" value="persoon"><span>persoon</span></label>
+          <label><input type="radio" name="soort" value="lichaamsdeel"><span>lichaamsdeel</span></label>
           <label><input type="radio" name="soort" value="gebeurtenis"><span>gebeurtenis</span></label>
           <label><input type="radio" name="soort" value="handeling"><span>handeling</span></label>
           <label><input type="radio" name="soort" value="gevoel"><span>gevoel</span></label>
@@ -1577,11 +1578,11 @@ $("q-next").onclick = () => nextQuestion();
 $("q-close").onclick = () => { stopAudio(); synth && synth.cancel(); closeOverlay("quiz"); };
 
 /* ---------- soort: woord, handeling of gevoel ---------- */
-const SOORT = { woord: { nl: "Woord", fr: "Mot", en: "Word" }, persoon: { nl: "Persoon", fr: "Personne", en: "Person" }, gebeurtenis: { nl: "Gebeurtenis", fr: "Événement", en: "Event" }, handeling: { nl: "Handeling", fr: "Action", en: "Action" }, gevoel: { nl: "Gevoel", fr: "Ressenti", en: "Feeling" } };
+const SOORT = { woord: { nl: "Woord", fr: "Mot", en: "Word" }, persoon: { nl: "Persoon", fr: "Personne", en: "Person" }, lichaamsdeel: { nl: "Lichaamsdeel", fr: "Partie du corps", en: "Body part" }, gebeurtenis: { nl: "Gebeurtenis", fr: "Événement", en: "Event" }, handeling: { nl: "Handeling", fr: "Action", en: "Action" }, gevoel: { nl: "Gevoel", fr: "Ressenti", en: "Feeling" } };
 const soortOf = (r) => (r && SOORT[r.soort] ? r.soort : "woord");
-const isNoun = (r) => ["woord", "persoon", "gebeurtenis"].includes(soortOf(r)); // personen en gebeurtenissen hebben ook de/het (Johan, 7 december)
+const isNoun = (r) => ["woord", "persoon", "lichaamsdeel", "gebeurtenis"].includes(soortOf(r)); // lichaamsdelen zijn geen voorwerpen maar delen van een persoon: eigen soort en tegel (Johan, 10 december) // personen en gebeurtenissen hebben ook de/het (Johan, 7 december)
 const kindOf = (r) => r.group === "Ruimtes" ? "ruimte" : r.echt && soortOf(r) === "woord" ? "werkvloer" : soortOf(r); // echte foto's van de werkvloer: eigen tegel (Johan, 4 december) // ruimtes krijgen een eigen tegel (Johan, 4 december)
-const KINDS = { ruimte: { nl: "Ruimtes", fr: "Locaux", en: "Rooms" }, werkvloer: { nl: "Op de werkvloer", fr: "Sur le lieu de travail", en: "At work", sub: { nl: "Echte foto's van wat we gebruiken", fr: "Vraies photos de ce que nous utilisons", en: "Real photos of what we use" } }, woord: { nl: "Voorwerpen", fr: "Objets", en: "Objects" }, persoon: { nl: "Personen", fr: "Personnes", en: "People" }, gebeurtenis: { nl: "Gebeurtenissen", fr: "Événements", en: "Events" }, handeling: { nl: "Handelingen", fr: "Actions", en: "Actions" }, gevoel: { nl: "Gevoelens", fr: "Ressentis", en: "Feelings" } };
+const KINDS = { ruimte: { nl: "Ruimtes", fr: "Locaux", en: "Rooms" }, werkvloer: { nl: "Op de werkvloer", fr: "Sur le lieu de travail", en: "At work", sub: { nl: "Echte foto's van wat we gebruiken", fr: "Vraies photos de ce que nous utilisons", en: "Real photos of what we use" } }, woord: { nl: "Voorwerpen", fr: "Objets", en: "Objects" }, persoon: { nl: "Personen", fr: "Personnes", en: "People" }, lichaamsdeel: { nl: "Het lichaam", fr: "Le corps", en: "The body" }, gebeurtenis: { nl: "Gebeurtenissen", fr: "Événements", en: "Events" }, handeling: { nl: "Handelingen", fr: "Actions", en: "Actions" }, gevoel: { nl: "Gevoelens", fr: "Ressentis", en: "Feelings" } };
 const themeKinds = (th) => (th === "all" || th === "every" || th === "fav" || th === "woordenboek" ? [] : Object.keys(KINDS).filter((k) => userWords.some((r) => r.theme === th && kindOf(r) === k)));
 // Woordsoort voor het thema Woordenboek (veld pos).
 const POS = {
