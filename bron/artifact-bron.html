@@ -519,7 +519,7 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
 .vorm dt .oe-tr{display:block;font-size:.78rem}
 .vorm dd{margin:0;font-weight:600;font-size:1.02rem}
 .vorm dd button{all:unset;cursor:pointer;border-bottom:1px dotted currentColor}
-.syn ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px}.syn li{font-weight:600;font-size:1.02rem}.syn li button{all:unset;cursor:pointer;border-bottom:1px dotted currentColor}.syn li small{font-weight:400;color:var(--muted);font-size:.82rem}
+.syn ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px}.syn li{font-weight:600;font-size:1.02rem}.syn li button{all:unset;cursor:pointer;border-bottom:1px dotted currentColor}.syn .syn-go{color:var(--rood-tekst);font-weight:700}.syn li small{font-weight:400;color:var(--muted);font-size:.82rem}
 .vorm .vorm-note{margin:8px 0 0;font-size:.85rem}
 .vorm .vorm-note .oe-tr{display:block;font-size:.8rem;color:var(--muted)}
 .fixed-voice{display:block;font-weight:600;margin-bottom:8px}
@@ -1388,10 +1388,20 @@ const synList = (r) => String((r && r.syn) || "").split(/[,;]/).map((x) => x.tri
 const synBare = (t) => String(t || "").toLowerCase().replace(/^(de|het)\s+/, "").trim();
 const synSetC = new WeakMap(), synSet = (r) => synSetC.get(r) || synSetC.set(r, new Set([synBare(r.word), ...synList(r).map((x) => synBare(x.say))].filter(Boolean))).get(r);
 const sameMeaning = (a, b) => { if (!a || !b) return false; const A = synSet(a); return [...synSet(b)].some((w) => A.has(w)); };
+// Wederzijds: staat "de cinema" bij de bioscoop, dan toont de kaart van de cinema ook de bioscoop. Bestaat er een kaart voor het andere woord, dan opent een tik die kaart (Johan, 2026-12-10: eigen foto per woord).
+function synOf(r) {
+  if (!r || r.starter) return [];
+  const out = new Map(), me = synBare(r.word);
+  const add = (say, note, card) => { const k = synBare(say); if (!k || k === me) return; const o = out.get(k); if (!o) out.set(k, { say, note, card }); else { if (!o.card && card) o.card = card; if (!o.note && note) o.note = note; } };
+  const card = (say) => { const k = synBare(say); return userWords.find((x) => x !== r && synBare(x.word) === k && oeVis(x)) || null; };
+  for (const x of synList(r)) add(x.say, x.note, card(x.say));
+  for (const x of userWords) if (x !== r && oeVis(x) && synList(x).some((y) => synBare(y.say) === me)) { add(spoken(x), "", x); for (const y of synList(x)) add(y.say, y.note, card(y.say)); }
+  return [...out.values()];
+}
 function renderSyn(r) {
-  const box = $("v-syn"), l = r && !r.starter ? synList(r) : [];
+  const box = $("v-syn"), l = synOf(r);
   box.hidden = !l.length;
-  box.innerHTML = l.length ? `<h3>${bi(SYN_UI)}</h3><ul>${l.map((x) => `<li><button type="button" data-vsay="${esc(x.say)}">${esc(x.say)}</button>${x.note ? ` <small>${esc(x.note)}</small>` : ""}</li>`).join("")}</ul>` : "";
+  box.innerHTML = l.length ? `<h3>${bi(SYN_UI)}</h3><ul>${l.map((x) => `<li><button type="button" data-vsay="${esc(x.say)}"${x.card ? ` data-vopen="${esc(x.card.id)}"` : ""}>${esc(x.say)}</button>${x.card ? ' <span class="syn-go" aria-hidden="true">›</span>' : ""}${x.note ? ` <small>${esc(x.note)}</small>` : ""}</li>`).join("")}</ul>` : "";
 }
 function renderVorm(r) {
   const box = $("v-vorm"), raw = !r || r.starter ? "" : WVORM[r.id] || "";
@@ -3280,7 +3290,12 @@ $("v-oef").onclick = () => { const r = list[current]; $("v-video").pause(); stop
 $("v-close").onclick = () => { $("v-video").pause(); stopAudio(); synth && synth.cancel(); closeOverlay("view"); renderGrid(); };
 // Het raster pas na sluiten bijwerken, anders verschuift de lijst onder het open woord.
 $("v-fav").onclick = () => { toast(t(toggleFav(list[current]) ? "favAdded" : "favRemoved")); syncViewFav(); };
-$("v-syn").addEventListener("click", (e) => { const b = e.target.closest("[data-vsay]"); if (b) speak(b.dataset.vsay, false, "nl"); });
+$("v-syn").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-vsay]"); if (!b) return;
+  const x = b.dataset.vopen && userWords.find((y) => y.id === b.dataset.vopen);
+  if (!x) { speak(b.dataset.vsay, false, "nl"); return; }
+  $("v-video").pause(); let i = list.indexOf(x); if (i < 0) { list.splice(current + 1, 0, x); i = current + 1; } openView(i);
+});
 $("v-vorm").addEventListener("click", (e) => { const b = e.target.closest("[data-vsay]"); if (b) speak(b.dataset.vsay.replace(/ … /g, " "), false, "nl"); });
 $("v-play").onclick = () => say(list[current], false, viewLang);
 $("v-slow").onclick = () => say(list[current], true, viewLang);
