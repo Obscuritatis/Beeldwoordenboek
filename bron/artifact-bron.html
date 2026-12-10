@@ -1389,13 +1389,16 @@ const synBare = (t) => String(t || "").toLowerCase().replace(/^(de|het)\s+/, "")
 const synSetC = new WeakMap(), synSet = (r) => synSetC.get(r) || synSetC.set(r, new Set([synBare(r.word), ...synList(r).map((x) => synBare(x.say))].filter(Boolean))).get(r);
 const sameMeaning = (a, b) => { if (!a || !b) return false; const A = synSet(a); return [...synSet(b)].some((w) => A.has(w)); };
 // Wederzijds: staat "de cinema" bij de bioscoop, dan toont de kaart van de cinema ook de bioscoop. Bestaat er een kaart voor het andere woord, dan opent een tik die kaart (Johan, 2026-12-10: eigen foto per woord).
+// Nooit bij echte foto's van de werkvloer: dat is vakjargon, los van Nederlands leren (Johan, 2026-12-10).
 function synOf(r) {
-  if (!r || r.starter) return [];
-  const out = new Map(), me = synBare(r.word);
-  const add = (say, note, card) => { const k = synBare(say); if (!k || k === me) return; const o = out.get(k); if (!o) out.set(k, { say, note, card }); else { if (!o.card && card) o.card = card; if (!o.note && note) o.note = note; } };
-  const card = (say) => { const k = synBare(say); return userWords.find((x) => x !== r && synBare(x.word) === k && oeVis(x)) || null; };
+  if (!r || r.starter || r.echt) return [];
+  // exact op woord mét lidwoord, zodat "weer" (opnieuw) niet aan "het weer" (regen, zon) hangt
+  const K = (t) => String(t || "").toLowerCase().replace(/\s+/g, " ").trim(), me = K(spoken(r));
+  const out = new Map();
+  const add = (say, note, card) => { const k = K(say); if (!k || k === me) return; const o = out.get(k); if (!o) out.set(k, { say, note, card }); else { if (!o.card && card) o.card = card; if (!o.note && note) o.note = note; } };
+  const card = (say) => { const k = K(say); return userWords.find((x) => x !== r && !x.echt && K(spoken(x)) === k && oeVis(x)) || null; };
   for (const x of synList(r)) add(x.say, x.note, card(x.say));
-  for (const x of userWords) if (x !== r && oeVis(x) && synList(x).some((y) => synBare(y.say) === me)) { add(spoken(x), "", x); for (const y of synList(x)) add(y.say, y.note, card(y.say)); }
+  for (const x of userWords) if (x !== r && !x.echt && oeVis(x) && synList(x).some((y) => K(y.say) === me)) { add(spoken(x), "", x); for (const y of synList(x)) add(y.say, y.note, card(y.say)); }
   return [...out.values()];
 }
 function renderSyn(r) {
