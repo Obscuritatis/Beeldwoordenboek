@@ -1012,10 +1012,14 @@
       "sentenceEn": "The lady gladly accepts your help.",
       "group": "Veel gebruikte werkwoorden",
       "pos": "ww",
+      "syn": "accepteren",
       "order": 529,
       "id": "wb-aanvaarden",
       "createdAt": 1796287160966,
       "ttsW": "tts/58c6a62560124dde.mp3",
+      "ttsY": {
+        "accepteren": "tts/c06602950f3edf06.mp3"
+      },
       "ttsS": "tts/f82814a0d66babfe.mp3"
     },
     {
@@ -1301,10 +1305,14 @@
       "sentenceEn": "The doctor gives advice.",
       "group": "Woorden voor wat je niet ziet",
       "pos": "zn",
+      "syn": "de raad",
       "order": 317,
       "id": "wb-advies",
       "createdAt": 1796286098557,
       "ttsW": "tts/5f7d06960e7169bd.mp3",
+      "ttsY": {
+        "de raad": "tts/a550f427c4d710ce.mp3"
+      },
       "ttsS": "tts/9eeed181f538a803.mp3"
     },
     {
@@ -1590,10 +1598,14 @@
       "sentenceEn": "We are both coming along.",
       "group": "Hoeveel? Getallen en hoeveelheden",
       "pos": "hv",
+      "syn": "beide",
       "order": 445,
       "id": "wb-allebei",
       "createdAt": 1796286098685,
       "ttsW": "tts/5f6bd93ec2ccf9e7.mp3",
+      "ttsY": {
+        "beide": "tts/2cb1507dc95654cd.mp3"
+      },
       "ttsS": "tts/95232555b102ac7e.mp3"
     },
     {
@@ -2100,10 +2112,14 @@
       "sentenceEn": "She is looking for a job in care.",
       "group": "Woorden voor wat je niet ziet",
       "pos": "zn",
+      "syn": "de job (vaak in Vlaanderen)",
       "order": 1250,
       "id": "wb-baan",
       "createdAt": 1796288178372,
       "ttsW": "tts/4ec0f9e3448338b1.mp3",
+      "ttsY": {
+        "de job": "tts/7068ed0ad8c4ce27.mp3"
+      },
       "ttsS": "tts/5e93b1c9dc2e385a.mp3"
     },
     {
@@ -2933,10 +2949,14 @@
       "sentenceEn": "You can decide for yourself.",
       "group": "Denken, weten, kunnen …",
       "pos": "ww",
+      "syn": "besluiten",
       "order": 365,
       "id": "wb-beslissen",
       "createdAt": 1796286098605,
       "ttsW": "tts/7bb4ef3d2c35e2f2.mp3",
+      "ttsY": {
+        "besluiten": "tts/50c388606a75d0fb.mp3"
+      },
       "ttsS": "tts/fa08d19466606526.mp3"
     },
     {
@@ -2950,10 +2970,14 @@
       "sentenceEn": "The doctor makes the decision.",
       "group": "Woorden voor wat je niet ziet",
       "pos": "zn",
+      "syn": "het besluit",
       "order": 292,
       "id": "wb-beslissing",
       "createdAt": 1796286098532,
       "ttsW": "tts/0d51e7117196a493.mp3",
+      "ttsY": {
+        "het besluit": "tts/cf331319542893ab.mp3"
+      },
       "ttsS": "tts/2306fa7d34acd3a8.mp3"
     },
     {
@@ -3392,10 +3416,14 @@
       "sentenceEn": "The daughter is worried about her mother.",
       "group": "Hoe is het? Eigenschappen",
       "pos": "bn",
+      "syn": "ongerust",
       "order": 1118,
       "id": "wb-bezorgd",
       "createdAt": 1796288178240,
       "ttsW": "tts/4df88c082b48c60e.mp3",
+      "ttsY": {
+        "ongerust": "tts/7195e9869e08d6fe.mp3"
+      },
       "ttsS": "tts/a13bac1e768adfec.mp3"
     },
     {
@@ -3494,10 +3522,14 @@
       "sentenceEn": "It is almost mealtime.",
       "group": "Kleine woordjes",
       "pos": "bw",
+      "syn": "haast",
       "order": 183,
       "id": "wb-bijna",
       "createdAt": 1796220000182,
       "ttsW": "tts/5e2ce7ee377253b0.mp3",
+      "ttsY": {
+        "haast": "tts/2492a478e6930823.mp3"
+      },
       "ttsS": "tts/f32d1705e1f2f359.mp3"
     },
     {
@@ -4922,10 +4954,14 @@
       "sentenceEn": "The call button is close by, next to your hand.",
       "group": "Waar? Plaats en richting",
       "pos": "bw",
+      "syn": "vlakbij",
       "order": 121,
       "id": "wb-dichtbij",
       "createdAt": 1796220000120,
       "ttsW": "tts/b2c8c32a488c1f08.mp3",
+      "ttsY": {
+        "vlakbij": "tts/b5eb102cd0e081ec.mp3"
+      },
       "ttsS": "tts/3979bfba3cce0ab9.mp3"
     },
     {
@@ -5857,10 +5893,14 @@
       "sentenceEn": "Speak simply and calmly with the gentleman.",
       "group": "Hoe is het? Eigenschappen",
       "pos": "bn",
+      "syn": "simpel",
       "order": 723,
       "id": "wb-eenvoudig",
       "createdAt": 1796287161160,
       "ttsW": "tts/c0009eb1024b2168.mp3",
+      "ttsY": {
+        "simpel": "tts/283e20f4f8b9b05c.mp3"
+      },
       "ttsS": "tts/2cc51f8b4ab9e209.mp3"
     },
     {
@@ -6146,10 +6186,14 @@
       "sentenceEn": "Each child got a balloon.",
       "group": "Iemand, iets, niemand …",
       "pos": "vnw",
+      "syn": "ieder",
       "order": 1204,
       "id": "wb-elk",
       "createdAt": 1796288178326,
       "ttsW": "tts/3bff94f001e5bdae.mp3",
+      "ttsY": {
+        "ieder": "tts/a1ce59fcf0afc790.mp3"
+      },
       "ttsS": "tts/31cc76ac4cc803cc.mp3"
     },
     {
@@ -6707,10 +6751,14 @@
       "sentenceEn": "Excuse me, may I come in for a moment?",
       "group": "Beleefd en kort",
       "pos": "uit",
+      "syn": "neem me niet kwalijk",
       "order": 195,
       "id": "wb-excuseer",
       "createdAt": 1796220000194,
       "ttsW": "tts/98a8c2c695e614ec.mp3",
+      "ttsY": {
+        "neem me niet kwalijk": "tts/41c25838453e4986.mp3"
+      },
       "ttsS": "tts/bb3031c7d8e8d243.mp3"
     },
     {
@@ -6979,10 +7027,14 @@
       "sentenceEn": "The phone number is wrong.",
       "group": "Hoe is het? Eigenschappen",
       "pos": "bn",
+      "syn": "verkeerd",
       "order": 243,
       "id": "wb-fout",
       "createdAt": 1796220000242,
       "ttsW": "tts/d5a77f97fcd839b9.mp3",
+      "ttsY": {
+        "verkeerd": "tts/d822a0774be13c5e.mp3"
+      },
       "ttsS": "tts/e8f044c5c9dc0d43.mp3"
     },
     {
@@ -8339,10 +8391,14 @@
       "sentenceEn": "You're welcome, madam.",
       "group": "Beleefd en kort",
       "pos": "uit",
+      "syn": "geen dank",
       "order": 193,
       "id": "wb-graag-gedaan",
       "createdAt": 1796220000192,
       "ttsW": "tts/73761413182b9dd7.mp3",
+      "ttsY": {
+        "geen dank": "tts/33f7c209ca16a801.mp3"
+      },
       "ttsS": "tts/c85f7176dd1111dd.mp3"
     },
     {
@@ -9869,10 +9925,14 @@
       "sentenceEn": "Suddenly the lady fell.",
       "group": "Kleine woordjes",
       "pos": "bw",
+      "syn": "plots (vaak in Vlaanderen)",
       "order": 451,
       "id": "wb-ineens",
       "createdAt": 1796286098691,
       "ttsW": "tts/ec7221a13060e4ce.mp3",
+      "ttsY": {
+        "plots": "tts/c5d9a714f157ebd6.mp3"
+      },
       "ttsS": "tts/f9db56742c1e88c0.mp3"
     },
     {
@@ -9903,10 +9963,14 @@
       "sentenceEn": "All the information is in the file.",
       "group": "Woorden voor wat je niet ziet",
       "pos": "zn",
+      "syn": "de inlichting",
       "order": 289,
       "id": "wb-informatie",
       "createdAt": 1796286098529,
       "ttsW": "tts/1d18f111678b07a3.mp3",
+      "ttsY": {
+        "de inlichting": "tts/3e1ef628fe0a806d.mp3"
+      },
       "ttsS": "tts/a9c0880f1dd1aa85.mp3"
     },
     {
@@ -10039,10 +10103,14 @@
       "sentenceEn": "The gentleman is very interested in football.",
       "group": "Gevoelens en meningen",
       "pos": "zn",
+      "syn": "de belangstelling",
       "order": 706,
       "id": "wb-interesse",
       "createdAt": 1796287161143,
       "ttsW": "tts/c609b66145415f2b.mp3",
+      "ttsY": {
+        "de belangstelling": "tts/a1ccf90735ac1eb4.mp3"
+      },
       "ttsS": "tts/1d0174b427723173.mp3"
     },
     {
@@ -10090,10 +10158,14 @@
       "sentenceEn": "Meanwhile I make the bed.",
       "group": "Wanneer? Woorden over tijd",
       "pos": "bw",
+      "syn": "ondertussen",
       "order": 404,
       "id": "wb-intussen",
       "createdAt": 1796286098644,
       "ttsW": "tts/6ee73b6e50518b94.mp3",
+      "ttsY": {
+        "ondertussen": "tts/b43a8ef64a0c4d67.mp3"
+      },
       "ttsS": "tts/416f0a80ae29df19.mp3"
     },
     {
@@ -10226,10 +10298,14 @@
       "sentenceEn": "What a pity it is raining.",
       "group": "Kleine woordjes",
       "pos": "bn",
+      "syn": "spijtig (vaak in Vlaanderen)",
       "order": 753,
       "id": "wb-jammer",
       "createdAt": 1796287161190,
       "ttsW": "tts/e6e230303ae02b9d.mp3",
+      "ttsY": {
+        "spijtig": "tts/858f0288ad2543b7.mp3"
+      },
       "ttsS": "tts/bdeb211a4a74cd96.mp3"
     },
     {
@@ -10685,10 +10761,14 @@
       "sentenceEn": "You have the choice: soup or salad.",
       "group": "Woorden voor wat je niet ziet",
       "pos": "zn",
+      "syn": "de keus",
       "order": 293,
       "id": "wb-keuze",
       "createdAt": 1796286098533,
       "ttsW": "tts/4a85d299daf4b9a3.mp3",
+      "ttsY": {
+        "de keus": "tts/538502379afa5076.mp3"
+      },
       "ttsS": "tts/a73dda490a56a504.mp3"
     },
     {
@@ -12198,10 +12278,14 @@
       "sentenceEn": "This exercise is easy.",
       "group": "Hoe is het? Eigenschappen",
       "pos": "bn",
+      "syn": "gemakkelijk",
       "order": 1026,
       "id": "wb-makkelijk",
       "createdAt": 1796288178148,
       "ttsW": "tts/c170ebcdd51bacb9.mp3",
+      "ttsY": {
+        "gemakkelijk": "tts/4d30e5b751ea83a9.mp3"
+      },
       "ttsS": "tts/d5aa53c3b143f2f4.mp3"
     },
     {
@@ -12980,10 +13064,14 @@
       "sentenceEn": "One moment, I am coming.",
       "group": "Wanneer? Woorden over tijd",
       "pos": "zn",
+      "syn": "het ogenblik",
       "order": 770,
       "id": "wb-moment",
       "createdAt": 1796287161207,
       "ttsW": "tts/80183aa79535a9f7.mp3",
+      "ttsY": {
+        "het ogenblik": "tts/b407de2046d586e8.mp3"
+      },
       "ttsS": "tts/fde897ba8bcc10c5.mp3"
     },
     {
@@ -13354,10 +13442,14 @@
       "sentenceEn": "Of course you can have some more coffee.",
       "group": "Beleefd en kort",
       "pos": "uit",
+      "syn": "uiteraard",
       "order": 209,
       "id": "wb-natuurlijk",
       "createdAt": 1796220000208,
       "ttsW": "tts/d645df33250fbbef.mp3",
+      "ttsY": {
+        "uiteraard": "tts/bf6d1c18ca6b1633.mp3"
+      },
       "ttsS": "tts/65da4cdfbd8e2b99.mp3"
     },
     {
@@ -13626,10 +13718,14 @@
       "sentenceEn": "The gentleman has eaten nothing today.",
       "group": "Iemand, iets, niemand …",
       "pos": "vnw",
+      "syn": "niks (spreektaal)",
       "order": 63,
       "id": "wb-niets",
       "createdAt": 1796220000062,
       "ttsW": "tts/9f4425ce73084ed6.mp3",
+      "ttsY": {
+        "niks": "tts/e36e96ae8908baba.mp3"
+      },
       "ttsS": "tts/29d8552838d1312e.mp3"
     },
     {
@@ -14595,10 +14691,14 @@
       "sentenceEn": "There has been an accident in the car park.",
       "group": "Woorden voor wat je niet ziet",
       "pos": "zn",
+      "syn": "het ongeval",
       "order": 1308,
       "id": "wb-ongeluk",
       "createdAt": 1796288178430,
       "ttsW": "tts/25fb2afb03b6710e.mp3",
+      "ttsY": {
+        "het ongeval": "tts/474804a614d3ba3f.mp3"
+      },
       "ttsS": "tts/3d6cc028b1b0a5a2.mp3"
     },
     {
@@ -15275,10 +15375,14 @@
       "sentenceEn": "Would you open the door?",
       "group": "Veel gebruikte werkwoorden",
       "pos": "ww",
+      "syn": "openmaken",
       "order": 972,
       "id": "wb-opendoen",
       "createdAt": 1796288178094,
       "ttsW": "tts/8549e37b235b8599.mp3",
+      "ttsY": {
+        "openmaken": "tts/a56e3407c1bfbab7.mp3"
+      },
       "ttsS": "tts/6f60477a34c01469.mp3"
     },
     {
@@ -15496,10 +15600,15 @@
       "sentenceEn": "I will try again.",
       "group": "Kleine woordjes",
       "pos": "bw",
+      "syn": "weer, alweer",
       "order": 452,
       "id": "wb-opnieuw",
       "createdAt": 1796286098692,
       "ttsW": "tts/748e7efa5cc59d12.mp3",
+      "ttsY": {
+        "weer": "tts/a60ae0e9f5b4d5f7.mp3",
+        "alweer": "tts/8bd6bb050db96a2d.mp3"
+      },
       "ttsS": "tts/eb466e03b53191f9.mp3"
     },
     {
@@ -15530,10 +15639,14 @@
       "sentenceEn": "I will write the phone number down for you.",
       "group": "Veel gebruikte werkwoorden",
       "pos": "ww",
+      "syn": "noteren",
       "order": 929,
       "id": "wb-opschrijven",
       "createdAt": 1796288178051,
       "ttsW": "tts/c32d66c538d235d3.mp3",
+      "ttsY": {
+        "noteren": "tts/5e4135a58c39b084.mp3"
+      },
       "ttsS": "tts/93561e52c5a1c91b.mp3"
     },
     {
@@ -17689,10 +17802,14 @@
       "sentenceEn": "Older people are important to society.",
       "group": "Woorden voor wat je niet ziet",
       "pos": "zn",
+      "syn": "de maatschappij",
       "order": 1271,
       "id": "wb-samenleving",
       "createdAt": 1796288178393,
       "ttsW": "tts/8e03e95bab97012f.mp3",
+      "ttsY": {
+        "de maatschappij": "tts/a5ec9a83dd8fd72d.mp3"
+      },
       "ttsS": "tts/4844fd1ac8ca512b.mp3"
     },
     {
@@ -17791,10 +17908,14 @@
       "sentenceEn": "The towels are clean.",
       "group": "Hoe is het? Eigenschappen",
       "pos": "bn",
+      "syn": "proper (vaak in Vlaanderen)",
       "order": 746,
       "id": "wb-schoon",
       "createdAt": 1796287161183,
       "ttsW": "tts/7b1691886e014252.mp3",
+      "ttsY": {
+        "proper": "tts/044b32b2cf9c58f1.mp3"
+      },
       "ttsS": "tts/14c8828b68d565f0.mp3"
     },
     {
@@ -18709,10 +18830,14 @@
       "sentenceEn": "Her husband died last year.",
       "group": "Veel gebruikte werkwoorden",
       "pos": "ww",
+      "syn": "doodgaan",
       "order": 850,
       "id": "wb-sterven",
       "createdAt": 1796288177972,
       "ttsW": "tts/7ce299a1cb916e73.mp3",
+      "ttsY": {
+        "doodgaan": "tts/c02c117b1e6d4998.mp3"
+      },
       "ttsS": "tts/4d93a1ebd6733c29.mp3"
     },
     {
@@ -18845,10 +18970,14 @@
       "sentenceEn": "The music has to stop at nine o'clock.",
       "group": "Denken, weten, kunnen …",
       "pos": "ww",
+      "syn": "ophouden",
       "order": 238,
       "id": "wb-stoppen",
       "createdAt": 1796220000237,
       "ttsW": "tts/dae8863069118e50.mp3",
+      "ttsY": {
+        "ophouden": "tts/f5bd26ce35a00967.mp3"
+      },
       "ttsS": "tts/181523459a1fa5a7.mp3"
     },
     {
@@ -19100,10 +19229,14 @@
       "sentenceEn": "I cannot do two things at the same time.",
       "group": "Kleine woordjes",
       "pos": "bw",
+      "syn": "tegelijkertijd",
       "order": 1155,
       "id": "wb-tegelijk",
       "createdAt": 1796288178277,
       "ttsW": "tts/e3effc4d05db5576.mp3",
+      "ttsY": {
+        "tegelijkertijd": "tts/44fe3a05d6fe3757.mp3"
+      },
       "ttsS": "tts/2e728e2b76579283.mp3"
     },
     {
@@ -19559,10 +19692,14 @@
       "sentenceEn": "During the meal I turn off the television.",
       "group": "Voorzetsels: op, in, naar …",
       "pos": "vz",
+      "syn": "gedurende",
       "order": 143,
       "id": "wb-tijdens",
       "createdAt": 1796220000142,
       "ttsW": "tts/6de51bd862f4d187.mp3",
+      "ttsY": {
+        "gedurende": "tts/283df388e888d68e.mp3"
+      },
       "ttsS": "tts/0675d81af5592cf7.mp3"
     },
     {
@@ -19882,10 +20019,14 @@
       "sentenceEn": "The gentleman walks slowly.",
       "group": "Hoe is het? Eigenschappen",
       "pos": "bn",
+      "syn": "langzaam",
       "order": 329,
       "id": "wb-traag",
       "createdAt": 1796286098569,
       "ttsW": "tts/aea164cdaab539ee.mp3",
+      "ttsY": {
+        "langzaam": "tts/adec3736f1338f9f.mp3"
+      },
       "ttsS": "tts/094fe3aa96e6d345.mp3"
     },
     {
@@ -20409,10 +20550,14 @@
       "sentenceEn": "The lady is often thirsty.",
       "group": "Wanneer? Woorden over tijd",
       "pos": "bw",
+      "syn": "dikwijls (vaak in Vlaanderen)",
       "order": 80,
       "id": "wb-vaak",
       "createdAt": 1796220000079,
       "ttsW": "tts/cc3b2e206d5e7b24.mp3",
+      "ttsY": {
+        "dikwijls": "tts/468da33218b97c56.mp3"
+      },
       "ttsS": "tts/a913de0095e15141.mp3"
     },
     {
@@ -20630,10 +20775,14 @@
       "sentenceEn": "This morning the lady had a fever.",
       "group": "Kleine woordjes",
       "pos": "bw",
+      "syn": "vanochtend",
       "order": 1177,
       "id": "wb-vanmorgen",
       "createdAt": 1796288178299,
       "ttsW": "tts/05978908a5585f69.mp3",
+      "ttsY": {
+        "vanochtend": "tts/3276e375d26d9246.mp3"
+      },
       "ttsS": "tts/ad502471ad8f71e2.mp3"
     },
     {
@@ -21718,10 +21867,14 @@
       "sentenceEn": "I am writing a short report of the night.",
       "group": "Werk en organisatie",
       "pos": "zn",
+      "syn": "het rapport",
       "order": 603,
       "id": "wb-verslag",
       "createdAt": 1796287161040,
       "ttsW": "tts/7f6ee3dc33e1ecab.mp3",
+      "ttsY": {
+        "het rapport": "tts/2d139c8ddd48b692.mp3"
+      },
       "ttsS": "tts/a3e5b7951af616ec.mp3"
     },
     {
@@ -21786,10 +21939,14 @@
       "sentenceEn": "The gentleman hides his sweets in the cupboard.",
       "group": "Veel gebruikte werkwoorden",
       "pos": "ww",
+      "syn": "verbergen",
       "order": 893,
       "id": "wb-verstoppen",
       "createdAt": 1796288178015,
       "ttsW": "tts/51c07620cf8530e2.mp3",
+      "ttsY": {
+        "verbergen": "tts/826757369276a5fb.mp3"
+      },
       "ttsS": "tts/a4c2d55061ce414b.mp3"
     },
     {
@@ -22466,10 +22623,14 @@
       "sentenceEn": "The file is complete.",
       "group": "Hoe is het? Eigenschappen",
       "pos": "bn",
+      "syn": "compleet",
       "order": 1063,
       "id": "wb-volledig",
       "createdAt": 1796288178185,
       "ttsW": "tts/b608747a7d4bf071.mp3",
+      "ttsY": {
+        "compleet": "tts/5eb225cce86823fd.mp3"
+      },
       "ttsS": "tts/be33afe4ebdd2c0c.mp3"
     },
     {
@@ -22925,10 +23086,14 @@
       "sentenceEn": "The gentleman is acting a little strange today.",
       "group": "Hoe is het? Eigenschappen",
       "pos": "bn",
+      "syn": "raar",
       "order": 730,
       "id": "wb-vreemd",
       "createdAt": 1796287161167,
       "ttsW": "tts/a62257cfc111276b.mp3",
+      "ttsY": {
+        "raar": "tts/6ec60c07500cfbfc.mp3"
+      },
       "ttsS": "tts/da64b551f9d5f2d3.mp3"
     },
     {
@@ -22942,10 +23107,14 @@
       "sentenceEn": "That headache is terrible.",
       "group": "Hoe is het? Eigenschappen",
       "pos": "bn",
+      "syn": "verschrikkelijk",
       "order": 1021,
       "id": "wb-vreselijk",
       "createdAt": 1796288178143,
       "ttsW": "tts/671e3209a57c5820.mp3",
+      "ttsY": {
+        "verschrikkelijk": "tts/04a1fc6ca837ed94.mp3"
+      },
       "ttsS": "tts/ebfee311ee98ea09.mp3"
     },
     {
@@ -28701,10 +28870,14 @@
       "sentenceEn": "The gentleman is angry. I listen to him calmly.",
       "group": "Hoe voel je je?",
       "soort": "gevoel",
+      "syn": "kwaad",
       "id": "wgev-boos",
       "createdAt": 1796626803648,
       "image": "media/wgev-boos.jpg?v=a2097904",
       "ttsW": "tts/6f4268039603a502.mp3",
+      "ttsY": {
+        "kwaad": "tts/78b0290d4bc14a9c.mp3"
+      },
       "ttsS": "tts/a4356adc68beb259.mp3"
     },
     {
@@ -28769,10 +28942,14 @@
       "sentenceEn": "The gentleman is calm again.",
       "group": "Hoe voel je je?",
       "soort": "gevoel",
+      "syn": "kalm",
       "id": "wgev-rustig",
       "createdAt": 1796626803650,
       "image": "media/wgev-rustig.jpg?v=27fecc09",
       "ttsW": "tts/7a8700b308cce93a.mp3",
+      "ttsY": {
+        "kalm": "tts/b0bda481eacf8d6e.mp3"
+      },
       "ttsS": "tts/89557fb55fb9adcc.mp3"
     },
     {
@@ -28820,10 +28997,14 @@
       "sentenceEn": "The lady is sad. I'll sit with her for a while.",
       "group": "Hoe voel je je?",
       "soort": "gevoel",
+      "syn": "droevig",
       "id": "wgev-verdrietig",
       "createdAt": 1796626803655,
       "image": "media/wgev-verdrietig.jpg?v=df4717e3",
       "ttsW": "tts/7faa4483361def5c.mp3",
+      "ttsY": {
+        "droevig": "tts/4993fe73e4e49d12.mp3"
+      },
       "ttsS": "tts/ec59d2335f007a2b.mp3"
     },
     {
@@ -34129,10 +34310,14 @@
       "wordEn": "living room",
       "sentenceEn": "In the living room we watch television together.",
       "group": "Kamer en meubels",
+      "syn": "de living (vaak in Vlaanderen)",
       "id": "wplaats-woonkamer",
       "createdAt": 1796771000001,
       "image": "media/wplaats-woonkamer.jpg?v=edd13fd1",
       "ttsW": "tts/10684c20ba428973.mp3",
+      "ttsY": {
+        "de living": "tts/f2a9016e4fb8f6a7.mp3"
+      },
       "ttsS": "tts/93a584d62b091df8.mp3"
     },
     {
@@ -35756,12 +35941,12 @@
       "d3fbc5dd888bac973c03a1ace73bd1a4cec618697f2ac1b92a3301ad203149b9"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "afd909868eb2d23174d6e00214d947dca296bad789b534df6181558a9728b5c4cd3f8dc53965",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "e977be2cfe05f197432a135725293c5b8f0a87654f74a3323af13287799bfa30936e",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "b921ef811c37c8c5b74564181b5276e9d714a2bd8ea78d36e61a4809fad9c66c9afe7e2f10c8f579d0dde3555b",
-      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "45f1de7e1429a3bd84164295d78b29c33c342fc8926cc600d52b5e81894e94f43932a01401891e7019",
-      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "a62b13c2c2590cebf8451adf1474e016f780847b0747e9ef57688dbb133e3088e7d5931f1f9c",
-      "d3fbc5dd888bac973c03a1ace73bd1a4cec618697f2ac1b92a3301ad203149b9": "633e80b88a37562d1fd19cff08c078ce4607fcbbedb7f3794d44aa3b0ff50bdcb90553bd5a9dd2db818fbd"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "8483ed3d79ca6004c5c25487442032c08059f74df6ef9bc0020549ee669331c444517b515d3a",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "f3862020fd8700973b9e2da9749e4575ce24b3ab55f109a20eaaec8434baee43c15d",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "d6d475979f4427a1fb4638f5fcd2c6bf5af22657eb41b8c0295e62ad6eb521095e7edcd0d68d36fcb0384f5875",
+      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "6e4d6216776258e3699fe5edf2e802edb42eb9a31898de0265721fa37dcbf33ad2c6e8899ffcccffa5",
+      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "080dee8ae61a7adc5d31b40a29f13229a2ce5927ee8a0bd0e6fce1163db860b0d4548956287e",
+      "d3fbc5dd888bac973c03a1ace73bd1a4cec618697f2ac1b92a3301ad203149b9": "69ace80e4e71636c5ee42a347c989f80430210d59e2bfe9b30afff791f16a047db72231ccba58e00f4e1ca"
     }
   }
 }

@@ -2,7 +2,7 @@
 <html lang="nl" data-site="1">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Qr+KPl1UOA9cvGdVR/aTtkJo2HSucEfcyRdB1scf+E4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NoBTYQTwlBlMoG/lUHn/La8J/YD5hoagOHYvfjrAVtQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A32035">
@@ -534,6 +534,7 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
 .vorm dt .oe-tr{display:block;font-size:.78rem}
 .vorm dd{margin:0;font-weight:600;font-size:1.02rem}
 .vorm dd button{all:unset;cursor:pointer;border-bottom:1px dotted currentColor}
+.syn ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px}.syn li{font-weight:600;font-size:1.02rem}.syn li button{all:unset;cursor:pointer;border-bottom:1px dotted currentColor}.syn .syn-go{color:var(--rood-tekst);font-weight:700}.syn li small{font-weight:400;color:var(--muted);font-size:.82rem}
 .vorm .vorm-note{margin:8px 0 0;font-size:.85rem}
 .vorm .vorm-note .oe-tr{display:block;font-size:.8rem;color:var(--muted)}
 .fixed-voice{display:block;font-weight:600;margin-bottom:8px}
@@ -612,6 +613,7 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
     </div>
     <p class="src" id="v-src"></p>
     <p class="oe-tip" id="v-tip" hidden></p>
+    <div class="vorm syn" id="v-syn" hidden></div>
     <div class="vorm" id="v-vorm" hidden></div>
     <button class="btn" id="v-oef" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2.5zM8 7h6M8 11h4"/></svg>Oefen dit woord</button>
     <div class="confirm" id="v-hide-confirm" hidden>
@@ -662,6 +664,9 @@ mark.zd{background:#FFE08A;color:inherit;padding:0 4px;border-radius:6px;font-we
         <datalist id="e-group-list"></datalist>
       </label>
       <label class="toggle"><input type="checkbox" id="e-echt"> Echte foto van de werkvloer <span class="hint">Aanvinken voor een foto van een product of voorwerp dat we echt gebruiken. Het woord komt dan bij "Op de werkvloer".</span></label>
+      <label class="f">Andere woorden met dezelfde betekenis <span class="hint">Niet verplicht. Met lidwoord, gescheiden door een komma. Een uitleg kan tussen haakjes, bijvoorbeeld: de cinema (vaak in Vlaanderen), de bioscoopzaal</span>
+        <input type="text" id="e-syn" autocomplete="off" placeholder="bijvoorbeeld: de cinema (vaak in Vlaanderen), de bioscoopzaal">
+      </label>
       <label class="f">Voorbeeldzin <span class="hint">Niet verplicht. Een korte zin helpt om het woord te leren gebruiken.</span>
         <textarea id="e-sentence" rows="2" placeholder="bijvoorbeeld: Met de brandblusser blus je een klein vuur."></textarea>
       </label>
@@ -962,7 +967,7 @@ let ttsIdx = null, ttsSrc = null;
 function ttsFile(text) {
   if (ttsSrc !== userWords) {
     ttsSrc = userWords; ttsIdx = new Map();
-    for (const r of userWords || []) { if (r.ttsW) ttsIdx.set(spoken(r).trim(), r.ttsW); if (r.ttsS && r.sentence) ttsIdx.set(r.sentence.trim(), r.ttsS); }
+    for (const r of userWords || []) { if (r.ttsW) ttsIdx.set(spoken(r).trim(), r.ttsW); if (r.ttsS && r.sentence) ttsIdx.set(r.sentence.trim(), r.ttsS); if (r.ttsY) for (const k in r.ttsY) ttsIdx.set(k, r.ttsY[k]); }
   }
   return ttsIdx.get(String(text || "").trim()) || null;
 }
@@ -1317,7 +1322,7 @@ function renderGrid() {
   if (kinds.length > 1 && !kind && !query.trim()) { renderSub(); $("subchips").hidden = true; renderKindTiles(kinds); return; }
   const q = query.trim().toLowerCase();
   const gs = renderSub();
-  list = allWords().filter((r) => (filter === "all" || filter === "every" || (filter === "fav" ? isFav(r) : r.theme === filter)) && (!kind || q || (!r.starter && kindOf(r) === kind)) && (!sub || q || (r.group || "~") === sub) && (!q || [spoken(r), r.wordFr, r.wordEn].some((t) => t && t.toLowerCase().includes(q))));
+  list = allWords().filter((r) => (filter === "all" || filter === "every" || (filter === "fav" ? isFav(r) : r.theme === filter)) && (!kind || q || (!r.starter && kindOf(r) === kind)) && (!sub || q || (r.group || "~") === sub) && (!q || [spoken(r), r.wordFr, r.wordEn, r.syn].some((t) => t && t.toLowerCase().includes(q))));
   const heads = gs.length && !q;
   if (heads) list.sort((a, b) => (a.starter ? 1 : 0) - (b.starter ? 1 : 0) || (a.starter ? 0 : byGroup(a, b)));
   else if (filter === "feest" && !q) list.sort(byGroup); // feestkalender: in de volgorde van het jaar (veld order)
@@ -1373,7 +1378,7 @@ function openView(i) {
   { const s = soortOf(r), ps = posOf(r); const ec = r.echt && s === "woord" && !ps; $("v-soort").hidden = !!r.starter || (s === "woord" && !ps && !ec); $("v-soort").textContent = ec ? flat(both("📷 Echte foto van de werkvloer", { fr: "📷 Vraie photo du lieu de travail", en: "📷 Real photo from work" }[helpLang])) : ps ? flat(both(POS[ps].nl, POS[ps][helpLang])) : flat(both(SOORT[s].nl, SOORT[s][helpLang])); }
   { const tip = oeWordTip(r); $("v-tip").innerHTML = tip ? bi(tip) : ""; $("v-tip").hidden = !tip;
     $("v-oef").hidden = !(oeOk(r) && oeItems([r]).length); }
-  renderVorm(r);
+  renderSyn(r); renderVorm(r);
   $("v-prev").disabled = i <= 0; $("v-next").disabled = i >= list.length - 1;
   $("view").hidden = false; document.body.style.overflow = "hidden";
 }
@@ -1392,6 +1397,30 @@ const VORM_UI = {
   ve: { nl: "Vergelijken (meer)", fr: "Comparer (plus)", en: "Comparing (more)" },
   ot: { nl: "Het meest", fr: "Le plus", en: "The most" },
 };
+// Woorden met dezelfde betekenis (veld syn, bv. "de cinema (vaak in Vlaanderen), de bioscoopzaal"): één kaart per betekenis (Johan, 2026-12-09).
+const SYN_UI = { nl: "Andere woorden, zelfde betekenis", fr: "Autres mots, même sens", en: "Other words, same meaning" };
+const synList = (r) => String((r && r.syn) || "").split(/[,;]/).map((x) => x.trim()).filter(Boolean).map((x) => { const m = x.match(/^(.*?)\s*\(([^)]*)\)\s*$/); return m ? { say: m[1].trim(), note: m[2].trim() } : { say: x, note: "" }; }).filter((x) => x.say);
+const synBare = (t) => String(t || "").toLowerCase().replace(/^(de|het)\s+/, "").trim();
+const synSetC = new WeakMap(), synSet = (r) => synSetC.get(r) || synSetC.set(r, new Set([synBare(r.word), ...synList(r).map((x) => synBare(x.say))].filter(Boolean))).get(r);
+const sameMeaning = (a, b) => { if (!a || !b) return false; const A = synSet(a); return [...synSet(b)].some((w) => A.has(w)); };
+// Wederzijds: staat "de cinema" bij de bioscoop, dan toont de kaart van de cinema ook de bioscoop. Bestaat er een kaart voor het andere woord, dan opent een tik die kaart (Johan, 2026-12-10: eigen foto per woord).
+// Nooit bij echte foto's van de werkvloer: dat is vakjargon, los van Nederlands leren (Johan, 2026-12-10).
+function synOf(r) {
+  if (!r || r.starter || r.echt) return [];
+  // exact op woord mét lidwoord, zodat "weer" (opnieuw) niet aan "het weer" (regen, zon) hangt
+  const K = (t) => String(t || "").toLowerCase().replace(/\s+/g, " ").trim(), me = K(spoken(r));
+  const out = new Map();
+  const add = (say, note, card) => { const k = K(say); if (!k || k === me) return; const o = out.get(k); if (!o) out.set(k, { say, note, card }); else { if (!o.card && card) o.card = card; if (!o.note && note) o.note = note; } };
+  const card = (say) => { const k = K(say); return userWords.find((x) => x !== r && !x.echt && K(spoken(x)) === k && oeVis(x)) || null; };
+  for (const x of synList(r)) add(x.say, x.note, card(x.say));
+  for (const x of userWords) if (x !== r && !x.echt && oeVis(x) && synList(x).some((y) => K(y.say) === me)) { add(spoken(x), "", x); for (const y of synList(x)) add(y.say, y.note, card(y.say)); }
+  return [...out.values()];
+}
+function renderSyn(r) {
+  const box = $("v-syn"), l = synOf(r);
+  box.hidden = !l.length;
+  box.innerHTML = l.length ? `<h3>${bi(SYN_UI)}</h3><ul>${l.map((x) => `<li><button type="button" data-vsay="${esc(x.say)}"${x.card ? ` data-vopen="${esc(x.card.id)}"` : ""}>${esc(x.say)}</button>${x.card ? ' <span class="syn-go" aria-hidden="true">›</span>' : ""}${x.note ? ` <small>${esc(x.note)}</small>` : ""}</li>`).join("")}</ul>` : "";
+}
 function renderVorm(r) {
   const box = $("v-vorm"), raw = !r || r.starter ? "" : WVORM[r.id] || "";
   const art = r && (r.article === "de" || r.article === "het") ? r.article : "";
@@ -1514,7 +1543,7 @@ function nextQuestion() {
   const pool = quizPool();
   if (!qDeck.length) qDeck = shuffle(pool.slice());
   qCur = qDeck.pop();
-  const others = shuffle(pool.filter((r) => spoken(r) !== spoken(qCur))).slice(0, 2);
+  const others = shuffle(pool.filter((r) => spoken(r) !== spoken(qCur) && !sameMeaning(r, qCur))).slice(0, 2);
   const opts = shuffle([qCur, ...others]);
   $("q-pic").innerHTML = qCur.starter ? PICTOS[qCur.word] : `<img src="${esc(store.imageUrl(qCur))}" alt="">`;
   $("q-opts").innerHTML = opts.map((r) => `<button class="q-opt" data-ok="${r === qCur}">${wordHtml(r)}</button>`).join("");
@@ -2741,7 +2770,7 @@ function oePick(list, ok, k) {
 function oeBet(r) {
   if (!r.wordFr && !r.wordEn) return null;
   const mine = oeTok(r);
-  const okX = (x) => posOf(x) && x.id !== r.id && x.word !== r.word && (x.wordFr || x.wordEn) && ![...oeTok(x)].some((w) => mine.has(w));
+  const okX = (x) => posOf(x) && x.id !== r.id && x.word !== r.word && !sameMeaning(x, r) && (x.wordFr || x.wordEn) && ![...oeTok(x)].some((w) => mine.has(w));
   const same = r.group ? oePick(userWords, (x) => x.group === r.group && okX(x) && oeVis(x), 1) : [];
   const opts = same.concat(oePick(userWords, (x) => !(x.group && x.group === r.group) && okX(x) && oeVis(x), 2 - same.length));
   return opts.length < 2 ? null : { t: "bet", r, opts: [r.id, ...opts.map((x) => x.id)] };
@@ -2754,7 +2783,7 @@ function oeWb(r) {
   const p = posOf(r); if (!p || p === "uit") return null;
   const g = oeGap(r); if (!g) return null;
   const atEnd = /___[.?!]?$/.test(g), cap = g.startsWith("___");
-  const okX = (x) => { const q = posOf(x); return q && x.id !== r.id && x.word.toLowerCase() !== r.word.toLowerCase() && !x.word.includes(" ") && ["vnw", "vw", "vz", "vrw", "zn"].includes(q) && OE_FAM[q] !== OE_FAM[p] && !(x.group && x.group === r.group) && !OE_NOFOUT.test(x.group || "") && !/^(u|dat|die|zijn|haar|fout|dag|voor|na|tijd)$/i.test(x.word) && !(atEnd && (q === "vz" || q === "vrw" || q === "zn")); };
+  const okX = (x) => { const q = posOf(x); return q && x.id !== r.id && x.word.toLowerCase() !== r.word.toLowerCase() && !sameMeaning(x, r) && !x.word.includes(" ") && ["vnw", "vw", "vz", "vrw", "zn"].includes(q) && OE_FAM[q] !== OE_FAM[p] && !(x.group && x.group === r.group) && !OE_NOFOUT.test(x.group || "") && !/^(u|dat|die|zijn|haar|fout|dag|voor|na|tijd)$/i.test(x.word) && !(atEnd && (q === "vz" || q === "vrw" || q === "zn")); };
   const pick = oePick(userWords, okX, 2); if (pick.length < 2) return null;
   const C = (w) => (cap ? w.charAt(0).toUpperCase() + w.slice(1) : w);
   return { t: "wb", r, s: g, ans: C(r.word), opts: [C(r.word), ...pick.map((x) => C(x.word))] };
@@ -2943,7 +2972,7 @@ function oeShow() {
     h += `<div class="oe-betq"><p class="oe-q" lang="nl">${esc(spoken(r))}</p><button class="oe-listen" id="oe-bet-say" aria-label="${esc(t("listen"))}">${OE_SPK}</button></div><p class="oe-muted">${bi(OE_UI.betQ)}</p><div class="oe-opts">${shuffle(it.opts.slice()).map((id) => oeById(id)).filter(Boolean).map((x) => `<button class="oe-opt" data-v="${esc(x.id)}">${esc(lab(x))}</button>`).join("")}</div>`;
   } else if (it.t === "vul") {
     const rImg = store.imageUrl(r), pool = userWords.filter((x) => oeHasPic(x) && oeVis(x) && x.id !== r.id && x.word !== r.word && store.imageUrl(x) !== rImg);
-    const ok = pool.filter((x) => oeKind(x) !== oeKind(r) && oeKind(x) !== "-" && !(r.group && x.group === r.group) && oeGap(x) !== it.s && it.s.replace("___", x.word) !== x.sentence);
+    const ok = pool.filter((x) => !sameMeaning(x, r) && oeKind(x) !== oeKind(r) && oeKind(x) !== "-" && !(r.group && x.group === r.group) && oeGap(x) !== it.s && it.s.replace("___", x.word) !== x.sentence);
     const same = shuffle(ok.filter((x) => x.theme === r.theme)), rest = shuffle(ok.filter((x) => x.theme !== r.theme));
     const opts = shuffle([r, ...same.slice(0, 1).concat(rest).slice(0, 2)]);
     h += `<p class="oe-q">${gap(it.s)}</p><div class="oe-opts pics">${opts.map((x) => `<button class="oe-opt" data-v="${esc(x.id)}">${img(x)}<span>${esc(x.word)}</span></button>`).join("")}</div>`;
@@ -3107,6 +3136,7 @@ function openEditor(rec) {
   $("e-uitleg").value = rec ? rec.uitleg || "" : ""; $("e-uitleg-fr").value = rec ? rec.uitlegFr || "" : ""; $("e-uitleg-en").value = rec ? rec.uitlegEn || "" : "";
   fillGroupList();
   $("e-sentence").value = rec ? rec.sentence || "" : "";
+  $("e-syn").value = rec ? rec.syn || "" : "";
   $("e-word-fr").value = rec ? rec.wordFr || "" : ""; $("e-sentence-fr").value = rec ? rec.sentenceFr || "" : "";
   $("e-word-en").value = rec ? rec.wordEn || "" : ""; $("e-sentence-en").value = rec ? rec.sentenceEn || "" : "";
   const u = rec ? store.imageUrl(rec) : "";
@@ -3278,6 +3308,12 @@ $("v-oef").onclick = () => { const r = list[current]; $("v-video").pause(); stop
 $("v-close").onclick = () => { $("v-video").pause(); stopAudio(); synth && synth.cancel(); closeOverlay("view"); renderGrid(); };
 // Het raster pas na sluiten bijwerken, anders verschuift de lijst onder het open woord.
 $("v-fav").onclick = () => { toast(t(toggleFav(list[current]) ? "favAdded" : "favRemoved")); syncViewFav(); };
+$("v-syn").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-vsay]"); if (!b) return;
+  const x = b.dataset.vopen && userWords.find((y) => y.id === b.dataset.vopen);
+  if (!x) { speak(b.dataset.vsay, false, "nl"); return; }
+  $("v-video").pause(); let i = list.indexOf(x); if (i < 0) { list.splice(current + 1, 0, x); i = current + 1; } openView(i);
+});
 $("v-vorm").addEventListener("click", (e) => { const b = e.target.closest("[data-vsay]"); if (b) speak(b.dataset.vsay.replace(/ … /g, " "), false, "nl"); });
 $("v-play").onclick = () => say(list[current], false, viewLang);
 $("v-slow").onclick = () => say(list[current], true, viewLang);
@@ -3479,6 +3515,7 @@ $("e-form").addEventListener("submit", async (e) => {
   const rec = { ...(editRec || {}), id, word, article: art, theme: $("e-theme").value, group: $("e-group").value.trim().replace(/\s+/g, " "), sentence: $("e-sentence").value.trim(), wordFr: $("e-word-fr").value.trim(), sentenceFr: $("e-sentence-fr").value.trim(), wordEn: $("e-word-en").value.trim(), sentenceEn: $("e-sentence-en").value.trim(), createdAt: editRec ? editRec.createdAt : Date.now(), hasAudio: hasAudioNow(), hasVideo: hasVideoNow(), soort: document.querySelector('input[name=soort]:checked').value };
   if (rec.soort === "woord") delete rec.soort;
   if ($("e-echt").checked) rec.echt = true; else delete rec.echt;
+  { const v = $("e-syn").value.trim().replace(/\s+/g, " "); if (v) rec.syn = v; else delete rec.syn; }
   [["wanneer", "e-wanneer"], ["wanneerFr", "e-wanneer-fr"], ["wanneerEn", "e-wanneer-en"], ["uitleg", "e-uitleg"], ["uitlegFr", "e-uitleg-fr"], ["uitlegEn", "e-uitleg-en"]].forEach(([k, id]) => { const v = $(id).value.trim(); if (v) rec[k] = v; else delete rec[k]; });
   const audio = newAudio ? newAudio : (audioRemoved ? "remove" : null);
   const video = newVideo ? newVideo : (videoRemoved ? "remove" : null);
