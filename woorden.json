@@ -1067,10 +1067,14 @@
       "sentenceEn": "The new colleague is very kind.",
       "group": "Hoe is het? Eigenschappen",
       "pos": "bn",
+      "syn": "vriendelijk (vaak in Vlaanderen)",
       "order": 1023,
       "id": "wb-aardig",
       "createdAt": 1796288178145,
       "ttsW": "tts/0a3959ab1e868528.mp3",
+      "ttsY": {
+        "vriendelijk": "tts/d06f8649584e61a4.mp3"
+      },
       "ttsS": "tts/4cdbedca02d7adba.mp3"
     },
     {
@@ -1501,6 +1505,23 @@
       "createdAt": 1796287160956,
       "ttsW": "tts/5c375504fe3f6a85.mp3",
       "ttsS": "tts/e86ac40fbe35011e.mp3"
+    },
+    {
+      "word": "ajuin",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "De kok snijdt een ajuin voor de soep.",
+      "wordFr": "l'oignon",
+      "sentenceFr": "Le cuisinier coupe un oignon pour la soupe.",
+      "wordEn": "onion",
+      "sentenceEn": "The cook is chopping an onion for the soup.",
+      "group": "Eten",
+      "pos": "zn",
+      "order": 1467,
+      "id": "wb-ajuin",
+      "createdAt": 1796900000028,
+      "ttsW": "tts/e4647d7a105cd5f1.mp3",
+      "ttsS": "tts/e814aea48a53eb4a.mp3"
     },
     {
       "word": "akkoord",
@@ -1983,6 +2004,23 @@
       "ttsS": "tts/9fb0fd327cf10dcc.mp3"
     },
     {
+      "word": "appelsien",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Zal ik een appelsien voor u schillen?",
+      "wordFr": "l'orange",
+      "sentenceFr": "Voulez-vous que je vous épluche une orange ?",
+      "wordEn": "orange",
+      "sentenceEn": "Shall I peel an orange for you?",
+      "group": "Eten",
+      "pos": "zn",
+      "order": 1443,
+      "id": "wb-appelsien",
+      "createdAt": 1796900000004,
+      "ttsW": "tts/a2c0ed5e4785177d.mp3",
+      "ttsS": "tts/b492afee90d5bbd7.mp3"
+    },
+    {
       "word": "april",
       "article": "",
       "theme": "woordenboek",
@@ -2032,6 +2070,27 @@
       "createdAt": 1796288178402,
       "ttsW": "tts/73280cd074106b8b.mp3",
       "ttsS": "tts/a24f6fcf60788e5e.mp3"
+    },
+    {
+      "word": "arts",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "De arts komt vanmiddag langs voor uw rug.",
+      "wordFr": "le médecin",
+      "sentenceFr": "Le médecin passe cet après-midi pour votre dos.",
+      "wordEn": "doctor",
+      "sentenceEn": "The doctor is coming by this afternoon for your back.",
+      "group": "Gezondheid en zorg",
+      "pos": "zn",
+      "syn": "de dokter (vaak in Vlaanderen)",
+      "order": 1455,
+      "id": "wb-arts",
+      "createdAt": 1796900000016,
+      "ttsW": "tts/56c8dede8990cedc.mp3",
+      "ttsY": {
+        "de dokter": "tts/0361b46a29d21f18.mp3"
+      },
+      "ttsS": "tts/885243041f65802f.mp3"
     },
     {
       "word": "attest",
@@ -2208,6 +2267,23 @@
       "ttsS": "tts/031b12232133910f.mp3"
     },
     {
+      "word": "bedankt",
+      "article": "",
+      "theme": "woordenboek",
+      "sentence": "Bedankt voor uw hulp!",
+      "wordFr": "merci",
+      "sentenceFr": "Merci pour votre aide !",
+      "wordEn": "thanks",
+      "sentenceEn": "Thanks for your help!",
+      "group": "Beleefd en kort",
+      "pos": "uit",
+      "order": 1482,
+      "id": "wb-bedankt",
+      "createdAt": 1796900000043,
+      "ttsW": "tts/cb9f64779dab739f.mp3",
+      "ttsS": "tts/857a1bbee53a1de1.mp3"
+    },
+    {
       "word": "bedenken",
       "article": "",
       "theme": "woordenboek",
@@ -2286,10 +2362,14 @@
       "sentenceEn": "The gentleman used to have his own company.",
       "group": "Woorden voor wat je niet ziet",
       "pos": "zn",
+      "syn": "de firma (vaak in Vlaanderen)",
       "order": 1244,
       "id": "wb-bedrijf",
       "createdAt": 1796288178366,
       "ttsW": "tts/7e5b9d14971fda20.mp3",
+      "ttsY": {
+        "de firma": "tts/a12f7788127ae0eb.mp3"
+      },
       "ttsS": "tts/b983ee630d0e6802.mp3"
     },
     {
@@ -2308,6 +2388,27 @@
       "createdAt": 1796288178401,
       "ttsW": "tts/44ff665de6ebd0fe.mp3",
       "ttsS": "tts/c6fee2c7601628de.mp3"
+    },
+    {
+      "word": "begane grond",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "De cafetaria is op de begane grond.",
+      "wordFr": "le rez-de-chaussée",
+      "sentenceFr": "La cafétéria est au rez-de-chaussée.",
+      "wordEn": "ground floor",
+      "sentenceEn": "The cafeteria is on the ground floor.",
+      "group": "Waar? Plaats en richting",
+      "pos": "zn",
+      "syn": "het gelijkvloers (vaak in Vlaanderen)",
+      "order": 1486,
+      "id": "wb-begane-grond",
+      "createdAt": 1796900000047,
+      "ttsW": "tts/6c929ed45035e11a.mp3",
+      "ttsY": {
+        "het gelijkvloers": "tts/c22776911489e747.mp3"
+      },
+      "ttsS": "tts/8557e80f01950d7f.mp3"
     },
     {
       "word": "begeleiden",
@@ -2354,11 +2455,36 @@
       "sentenceEn": "The activity is going to begin at two o'clock.",
       "group": "Denken, weten, kunnen …",
       "pos": "ww",
+      "syn": "starten",
       "order": 237,
       "id": "wb-beginnen",
       "createdAt": 1796220000236,
       "ttsW": "tts/1ace6176613fccb2.mp3",
+      "ttsY": {
+        "starten": "tts/c2471425d03a41fc.mp3"
+      },
       "ttsS": "tts/9e0056779da4a6d2.mp3"
+    },
+    {
+      "word": "begraafplaats",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Met Allerheiligen gaan veel mensen naar de begraafplaats.",
+      "wordFr": "le cimetière",
+      "sentenceFr": "À la Toussaint, beaucoup de gens vont au cimetière.",
+      "wordEn": "cemetery",
+      "sentenceEn": "On All Saints' Day many people go to the cemetery.",
+      "group": "Wonen en onderweg",
+      "pos": "zn",
+      "syn": "het kerkhof (vaak in Vlaanderen)",
+      "order": 1454,
+      "id": "wb-begraafplaats",
+      "createdAt": 1796900000015,
+      "ttsW": "tts/abd7e0a8c6f71221.mp3",
+      "ttsY": {
+        "het kerkhof": "tts/7bcc123ce3c22ba9.mp3"
+      },
+      "ttsS": "tts/445bddeef76f864d.mp3"
     },
     {
       "word": "begrafenis",
@@ -2388,10 +2514,15 @@
       "sentenceEn": "The gentleman cannot understand the doctor well.",
       "group": "Denken, weten, kunnen …",
       "pos": "ww",
+      "syn": "verstaan (vaak in Vlaanderen), snappen",
       "order": 227,
       "id": "wb-begrijpen",
       "createdAt": 1796220000226,
       "ttsW": "tts/d5009503a2beff2d.mp3",
+      "ttsY": {
+        "verstaan": "tts/6041a2181ab19627.mp3",
+        "snappen": "tts/f17c1de909602f70.mp3"
+      },
       "ttsS": "tts/ea4f2243c5382dfe.mp3"
     },
     {
@@ -3635,6 +3766,23 @@
       "ttsS": "tts/e1c94ffcbfa074dd.mp3"
     },
     {
+      "word": "biscuitje",
+      "article": "het",
+      "theme": "woordenboek",
+      "sentence": "Bij de koffie krijgt u een biscuitje.",
+      "wordFr": "le biscuit",
+      "sentenceFr": "Avec le café, vous recevez un biscuit.",
+      "wordEn": "biscuit",
+      "sentenceEn": "You get a biscuit with your coffee.",
+      "group": "Eten",
+      "pos": "zn",
+      "order": 1447,
+      "id": "wb-biscuitje",
+      "createdAt": 1796900000008,
+      "ttsW": "tts/61c1fbd060124951.mp3",
+      "ttsS": "tts/cf1abb686eae44a3.mp3"
+    },
+    {
       "word": "bleek",
       "article": "",
       "theme": "woordenboek",
@@ -3786,6 +3934,27 @@
       "createdAt": 1796287161090,
       "ttsW": "tts/1927b36813d47c05.mp3",
       "ttsS": "tts/34399d7e2e987100.mp3"
+    },
+    {
+      "word": "bordspel",
+      "article": "het",
+      "theme": "woordenboek",
+      "sentence": "Speelt u mee met een bordspel?",
+      "wordFr": "le jeu de société",
+      "sentenceFr": "Vous jouez avec nous à un jeu de société ?",
+      "wordEn": "board game",
+      "sentenceEn": "Will you join us for a board game?",
+      "group": "Vrije tijd en hobby's",
+      "pos": "zn",
+      "syn": "het gezelschapsspel",
+      "order": 1468,
+      "id": "wb-bordspel",
+      "createdAt": 1796900000029,
+      "ttsW": "tts/3a7ff8002c17ac08.mp3",
+      "ttsY": {
+        "het gezelschapsspel": "tts/139c688fae324a94.mp3"
+      },
+      "ttsS": "tts/ffb92646c008b532.mp3"
     },
     {
       "word": "bouwen",
@@ -4026,6 +4195,23 @@
       "ttsS": "tts/f69fa6ff15aa24e6.mp3"
     },
     {
+      "word": "coiffeur",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Morgen komt de coiffeur om uw haar te knippen.",
+      "wordFr": "le coiffeur",
+      "sentenceFr": "Demain, le coiffeur vient vous couper les cheveux.",
+      "wordEn": "hairdresser",
+      "sentenceEn": "Tomorrow the hairdresser comes to cut your hair.",
+      "group": "Verzorging",
+      "pos": "zn",
+      "order": 1458,
+      "id": "wb-coiffeur",
+      "createdAt": 1796900000019,
+      "ttsW": "tts/8e173330dae4441e.mp3",
+      "ttsS": "tts/6d89012b89cd45e0.mp3"
+    },
+    {
       "word": "communicatie",
       "article": "de",
       "theme": "woordenboek",
@@ -4075,6 +4261,27 @@
       "createdAt": 1796288178252,
       "ttsW": "tts/5eb225cce86823fd.mp3",
       "ttsS": "tts/d54dca2e035fea08.mp3"
+    },
+    {
+      "word": "computer",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Ik zet uw zorgplan in de computer.",
+      "wordFr": "l'ordinateur",
+      "sentenceFr": "J'enregistre votre plan de soins dans l'ordinateur.",
+      "wordEn": "computer",
+      "sentenceEn": "I'm entering your care plan into the computer.",
+      "group": "Werk en organisatie",
+      "pos": "zn",
+      "syn": "de pc",
+      "order": 1492,
+      "id": "wb-computer",
+      "createdAt": 1796900000053,
+      "ttsW": "tts/55c9304b2951e7d0.mp3",
+      "ttsY": {
+        "de pc": "tts/4c86e7edce525cb7.mp3"
+      },
+      "ttsS": "tts/219dafc8a7dd9201.mp3"
     },
     {
       "word": "conclusie",
@@ -4143,6 +4350,23 @@
       "createdAt": 1796288178384,
       "ttsW": "tts/51b6d8a1a52c5aea.mp3",
       "ttsS": "tts/0ca702c7c58b503f.mp3"
+    },
+    {
+      "word": "content",
+      "article": "",
+      "theme": "woordenboek",
+      "sentence": "Bent u content met uw nieuwe kamer?",
+      "wordFr": "content",
+      "sentenceFr": "Êtes-vous content de votre nouvelle chambre ?",
+      "wordEn": "pleased",
+      "sentenceEn": "Are you pleased with your new room?",
+      "group": "Gevoelens en meningen",
+      "pos": "bn",
+      "order": 1469,
+      "id": "wb-content",
+      "createdAt": 1796900000030,
+      "ttsW": "tts/80a7580a4a5cfcd3.mp3",
+      "ttsS": "tts/79c8a6511b72004b.mp3"
     },
     {
       "word": "contract",
@@ -4495,10 +4719,15 @@
       "sentenceEn": "Thanks for your help.",
       "group": "Beleefd en kort",
       "pos": "uit",
+      "syn": "merci (vaak in Vlaanderen), bedankt",
       "order": 192,
       "id": "wb-dank-je",
       "createdAt": 1796220000191,
       "ttsW": "tts/152d8e3907fe6087.mp3",
+      "ttsY": {
+        "merci": "tts/863f3f152daf048f.mp3",
+        "bedankt": "tts/cb9f64779dab739f.mp3"
+      },
       "ttsS": "tts/609a6d578f5b163f.mp3"
     },
     {
@@ -4512,10 +4741,15 @@
       "sentenceEn": "Thank you for the coffee.",
       "group": "Beleefd en kort",
       "pos": "uit",
+      "syn": "merci (vaak in Vlaanderen), bedankt",
       "order": 191,
       "id": "wb-dank-u",
       "createdAt": 1796220000190,
       "ttsW": "tts/7314bafbde977019.mp3",
+      "ttsY": {
+        "merci": "tts/863f3f152daf048f.mp3",
+        "bedankt": "tts/cb9f64779dab739f.mp3"
+      },
       "ttsS": "tts/28ff8df9436246d4.mp3"
     },
     {
@@ -4963,6 +5197,23 @@
         "vlakbij": "tts/b5eb102cd0e081ec.mp3"
       },
       "ttsS": "tts/3979bfba3cce0ab9.mp3"
+    },
+    {
+      "word": "dichtdoen",
+      "article": "",
+      "theme": "woordenboek",
+      "sentence": "Zal ik het raam dichtdoen? Het is koud.",
+      "wordFr": "fermer",
+      "sentenceFr": "Voulez-vous que je ferme la fenêtre ? Il fait froid.",
+      "wordEn": "to close",
+      "sentenceEn": "Shall I close the window? It's cold.",
+      "group": "Veel gebruikte werkwoorden",
+      "pos": "ww",
+      "order": 1478,
+      "id": "wb-dichtdoen",
+      "createdAt": 1796900000039,
+      "ttsW": "tts/d90479425047e357.mp3",
+      "ttsS": "tts/6c98dd02714267b9.mp3"
     },
     {
       "word": "die",
@@ -5972,6 +6223,27 @@
       "ttsS": "tts/47a912a685513f52.mp3"
     },
     {
+      "word": "eetzaal",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Het middageten staat klaar in de eetzaal.",
+      "wordFr": "la salle à manger",
+      "sentenceFr": "Le déjeuner est servi dans la salle à manger.",
+      "wordEn": "dining room",
+      "sentenceEn": "Lunch is ready in the dining room.",
+      "group": "Wonen en onderweg",
+      "pos": "zn",
+      "syn": "de refter (vaak in Vlaanderen)",
+      "order": 1449,
+      "id": "wb-eetzaal",
+      "createdAt": 1796900000010,
+      "ttsW": "tts/8307fb5d222290a9.mp3",
+      "ttsY": {
+        "de refter": "tts/9e390645a5355c49.mp3"
+      },
+      "ttsS": "tts/15002526568f8ce8.mp3"
+    },
+    {
       "word": "eeuw",
       "article": "de",
       "theme": "woordenboek",
@@ -6898,6 +7170,23 @@
       "ttsS": "tts/6c87e93fb87fd8a6.mp3"
     },
     {
+      "word": "fier",
+      "article": "",
+      "theme": "woordenboek",
+      "sentence": "Uw kleindochter is fier op u.",
+      "wordFr": "fier",
+      "sentenceFr": "Votre petite-fille est fière de vous.",
+      "wordEn": "proud",
+      "sentenceEn": "Your granddaughter is proud of you.",
+      "group": "Gevoelens en meningen",
+      "pos": "bn",
+      "order": 1472,
+      "id": "wb-fier",
+      "createdAt": 1796900000033,
+      "ttsW": "tts/5cc38c71b8f353fd.mp3",
+      "ttsS": "tts/5ce5c3b1739a3103.mp3"
+    },
+    {
       "word": "fijn",
       "article": "",
       "theme": "woordenboek",
@@ -6949,6 +7238,23 @@
       "ttsS": "tts/144a333fb8e9d7c8.mp3"
     },
     {
+      "word": "firma",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Uw zoon werkt bij een grote firma, toch?",
+      "wordFr": "l'entreprise",
+      "sentenceFr": "Votre fils travaille dans une grande entreprise, n'est-ce pas ?",
+      "wordEn": "company",
+      "sentenceEn": "Your son works for a big company, doesn't he?",
+      "group": "Werk en organisatie",
+      "pos": "zn",
+      "order": 1491,
+      "id": "wb-firma",
+      "createdAt": 1796900000052,
+      "ttsW": "tts/a12f7788127ae0eb.mp3",
+      "ttsS": "tts/e00b0e8d587df36a.mp3"
+    },
+    {
       "word": "flexibel",
       "article": "",
       "theme": "woordenboek",
@@ -6981,6 +7287,27 @@
       "createdAt": 1796288178182,
       "ttsW": "tts/a9dddc71c6c547eb.mp3",
       "ttsS": "tts/a44192477f61af80.mp3"
+    },
+    {
+      "word": "föhn",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Ik droog uw haar met de föhn.",
+      "wordFr": "le sèche-cheveux",
+      "sentenceFr": "Je vous sèche les cheveux avec le sèche-cheveux.",
+      "wordEn": "hair dryer",
+      "sentenceEn": "I'm drying your hair with the hair dryer.",
+      "group": "Verzorging",
+      "pos": "zn",
+      "syn": "de haardroger",
+      "order": 1448,
+      "id": "wb-fohn",
+      "createdAt": 1796900000009,
+      "ttsW": "tts/97e3acfa90470233.mp3",
+      "ttsY": {
+        "de haardroger": "tts/d9291e2e118107d8.mp3"
+      },
+      "ttsS": "tts/1864ef4c992e9987.mp3"
     },
     {
       "word": "formulier",
@@ -7087,6 +7414,28 @@
       "createdAt": 1796288178496,
       "ttsW": "tts/0b634454a6921cb6.mp3",
       "ttsS": "tts/abb95e6a3fe6025c.mp3"
+    },
+    {
+      "word": "fysiotherapeut",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "De fysiotherapeut oefent met u het lopen.",
+      "wordFr": "le kinésithérapeute",
+      "sentenceFr": "Le kinésithérapeute fait des exercices de marche avec vous.",
+      "wordEn": "physiotherapist",
+      "sentenceEn": "The physiotherapist practises walking with you.",
+      "group": "Gezondheid en zorg",
+      "pos": "zn",
+      "syn": "de kinesitherapeut (vaak in Vlaanderen), de kiné (spreektaal)",
+      "order": 1456,
+      "id": "wb-fysiotherapeut",
+      "createdAt": 1796900000017,
+      "ttsW": "tts/9a1dc2ebd499328e.mp3",
+      "ttsY": {
+        "de kinesitherapeut": "tts/75bd2c64a0c914e3.mp3",
+        "de kiné": "tts/0b5ac3ab3931801c.mp3"
+      },
+      "ttsS": "tts/a7145f9073154112.mp3"
     },
     {
       "word": "gaan zitten",
@@ -7446,6 +7795,27 @@
       "ttsS": "tts/84b1fab797c91240.mp3"
     },
     {
+      "word": "gefeliciteerd",
+      "article": "",
+      "theme": "woordenboek",
+      "sentence": "Gefeliciteerd met uw verjaardag!",
+      "wordFr": "félicitations",
+      "sentenceFr": "Félicitations pour votre anniversaire !",
+      "wordEn": "congratulations",
+      "sentenceEn": "Happy birthday!",
+      "group": "Beleefd en kort",
+      "pos": "uit",
+      "syn": "proficiat (vaak in Vlaanderen)",
+      "order": 1483,
+      "id": "wb-gefeliciteerd",
+      "createdAt": 1796900000044,
+      "ttsW": "tts/2497201635b834c8.mp3",
+      "ttsY": {
+        "proficiat": "tts/fd98f89f62cf07f6.mp3"
+      },
+      "ttsS": "tts/3e08d88314422816.mp3"
+    },
+    {
       "word": "geheim",
       "article": "",
       "theme": "woordenboek",
@@ -7490,10 +7860,14 @@
       "sentenceEn": "That's strange, it still worked yesterday.",
       "group": "Hoe is het? Eigenschappen",
       "pos": "bn",
+      "syn": "zot (vaak in Vlaanderen)",
       "order": 1022,
       "id": "wb-gek",
       "createdAt": 1796288178144,
       "ttsW": "tts/41059cd14c3dc197.mp3",
+      "ttsY": {
+        "zot": "tts/c201e0731675d820.mp3"
+      },
       "ttsS": "tts/c1117787784bf707.mp3"
     },
     {
@@ -7750,6 +8124,27 @@
       "createdAt": 1796288178167,
       "ttsW": "tts/62beae6453717f68.mp3",
       "ttsS": "tts/c30cfb14cd7a548b.mp3"
+    },
+    {
+      "word": "geneesmiddelen",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Ik breng u uw geneesmiddelen voor vanavond.",
+      "wordFr": "les médicaments",
+      "sentenceFr": "Je vous apporte vos médicaments pour ce soir.",
+      "wordEn": "medicines",
+      "sentenceEn": "I'm bringing you your medicines for tonight.",
+      "group": "Gezondheid en zorg",
+      "pos": "zn",
+      "syn": "de medicatie",
+      "order": 1461,
+      "id": "wb-geneesmiddelen",
+      "createdAt": 1796900000022,
+      "ttsW": "tts/8a08f9e3c911cf81.mp3",
+      "ttsY": {
+        "de medicatie": "tts/5b67a1f7e1e0294e.mp3"
+      },
+      "ttsS": "tts/f80fe39506ee0a8f.mp3"
     },
     {
       "word": "generatie",
@@ -8429,10 +8824,14 @@
       "sentenceEn": "The gentleman likes to tell a joke.",
       "group": "Woorden voor wat je niet ziet",
       "pos": "zn",
+      "syn": "de mop (vaak in Vlaanderen)",
       "order": 1326,
       "id": "wb-grap",
       "createdAt": 1796288178448,
       "ttsW": "tts/ca97473b49b55bd2.mp3",
+      "ttsY": {
+        "de mop": "tts/be298a63a8e30e41.mp3"
+      },
       "ttsS": "tts/7d501b32ea06ac27.mp3"
     },
     {
@@ -8604,6 +9003,27 @@
       "createdAt": 1796288178291,
       "ttsW": "tts/2492a478e6930823.mp3",
       "ttsS": "tts/1be2b8a65c891046.mp3"
+    },
+    {
+      "word": "hal",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Uw bezoek wacht beneden in de hal.",
+      "wordFr": "le hall d'entrée",
+      "sentenceFr": "Votre visite vous attend en bas dans le hall.",
+      "wordEn": "hall",
+      "sentenceEn": "Your visitors are waiting downstairs in the hall.",
+      "group": "Wonen en onderweg",
+      "pos": "zn",
+      "syn": "de inkomhal (vaak in Vlaanderen)",
+      "order": 1450,
+      "id": "wb-hal",
+      "createdAt": 1796900000011,
+      "ttsW": "tts/3d9c28512899c19d.mp3",
+      "ttsY": {
+        "de inkomhal": "tts/8a5c9d55c78eeda4.mp3"
+      },
+      "ttsS": "tts/06c4ec5c7d5c3278.mp3"
     },
     {
       "word": "half",
@@ -10158,7 +10578,7 @@
       "sentenceEn": "Meanwhile I make the bed.",
       "group": "Wanneer? Woorden over tijd",
       "pos": "bw",
-      "syn": "ondertussen",
+      "syn": "ondertussen (vaak in Vlaanderen)",
       "order": 404,
       "id": "wb-intussen",
       "createdAt": 1796286098644,
@@ -10286,6 +10706,27 @@
       "createdAt": 1796288178229,
       "ttsW": "tts/ef01163b06a8ced6.mp3",
       "ttsS": "tts/4e7c0ab503a9c56e.mp3"
+    },
+    {
+      "word": "jam",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Wilt u jam of kaas op uw boterham?",
+      "wordFr": "la confiture",
+      "sentenceFr": "Voulez-vous de la confiture ou du fromage sur votre tartine ?",
+      "wordEn": "jam",
+      "sentenceEn": "Would you like jam or cheese on your sandwich?",
+      "group": "Eten",
+      "pos": "zn",
+      "syn": "de confituur (vaak in Vlaanderen)",
+      "order": 1444,
+      "id": "wb-jam",
+      "createdAt": 1796900000005,
+      "ttsW": "tts/c21408bb30714d0f.mp3",
+      "ttsY": {
+        "de confituur": "tts/8128407134ff2163.mp3"
+      },
+      "ttsS": "tts/3da1921bc2bf3c92.mp3"
     },
     {
       "word": "jammer",
@@ -10615,6 +11056,27 @@
       "ttsS": "tts/dffa3bf58b26de9d.mp3"
     },
     {
+      "word": "kantoor",
+      "article": "het",
+      "theme": "woordenboek",
+      "sentence": "De directeur is in het kantoor op de eerste verdieping.",
+      "wordFr": "le bureau",
+      "sentenceFr": "Le directeur est au bureau au premier étage.",
+      "wordEn": "office",
+      "sentenceEn": "The director is in the office on the first floor.",
+      "group": "Werk en organisatie",
+      "pos": "zn",
+      "syn": "het bureau (vaak in Vlaanderen)",
+      "order": 1452,
+      "id": "wb-kantoor",
+      "createdAt": 1796900000013,
+      "ttsW": "tts/67fd6b5e77262f60.mp3",
+      "ttsY": {
+        "het bureau": "tts/1b21ac1fed471b06.mp3"
+      },
+      "ttsS": "tts/afba72eae16273ac.mp3"
+    },
+    {
       "word": "kapot",
       "article": "",
       "theme": "woordenboek",
@@ -10744,10 +11206,14 @@
       "sentenceEn": "You have the choice.",
       "group": "Woorden voor wat je niet ziet",
       "pos": "zn",
+      "syn": "de keuze (vaak in Vlaanderen)",
       "order": 1434,
       "id": "wb-keus",
       "createdAt": 1796288178556,
       "ttsW": "tts/538502379afa5076.mp3",
+      "ttsY": {
+        "de keuze": "tts/4a85d299daf4b9a3.mp3"
+      },
       "ttsS": "tts/32cdb9cd51958ddd.mp3"
     },
     {
@@ -10891,6 +11357,23 @@
       "ttsS": "tts/4d762ca352d29c1b.mp3"
     },
     {
+      "word": "kleed",
+      "article": "het",
+      "theme": "woordenboek",
+      "sentence": "Wat een mooi kleed hebt u aan vandaag!",
+      "wordFr": "la robe",
+      "sentenceFr": "Quelle jolie robe vous portez aujourd'hui !",
+      "wordEn": "dress",
+      "sentenceEn": "What a lovely dress you're wearing today!",
+      "group": "Kleding",
+      "pos": "zn",
+      "order": 1442,
+      "id": "wb-kleed",
+      "createdAt": 1796900000003,
+      "ttsW": "tts/ff5f1b0b5a1eeb8e.mp3",
+      "ttsS": "tts/cb5183b16f1d0153.mp3"
+    },
+    {
       "word": "klein",
       "article": "",
       "theme": "woordenboek",
@@ -10974,6 +11457,27 @@
       "createdAt": 1796288178230,
       "ttsW": "tts/f0559adf5ab478bc.mp3",
       "ttsS": "tts/a6f2d5162dcabd73.mp3"
+    },
+    {
+      "word": "knoflook",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Er zit wat knoflook in de soep.",
+      "wordFr": "l'ail",
+      "sentenceFr": "Il y a un peu d'ail dans la soupe.",
+      "wordEn": "garlic",
+      "sentenceEn": "There's a bit of garlic in the soup.",
+      "group": "Eten",
+      "pos": "zn",
+      "syn": "de look (vaak in Vlaanderen)",
+      "order": 1445,
+      "id": "wb-knoflook",
+      "createdAt": 1796900000006,
+      "ttsW": "tts/a0e01f312cb387b2.mp3",
+      "ttsY": {
+        "de look": "tts/8a512db08b0a72ce.mp3"
+      },
+      "ttsS": "tts/0c0a5ee1b54948b0.mp3"
     },
     {
       "word": "komen",
@@ -11093,6 +11597,23 @@
       "createdAt": 1796287160946,
       "ttsW": "tts/e3b3a01c80562bc4.mp3",
       "ttsS": "tts/6e77e31faefb4c0c.mp3"
+    },
+    {
+      "word": "kousen",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Uw kousen liggen in de bovenste lade.",
+      "wordFr": "les chaussettes",
+      "sentenceFr": "Vos chaussettes sont dans le tiroir du haut.",
+      "wordEn": "socks",
+      "sentenceEn": "Your socks are in the top drawer.",
+      "group": "Kleding",
+      "pos": "zn",
+      "order": 1464,
+      "id": "wb-kousen",
+      "createdAt": 1796900000025,
+      "ttsW": "tts/c12515b05ce0b384.mp3",
+      "ttsS": "tts/60cdde9c559db336.mp3"
     },
     {
       "word": "kracht",
@@ -11394,10 +11915,14 @@
       "sentenceEn": "Walk slowly.",
       "group": "Hoe is het? Eigenschappen",
       "pos": "bn",
+      "syn": "traag (vaak in Vlaanderen)",
       "order": 1028,
       "id": "wb-langzaam",
       "createdAt": 1796288178150,
       "ttsW": "tts/adec3736f1338f9f.mp3",
+      "ttsY": {
+        "traag": "tts/aea164cdaab539ee.mp3"
+      },
       "ttsS": "tts/bbfb23385b91ada9.mp3"
     },
     {
@@ -11450,6 +11975,27 @@
       "createdAt": 1796287161032,
       "ttsW": "tts/e82d7b26450adb8d.mp3",
       "ttsS": "tts/bb5c60b69608c40e.mp3"
+    },
+    {
+      "word": "laten zien",
+      "article": "",
+      "theme": "woordenboek",
+      "sentence": "Wilt u mij uw foto's laten zien?",
+      "wordFr": "montrer",
+      "sentenceFr": "Voulez-vous me montrer vos photos ?",
+      "wordEn": "to show",
+      "sentenceEn": "Would you like to show me your photos?",
+      "group": "Veel gebruikte werkwoorden",
+      "pos": "ww",
+      "syn": "tonen (vaak in Vlaanderen)",
+      "order": 1477,
+      "id": "wb-laten-zien",
+      "createdAt": 1796900000038,
+      "ttsW": "tts/779d94d65fb735d3.mp3",
+      "ttsY": {
+        "tonen": "tts/615a6bf1a1f33166.mp3"
+      },
+      "ttsS": "tts/adf0cc695538d4f8.mp3"
     },
     {
       "word": "laten",
@@ -11734,10 +12280,14 @@
       "sentenceEn": "It was a fun party.",
       "group": "Hoe is het? Eigenschappen",
       "pos": "bn",
+      "syn": "plezant (vaak in Vlaanderen)",
       "order": 1009,
       "id": "wb-leuk",
       "createdAt": 1796288178131,
       "ttsW": "tts/e23c1998757d20da.mp3",
+      "ttsY": {
+        "plezant": "tts/892b5a0890737392.mp3"
+      },
       "ttsS": "tts/6adab78a2c1c9491.mp3"
     },
     {
@@ -12030,6 +12580,23 @@
       "ttsS": "tts/b4bc75ed1f4a979b.mp3"
     },
     {
+      "word": "luchthaven",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "De luchthaven ligt niet ver van hier.",
+      "wordFr": "l'aéroport",
+      "sentenceFr": "L'aéroport n'est pas loin d'ici.",
+      "wordEn": "airport",
+      "sentenceEn": "The airport isn't far from here.",
+      "group": "Wonen en onderweg",
+      "pos": "zn",
+      "order": 1453,
+      "id": "wb-luchthaven",
+      "createdAt": 1796900000014,
+      "ttsW": "tts/20462e67b1030d4b.mp3",
+      "ttsS": "tts/5d90967e08260c28.mp3"
+    },
+    {
       "word": "lui",
       "article": "",
       "theme": "woordenboek",
@@ -12234,6 +12801,23 @@
       "ttsS": "tts/62e0b31c02674f69.mp3"
     },
     {
+      "word": "mail",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Ik stuur uw zoon een mail.",
+      "wordFr": "le mail",
+      "sentenceFr": "J'envoie un mail à votre fils.",
+      "wordEn": "email",
+      "sentenceEn": "I'll send your son an email.",
+      "group": "Werk en organisatie",
+      "pos": "zn",
+      "order": 1493,
+      "id": "wb-mail",
+      "createdAt": 1796900000054,
+      "ttsW": "tts/355ba9665c21fb94.mp3",
+      "ttsS": "tts/27240b8914c2ec58.mp3"
+    },
+    {
       "word": "mailen",
       "article": "",
       "theme": "woordenboek",
@@ -12278,7 +12862,7 @@
       "sentenceEn": "This exercise is easy.",
       "group": "Hoe is het? Eigenschappen",
       "pos": "bn",
-      "syn": "gemakkelijk",
+      "syn": "gemakkelijk (vaak in Vlaanderen)",
       "order": 1026,
       "id": "wb-makkelijk",
       "createdAt": 1796288178148,
@@ -12561,6 +13145,23 @@
       "ttsS": "tts/1dc3ef84f7e469d6.mp3"
     },
     {
+      "word": "merci",
+      "article": "",
+      "theme": "woordenboek",
+      "sentence": "Merci, mevrouw, dat is heel vriendelijk.",
+      "wordFr": "merci",
+      "sentenceFr": "Merci, madame, c'est très gentil.",
+      "wordEn": "thanks",
+      "sentenceEn": "Thank you, madam, that's very kind.",
+      "group": "Beleefd en kort",
+      "pos": "uit",
+      "order": 1481,
+      "id": "wb-merci",
+      "createdAt": 1796900000042,
+      "ttsW": "tts/863f3f152daf048f.mp3",
+      "ttsS": "tts/a9a6dca6fcf69315.mp3"
+    },
+    {
       "word": "merken",
       "article": "",
       "theme": "woordenboek",
@@ -12622,10 +13223,15 @@
       "sentenceEn": "I am coming right away.",
       "group": "Wanneer? Woorden over tijd",
       "pos": "bw",
+      "syn": "onmiddellijk (vaak in Vlaanderen), direct",
       "order": 85,
       "id": "wb-meteen",
       "createdAt": 1796220000084,
       "ttsW": "tts/8297ed485481eae3.mp3",
+      "ttsY": {
+        "onmiddellijk": "tts/3cd8f0a9ec8640eb.mp3",
+        "direct": "tts/3e274785afc1f032.mp3"
+      },
       "ttsS": "tts/68af87991c225f69.mp3"
     },
     {
@@ -13075,6 +13681,27 @@
       "ttsS": "tts/fde897ba8bcc10c5.mp3"
     },
     {
+      "word": "mondkapje",
+      "article": "het",
+      "theme": "woordenboek",
+      "sentence": "Ik draag een mondkapje omdat ik verkouden ben.",
+      "wordFr": "le masque buccal",
+      "sentenceFr": "Je porte un masque parce que je suis enrhumé.",
+      "wordEn": "face mask",
+      "sentenceEn": "I'm wearing a face mask because I have a cold.",
+      "group": "Gezondheid en zorg",
+      "pos": "zn",
+      "syn": "het mondmasker (vaak in Vlaanderen)",
+      "order": 1460,
+      "id": "wb-mondkapje",
+      "createdAt": 1796900000021,
+      "ttsW": "tts/c17b5c27e30ed1a3.mp3",
+      "ttsY": {
+        "het mondmasker": "tts/4190a615aecee330.mp3"
+      },
+      "ttsS": "tts/06711848f5ce5660.mp3"
+    },
+    {
       "word": "mooi",
       "article": "",
       "theme": "woordenboek",
@@ -13090,6 +13717,23 @@
       "createdAt": 1796286098588,
       "ttsW": "tts/3bea54e09480101a.mp3",
       "ttsS": "tts/1dee81430f0ab179.mp3"
+    },
+    {
+      "word": "mop",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Die mop is echt grappig, meneer!",
+      "wordFr": "la blague",
+      "sentenceFr": "Cette blague est vraiment drôle, monsieur !",
+      "wordEn": "joke",
+      "sentenceEn": "That joke is really funny, sir!",
+      "group": "Woorden voor wat je niet ziet",
+      "pos": "zn",
+      "order": 1490,
+      "id": "wb-mop",
+      "createdAt": 1796900000051,
+      "ttsW": "tts/be298a63a8e30e41.mp3",
+      "ttsS": "tts/0b970c5e3f778770.mp3"
     },
     {
       "word": "mopperen",
@@ -13311,6 +13955,23 @@
       "createdAt": 1796287161033,
       "ttsW": "tts/27e4f3ee853a0d7f.mp3",
       "ttsS": "tts/ae1293e03d4852d3.mp3"
+    },
+    {
+      "word": "nachtkleed",
+      "article": "het",
+      "theme": "woordenboek",
+      "sentence": "Ik help u om uw nachtkleed aan te trekken.",
+      "wordFr": "la chemise de nuit",
+      "sentenceFr": "Je vous aide à mettre votre chemise de nuit.",
+      "wordEn": "nightdress",
+      "sentenceEn": "I'll help you put on your nightdress.",
+      "group": "Kleding",
+      "pos": "zn",
+      "order": 1463,
+      "id": "wb-nachtkleed",
+      "createdAt": 1796900000024,
+      "ttsW": "tts/f8e13643d4fedc23.mp3",
+      "ttsS": "tts/9c829286d36e7911.mp3"
     },
     {
       "word": "nadat",
@@ -13638,6 +14299,27 @@
       "createdAt": 1796220000118,
       "ttsW": "tts/9526d4b2fe9ed3ce.mp3",
       "ttsS": "tts/b072da6010ea7eb5.mp3"
+    },
+    {
+      "word": "nerveus",
+      "article": "",
+      "theme": "woordenboek",
+      "sentence": "Bent u nerveus voor het onderzoek van morgen?",
+      "wordFr": "nerveux",
+      "sentenceFr": "Êtes-vous nerveux pour l'examen de demain ?",
+      "wordEn": "nervous",
+      "sentenceEn": "Are you nervous about tomorrow's examination?",
+      "group": "Gevoelens en meningen",
+      "pos": "bn",
+      "syn": "zenuwachtig",
+      "order": 1470,
+      "id": "wb-nerveus",
+      "createdAt": 1796900000031,
+      "ttsW": "tts/3b0b67dcad9127b7.mp3",
+      "ttsY": {
+        "zenuwachtig": "tts/a38f6222c6b77eff.mp3"
+      },
+      "ttsS": "tts/058aa20c5b24ca2d.mp3"
     },
     {
       "word": "net",
@@ -14222,6 +14904,27 @@
       "ttsS": "tts/277f835f9ba88853.mp3"
     },
     {
+      "word": "ochtendjas",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Doet u uw ochtendjas aan? Het is fris in de gang.",
+      "wordFr": "la robe de chambre",
+      "sentenceFr": "Vous mettez votre robe de chambre ? Il fait frais dans le couloir.",
+      "wordEn": "dressing gown",
+      "sentenceEn": "Will you put on your dressing gown? It's chilly in the corridor.",
+      "group": "Kleding",
+      "pos": "zn",
+      "syn": "de kamerjas (vaak in Vlaanderen)",
+      "order": 1441,
+      "id": "wb-ochtendjas",
+      "createdAt": 1796900000002,
+      "ttsW": "tts/495ea0b154273b88.mp3",
+      "ttsY": {
+        "de kamerjas": "tts/a7eb4e2a62c6769c.mp3"
+      },
+      "ttsS": "tts/728e7616829255fa.mp3"
+    },
+    {
       "word": "OCMW",
       "article": "het",
       "theme": "woordenboek",
@@ -14334,10 +15037,15 @@
       "sentenceEn": "Okay, I'm coming.",
       "group": "Beleefd en kort",
       "pos": "uit",
+      "syn": "akkoord (vaak in Vlaanderen), in orde",
       "order": 208,
       "id": "wb-oke",
       "createdAt": 1796220000207,
       "ttsW": "tts/c5d05c7e01d2b66e.mp3",
+      "ttsY": {
+        "akkoord": "tts/ef3fd21d2eae18c7.mp3",
+        "in orde": "tts/bfa55c4fbb4dadc8.mp3"
+      },
       "ttsS": "tts/67c24479d18c4d2a.mp3"
     },
     {
@@ -14691,7 +15399,7 @@
       "sentenceEn": "There has been an accident in the car park.",
       "group": "Woorden voor wat je niet ziet",
       "pos": "zn",
-      "syn": "het ongeval",
+      "syn": "het ongeval (vaak in Vlaanderen)",
       "order": 1308,
       "id": "wb-ongeluk",
       "createdAt": 1796288178430,
@@ -15396,10 +16104,14 @@
       "sentenceEn": "Shall I open the bottle for you?",
       "group": "Veel gebruikte werkwoorden",
       "pos": "ww",
+      "syn": "opendoen (vaak in Vlaanderen)",
       "order": 954,
       "id": "wb-openmaken",
       "createdAt": 1796288178076,
       "ttsW": "tts/a56e3407c1bfbab7.mp3",
+      "ttsY": {
+        "opendoen": "tts/8549e37b235b8599.mp3"
+      },
       "ttsS": "tts/9299efb9d3c5853c.mp3"
     },
     {
@@ -15888,6 +16600,27 @@
       "ttsS": "tts/e5e8a40013fd8efc.mp3"
     },
     {
+      "word": "overgeven",
+      "article": "",
+      "theme": "woordenboek",
+      "sentence": "Mevrouw heeft vannacht twee keer overgegeven.",
+      "wordFr": "vomir",
+      "sentenceFr": "Madame a vomi deux fois cette nuit.",
+      "wordEn": "to vomit",
+      "sentenceEn": "The lady vomited twice last night.",
+      "group": "Veel gebruikte werkwoorden",
+      "pos": "ww",
+      "syn": "het braken",
+      "order": 1473,
+      "id": "wb-overgeven",
+      "createdAt": 1796900000034,
+      "ttsW": "tts/3b6295ea13d280b0.mp3",
+      "ttsY": {
+        "het braken": "tts/80f039aabe9d9a62.mp3"
+      },
+      "ttsS": "tts/9a4f8d8cffaf83d3.mp3"
+    },
+    {
       "word": "overheid",
       "article": "de",
       "theme": "woordenboek",
@@ -15903,6 +16636,27 @@
       "createdAt": 1796288178378,
       "ttsW": "tts/d13275bcef21225a.mp3",
       "ttsS": "tts/8c778a82c53d82f8.mp3"
+    },
+    {
+      "word": "overhemd",
+      "article": "het",
+      "theme": "woordenboek",
+      "sentence": "Zal ik uw overhemd strijken?",
+      "wordFr": "la chemise",
+      "sentenceFr": "Voulez-vous que je repasse votre chemise ?",
+      "wordEn": "shirt",
+      "sentenceEn": "Shall I iron your shirt?",
+      "group": "Kleding",
+      "pos": "zn",
+      "syn": "het hemd (vaak in Vlaanderen)",
+      "order": 1462,
+      "id": "wb-overhemd",
+      "createdAt": 1796900000023,
+      "ttsW": "tts/4e36a813c1caf3b3.mp3",
+      "ttsY": {
+        "het hemd": "tts/dc0fa5af0a04fb5c.mp3"
+      },
+      "ttsS": "tts/c1cc2e4d9adcee15.mp3"
     },
     {
       "word": "overkant",
@@ -16177,6 +16931,23 @@
       "ttsS": "tts/e6c96f8e4b264707.mp3"
     },
     {
+      "word": "patat",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Er zijn gekookte patatten bij de vis.",
+      "wordFr": "la pomme de terre",
+      "sentenceFr": "Il y a des pommes de terre cuites avec le poisson.",
+      "wordEn": "potato",
+      "sentenceEn": "There are boiled potatoes with the fish.",
+      "group": "Eten",
+      "pos": "zn",
+      "order": 1466,
+      "id": "wb-patat",
+      "createdAt": 1796900000027,
+      "ttsW": "tts/7dec2bfb43ca7f46.mp3",
+      "ttsS": "tts/36985ac50e668c5f.mp3"
+    },
+    {
       "word": "pauze",
       "article": "de",
       "theme": "woordenboek",
@@ -16398,6 +17169,23 @@
       "ttsS": "tts/c246b9b6e9e91bcd.mp3"
     },
     {
+      "word": "plezant",
+      "article": "",
+      "theme": "woordenboek",
+      "sentence": "Was het plezant op de uitstap?",
+      "wordFr": "amusant",
+      "sentenceFr": "C'était amusant, l'excursion ?",
+      "wordEn": "fun",
+      "sentenceEn": "Was the outing fun?",
+      "group": "Hoe is het? Eigenschappen",
+      "pos": "bn",
+      "order": 1479,
+      "id": "wb-plezant",
+      "createdAt": 1796900000040,
+      "ttsW": "tts/892b5a0890737392.mp3",
+      "ttsS": "tts/0465c4a26f5c5c61.mp3"
+    },
+    {
       "word": "plezier",
       "article": "het",
       "theme": "woordenboek",
@@ -16532,6 +17320,27 @@
       "createdAt": 1796287161181,
       "ttsW": "tts/616e22ac93f04cd5.mp3",
       "ttsS": "tts/a468b9de705ad9d0.mp3"
+    },
+    {
+      "word": "postcode",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Wat is de postcode van uw dochter?",
+      "wordFr": "le code postal",
+      "sentenceFr": "Quel est le code postal de votre fille ?",
+      "wordEn": "postcode",
+      "sentenceEn": "What is your daughter's postcode?",
+      "group": "Papieren, geld en gemeente",
+      "pos": "zn",
+      "syn": "het postnummer (vaak in Vlaanderen)",
+      "order": 1488,
+      "id": "wb-postcode",
+      "createdAt": 1796900000049,
+      "ttsW": "tts/620f2a0dd8cd9e88.mp3",
+      "ttsY": {
+        "het postnummer": "tts/5632ce96b19e753b.mp3"
+      },
+      "ttsS": "tts/452b171f24cbc79e.mp3"
     },
     {
       "word": "postnummer",
@@ -16906,6 +17715,23 @@
       "createdAt": 1796288178460,
       "ttsW": "tts/c33859b259d396e4.mp3",
       "ttsS": "tts/c68e506ae6743362.mp3"
+    },
+    {
+      "word": "pull",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Wilt u vandaag uw blauwe pull aandoen?",
+      "wordFr": "le pull",
+      "sentenceFr": "Voulez-vous mettre votre pull bleu aujourd'hui ?",
+      "wordEn": "sweater",
+      "sentenceEn": "Would you like to wear your blue sweater today?",
+      "group": "Kleding",
+      "pos": "zn",
+      "order": 1440,
+      "id": "wb-pull",
+      "createdAt": 1796900000001,
+      "ttsW": "tts/8b51b7907aa5120c.mp3",
+      "ttsS": "tts/2e29e943f3618bb5.mp3"
     },
     {
       "word": "punt",
@@ -17537,6 +18363,23 @@
       "ttsS": "tts/cc5d343a6022db57.mp3"
     },
     {
+      "word": "rolwagen",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Ik duw u in de rolwagen naar de tuin.",
+      "wordFr": "le fauteuil roulant",
+      "sentenceFr": "Je vous pousse en fauteuil roulant jusqu'au jardin.",
+      "wordEn": "wheelchair",
+      "sentenceEn": "I'll push you in the wheelchair to the garden.",
+      "group": "Gezondheid en zorg",
+      "pos": "zn",
+      "order": 1459,
+      "id": "wb-rolwagen",
+      "createdAt": 1796900000020,
+      "ttsW": "tts/acae69357b09632d.mp3",
+      "ttsS": "tts/b4c1f2040c16fc32.mp3"
+    },
+    {
       "word": "rond",
       "article": "",
       "theme": "woordenboek",
@@ -17564,10 +18407,14 @@
       "sentenceEn": "Next month's rota is up.",
       "group": "Woorden voor wat je niet ziet",
       "pos": "zn",
+      "syn": "het uurrooster (vaak in Vlaanderen)",
       "order": 1369,
       "id": "wb-rooster",
       "createdAt": 1796288178491,
       "ttsW": "tts/7dcfbc7538dcd772.mp3",
+      "ttsY": {
+        "het uurrooster": "tts/f0d608c5ad2e781f.mp3"
+      },
       "ttsS": "tts/524274816339b26e.mp3"
     },
     {
@@ -17724,6 +18571,27 @@
       "ttsS": "tts/9fbc3e79db6eccfe.mp3"
     },
     {
+      "word": "'s ochtends",
+      "article": "",
+      "theme": "woordenboek",
+      "sentence": "Neemt u 's ochtends uw pillen in?",
+      "wordFr": "le matin",
+      "sentenceFr": "Prenez-vous vos pilules le matin ?",
+      "wordEn": "in the morning",
+      "sentenceEn": "Do you take your pills in the morning?",
+      "group": "Wanneer? Woorden over tijd",
+      "pos": "bw",
+      "syn": "'s morgens (vaak in Vlaanderen)",
+      "order": 1489,
+      "id": "wb-s-ochtends",
+      "createdAt": 1796900000050,
+      "ttsW": "tts/56dee4cb581f63e7.mp3",
+      "ttsY": {
+        "'s morgens": "tts/25cf53949212b62a.mp3"
+      },
+      "ttsS": "tts/f9b92b18509853bc.mp3"
+    },
+    {
       "word": "saai",
       "article": "",
       "theme": "woordenboek",
@@ -17751,10 +18619,14 @@
       "sentenceEn": "The salary arrives in your account every month.",
       "group": "Woorden voor wat je niet ziet",
       "pos": "zn",
+      "syn": "het loon (vaak in Vlaanderen)",
       "order": 1401,
       "id": "wb-salaris",
       "createdAt": 1796288178523,
       "ttsW": "tts/44afeb81df2a4ec9.mp3",
+      "ttsY": {
+        "het loon": "tts/19d074b349f0a90b.mp3"
+      },
       "ttsS": "tts/9d3ea6527ab7d4a8.mp3"
     },
     {
@@ -17929,11 +18801,36 @@
       "sentenceEn": "I am cleaning the washbasin.",
       "group": "Veel gebruikte werkwoorden",
       "pos": "ww",
+      "syn": "het poetsen (vaak in Vlaanderen)",
       "order": 915,
       "id": "wb-schoonmaken",
       "createdAt": 1796288178037,
       "ttsW": "tts/5b69a06c5dc773f6.mp3",
+      "ttsY": {
+        "het poetsen": "tts/fb27f9f0cef568cd.mp3"
+      },
       "ttsS": "tts/59c5c363d40bfd01.mp3"
+    },
+    {
+      "word": "schoonmaker",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "De schoonmaker maakt vandaag uw kamer schoon.",
+      "wordFr": "l'agent d'entretien",
+      "sentenceFr": "L'agent d'entretien nettoie votre chambre aujourd'hui.",
+      "wordEn": "cleaner",
+      "sentenceEn": "The cleaner is cleaning your room today.",
+      "group": "Werk en organisatie",
+      "pos": "zn",
+      "syn": "de poetshulp (vaak in Vlaanderen)",
+      "order": 1457,
+      "id": "wb-schoonmaker",
+      "createdAt": 1796900000018,
+      "ttsW": "tts/01534d7bd10179f1.mp3",
+      "ttsY": {
+        "de poetshulp": "tts/a12784f0764e6b17.mp3"
+      },
+      "ttsS": "tts/f7a05ae584830218.mp3"
     },
     {
       "word": "schreeuwen",
@@ -18310,6 +19207,23 @@
       "ttsS": "tts/6a54f56f014a6a0e.mp3"
     },
     {
+      "word": "sloffen",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Doe uw sloffen aan, de vloer is koud.",
+      "wordFr": "les pantoufles",
+      "sentenceFr": "Mettez vos pantoufles, le sol est froid.",
+      "wordEn": "slippers",
+      "sentenceEn": "Put on your slippers, the floor is cold.",
+      "group": "Kleding",
+      "pos": "zn",
+      "order": 1439,
+      "id": "wb-sloffen",
+      "createdAt": 1796900000000,
+      "ttsW": "tts/e7d1424579a5fcda.mp3",
+      "ttsS": "tts/d6d8176b0f31f499.mp3"
+    },
+    {
       "word": "smaak",
       "article": "de",
       "theme": "woordenboek",
@@ -18371,10 +19285,14 @@
       "sentenceEn": "The lift is fast.",
       "group": "Hoe is het? Eigenschappen",
       "pos": "bn",
+      "syn": "vlug (vaak in Vlaanderen)",
       "order": 328,
       "id": "wb-snel",
       "createdAt": 1796286098568,
       "ttsW": "tts/fe9a7537d6ca1cdb.mp3",
+      "ttsY": {
+        "vlug": "tts/f6a2002b672ff904.mp3"
+      },
       "ttsS": "tts/584a67596ca95789.mp3"
     },
     {
@@ -18490,10 +19408,14 @@
       "sentenceEn": "Sorry, I am late.",
       "group": "Beleefd en kort",
       "pos": "uit",
+      "syn": "excuseer (vaak in Vlaanderen)",
       "order": 194,
       "id": "wb-sorry",
       "createdAt": 1796220000193,
       "ttsW": "tts/3943e7cd19a1ddbc.mp3",
+      "ttsY": {
+        "excuseer": "tts/98a8c2c695e614ec.mp3"
+      },
       "ttsS": "tts/f98920950c0d3a4d.mp3"
     },
     {
@@ -18599,6 +19521,27 @@
       "ttsS": "tts/232f4069ebb6fa7e.mp3"
     },
     {
+      "word": "sperziebonen",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Vandaag zijn er sperziebonen bij het vlees.",
+      "wordFr": "les haricots verts",
+      "sentenceFr": "Aujourd'hui, il y a des haricots verts avec la viande.",
+      "wordEn": "green beans",
+      "sentenceEn": "Today there are green beans with the meat.",
+      "group": "Eten",
+      "pos": "zn",
+      "syn": "de boontjes (vaak in Vlaanderen)",
+      "order": 1446,
+      "id": "wb-sperziebonen",
+      "createdAt": 1796900000007,
+      "ttsW": "tts/af7df4fbcda6f4e5.mp3",
+      "ttsY": {
+        "de boontjes": "tts/8c221826e0cb85b0.mp3"
+      },
+      "ttsS": "tts/bddd363b39ec7b49.mp3"
+    },
+    {
       "word": "spijt",
       "article": "de",
       "theme": "woordenboek",
@@ -18648,6 +19591,28 @@
       "createdAt": 1796287161107,
       "ttsW": "tts/6af88e7e49089545.mp3",
       "ttsS": "tts/e688cb1b8d703318.mp3"
+    },
+    {
+      "word": "spoedeisende hulp",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Meneer is naar de spoedeisende hulp gebracht.",
+      "wordFr": "les urgences",
+      "sentenceFr": "Monsieur a été emmené aux urgences.",
+      "wordEn": "emergency department",
+      "sentenceEn": "The gentleman was taken to the emergency department.",
+      "group": "Gezondheid en zorg",
+      "pos": "zn",
+      "syn": "de spoeddienst (vaak in Vlaanderen), de spoed (spreektaal)",
+      "order": 1485,
+      "id": "wb-spoedeisende-hulp",
+      "createdAt": 1796900000046,
+      "ttsW": "tts/555e5b66bc354ca8.mp3",
+      "ttsY": {
+        "de spoeddienst": "tts/6af88e7e49089545.mp3",
+        "de spoed": "tts/7ce2b946a8a345a0.mp3"
+      },
+      "ttsS": "tts/e2f39f73867456ed.mp3"
     },
     {
       "word": "sport",
@@ -19544,6 +20509,27 @@
       "createdAt": 1796220000009,
       "ttsW": "tts/733b9d2b28fc27c0.mp3",
       "ttsS": "tts/613a6d6b58af389c.mp3"
+    },
+    {
+      "word": "theedoek",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Ik droog de tassen af met een theedoek.",
+      "wordFr": "le torchon",
+      "sentenceFr": "J'essuie les tasses avec un torchon.",
+      "wordEn": "tea towel",
+      "sentenceEn": "I dry the cups with a tea towel.",
+      "group": "Hygiëne in de keuken",
+      "pos": "zn",
+      "syn": "de keukenhanddoek (vaak in Vlaanderen)",
+      "order": 1465,
+      "id": "wb-theedoek",
+      "createdAt": 1796900000026,
+      "ttsW": "tts/d5e67bb9c82e30d3.mp3",
+      "ttsY": {
+        "de keukenhanddoek": "tts/d2378f7badf1a05d.mp3"
+      },
+      "ttsS": "tts/d8b3dc0ef371fcdd.mp3"
     },
     {
       "word": "thema",
@@ -20472,6 +21458,27 @@
       "ttsS": "tts/7157dfa80761f7bd.mp3"
     },
     {
+      "word": "uitstapje",
+      "article": "het",
+      "theme": "woordenboek",
+      "sentence": "Morgen maken we een uitstapje naar zee.",
+      "wordFr": "la petite excursion",
+      "sentenceFr": "Demain, nous faisons une petite excursion à la mer.",
+      "wordEn": "outing",
+      "sentenceEn": "Tomorrow we're going on an outing to the seaside.",
+      "group": "Vrije tijd en hobby's",
+      "pos": "zn",
+      "syn": "de uitstap (vaak in Vlaanderen)",
+      "order": 1495,
+      "id": "wb-uitstapje",
+      "createdAt": 1796900000056,
+      "ttsW": "tts/c0c7f01ee1e11ee8.mp3",
+      "ttsY": {
+        "de uitstap": "tts/92137b1c53188a5e.mp3"
+      },
+      "ttsS": "tts/bbb2ef4115384a37.mp3"
+    },
+    {
       "word": "uitvoeren",
       "article": "",
       "theme": "woordenboek",
@@ -20813,10 +21820,14 @@
       "sentenceEn": "The lady ate well this morning.",
       "group": "Wanneer? Woorden over tijd",
       "pos": "bw",
+      "syn": "vanmorgen (vaak in Vlaanderen)",
       "order": 778,
       "id": "wb-vanochtend",
       "createdAt": 1796287161215,
       "ttsW": "tts/3276e375d26d9246.mp3",
+      "ttsY": {
+        "vanmorgen": "tts/05978908a5585f69.mp3"
+      },
       "ttsS": "tts/382c19b6be76f511.mp3"
     },
     {
@@ -21466,6 +22477,27 @@
       "ttsS": "tts/6eb4cd65f296054e.mp3"
     },
     {
+      "word": "verhuizing",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Uw familie helpt met de verhuizing naar uw nieuwe kamer.",
+      "wordFr": "le déménagement",
+      "sentenceFr": "Votre famille aide au déménagement vers votre nouvelle chambre.",
+      "wordEn": "move",
+      "sentenceEn": "Your family is helping with the move to your new room.",
+      "group": "Wonen en onderweg",
+      "pos": "zn",
+      "syn": "de verhuis (vaak in Vlaanderen)",
+      "order": 1487,
+      "id": "wb-verhuizing",
+      "createdAt": 1796900000048,
+      "ttsW": "tts/010f6ef203efa8ac.mp3",
+      "ttsY": {
+        "de verhuis": "tts/fd3b2c18242c414c.mp3"
+      },
+      "ttsS": "tts/50e498a09280a086.mp3"
+    },
+    {
       "word": "verkeer",
       "article": "het",
       "theme": "woordenboek",
@@ -21653,6 +22685,23 @@
       "ttsS": "tts/309b1609f0bb5a1e.mp3"
     },
     {
+      "word": "verluchten",
+      "article": "",
+      "theme": "woordenboek",
+      "sentence": "We verluchten de eetzaal na het middageten.",
+      "wordFr": "aérer",
+      "sentenceFr": "Nous aérons la salle à manger après le déjeuner.",
+      "wordEn": "to air",
+      "sentenceEn": "We air the dining room after lunch.",
+      "group": "Veel gebruikte werkwoorden",
+      "pos": "ww",
+      "order": 1496,
+      "id": "wb-verluchten",
+      "createdAt": 1796900000057,
+      "ttsW": "tts/d1bcf0a71acded46.mp3",
+      "ttsS": "tts/eba1a3b712194e16.mp3"
+    },
+    {
       "word": "vermijden",
       "article": "",
       "theme": "woordenboek",
@@ -21685,6 +22734,27 @@
       "createdAt": 1796288178103,
       "ttsW": "tts/8f2ad76585ee0eed.mp3",
       "ttsS": "tts/2584717d73fa3e12.mp3"
+    },
+    {
+      "word": "vermoeid",
+      "article": "",
+      "theme": "woordenboek",
+      "sentence": "U ziet er vermoeid uit. Wilt u even rusten?",
+      "wordFr": "fatigué",
+      "sentenceFr": "Vous avez l'air fatigué. Voulez-vous vous reposer un peu ?",
+      "wordEn": "tired",
+      "sentenceEn": "You look tired. Would you like to rest for a while?",
+      "group": "Hoe is het? Eigenschappen",
+      "pos": "bn",
+      "syn": "moe",
+      "order": 1471,
+      "id": "wb-vermoeid",
+      "createdAt": 1796900000032,
+      "ttsW": "tts/bcc4fbca1895d385.mp3",
+      "ttsY": {
+        "moe": "tts/a01ce40a028a19bf.mp3"
+      },
+      "ttsS": "tts/6c9f22d71a15b9b8.mp3"
     },
     {
       "word": "verplaatsen",
@@ -22300,10 +23370,14 @@
       "sentenceEn": "Your glasses are a bit dirty.",
       "group": "Hoe is het? Eigenschappen",
       "pos": "bn",
+      "syn": "vuil (vaak in Vlaanderen)",
       "order": 1069,
       "id": "wb-vies",
       "createdAt": 1796288178191,
       "ttsW": "tts/212cb8f711063eaf.mp3",
+      "ttsY": {
+        "vuil": "tts/8a229ccea864a728.mp3"
+      },
       "ttsS": "tts/92b4649c06034e5c.mp3"
     },
     {
@@ -23553,10 +24627,14 @@
       "sentenceEn": "I will warn the nurse if things get worse.",
       "group": "Veel gebruikte werkwoorden",
       "pos": "ww",
+      "syn": "verwittigen (vaak in Vlaanderen)",
       "order": 569,
       "id": "wb-waarschuwen",
       "createdAt": 1796287161006,
       "ttsW": "tts/f2c6da51a1b040e8.mp3",
+      "ttsY": {
+        "verwittigen": "tts/f8895eaf28765823.mp3"
+      },
       "ttsS": "tts/6871b268c39d280f.mp3"
     },
     {
@@ -23694,6 +24772,27 @@
       "createdAt": 1796220000023,
       "ttsW": "tts/09b452eeadb4175a.mp3",
       "ttsS": "tts/7c9a10194f2dd8a4.mp3"
+    },
+    {
+      "word": "wc",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "Moet u naar de wc? Ik help u even.",
+      "wordFr": "les toilettes",
+      "sentenceFr": "Vous devez aller aux toilettes ? Je vous aide.",
+      "wordEn": "toilet",
+      "sentenceEn": "Do you need the toilet? I'll help you.",
+      "group": "Wonen en onderweg",
+      "pos": "zn",
+      "syn": "het toilet (vaak in Vlaanderen)",
+      "order": 1451,
+      "id": "wb-wc",
+      "createdAt": 1796900000012,
+      "ttsW": "tts/714e728d42b383bc.mp3",
+      "ttsY": {
+        "het toilet": "tts/ba8f8843a8856978.mp3"
+      },
+      "ttsS": "tts/3d84924012e9274b.mp3"
     },
     {
       "word": "we",
@@ -23983,6 +25082,23 @@
       "createdAt": 1796286098700,
       "ttsW": "tts/9b16252d6813ac64.mp3",
       "ttsS": "tts/330f14a43687f02e.mp3"
+    },
+    {
+      "word": "wenen",
+      "article": "",
+      "theme": "woordenboek",
+      "sentence": "U mag wenen, ik blijf bij u.",
+      "wordFr": "pleurer",
+      "sentenceFr": "Vous pouvez pleurer, je reste avec vous.",
+      "wordEn": "to cry",
+      "sentenceEn": "It's okay to cry, I'll stay with you.",
+      "group": "Veel gebruikte werkwoorden",
+      "pos": "ww",
+      "order": 1476,
+      "id": "wb-wenen",
+      "createdAt": 1796900000037,
+      "ttsW": "tts/9e9a8869971c11fb.mp3",
+      "ttsS": "tts/3eba06e663fce408.mp3"
     },
     {
       "word": "wennen",
@@ -24359,6 +25475,27 @@
       "ttsS": "tts/4911376b009d2571.mp3"
     },
     {
+      "word": "wond",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "De verpleegkundige verzorgt de wond aan uw been.",
+      "wordFr": "la plaie",
+      "sentenceFr": "L'infirmière soigne la plaie à votre jambe.",
+      "wordEn": "wound",
+      "sentenceEn": "The nurse is dressing the wound on your leg.",
+      "group": "Gezondheid en zorg",
+      "pos": "zn",
+      "syn": "de wonde (vaak in Vlaanderen)",
+      "order": 1474,
+      "id": "wb-wond",
+      "createdAt": 1796900000035,
+      "ttsW": "tts/7b22bd3af323053b.mp3",
+      "ttsY": {
+        "de wonde": "tts/90b793c948acc469.mp3"
+      },
+      "ttsS": "tts/a6d3cf08f9f5ab23.mp3"
+    },
+    {
       "word": "wonen",
       "article": "",
       "theme": "woordenboek",
@@ -24510,6 +25647,28 @@
       "createdAt": 1796288178317,
       "ttsW": "tts/a4f20def97002a0e.mp3",
       "ttsS": "tts/9d44745da5c5944f.mp3"
+    },
+    {
+      "word": "zeer",
+      "article": "",
+      "theme": "woordenboek",
+      "sentence": "Het eten was zeer lekker vandaag.",
+      "wordFr": "très",
+      "sentenceFr": "Le repas était très bon aujourd'hui.",
+      "wordEn": "very",
+      "sentenceEn": "The food was very good today.",
+      "group": "Kleine woordjes",
+      "pos": "bw",
+      "syn": "heel, erg",
+      "order": 1494,
+      "id": "wb-zeer",
+      "createdAt": 1796900000055,
+      "ttsW": "tts/53da2af2f98b1271.mp3",
+      "ttsY": {
+        "heel": "tts/0ce3b32daeda2d39.mp3",
+        "erg": "tts/3a64ca48ea3f3d2e.mp3"
+      },
+      "ttsS": "tts/c04a4ce4a08712a1.mp3"
     },
     {
       "word": "zeggen",
@@ -24850,6 +26009,44 @@
       "createdAt": 1796288178323,
       "ttsW": "tts/1b8d0a82e695327b.mp3",
       "ttsS": "tts/c4cc206677e4e9b9.mp3"
+    },
+    {
+      "word": "ziekenfonds",
+      "article": "het",
+      "theme": "woordenboek",
+      "sentence": "Dit papier moet naar het ziekenfonds.",
+      "wordFr": "la mutuelle",
+      "sentenceFr": "Ce papier doit aller à la mutuelle.",
+      "wordEn": "health insurance fund",
+      "sentenceEn": "This paper has to go to the health insurance fund.",
+      "group": "Papieren, geld en gemeente",
+      "pos": "zn",
+      "syn": "de mutualiteit (vaak in Vlaanderen)",
+      "order": 1484,
+      "id": "wb-ziekenfonds",
+      "createdAt": 1796900000045,
+      "ttsW": "tts/e065d275ad216711.mp3",
+      "ttsY": {
+        "de mutualiteit": "tts/0430d707e7b96b1b.mp3"
+      },
+      "ttsS": "tts/529ee4e0405f88fc.mp3"
+    },
+    {
+      "word": "ziekenwagen",
+      "article": "de",
+      "theme": "woordenboek",
+      "sentence": "De ziekenwagen brengt mevrouw naar het ziekenhuis.",
+      "wordFr": "l'ambulance",
+      "sentenceFr": "L'ambulance emmène madame à l'hôpital.",
+      "wordEn": "ambulance",
+      "sentenceEn": "The ambulance is taking the lady to the hospital.",
+      "group": "Gezondheid en zorg",
+      "pos": "zn",
+      "order": 1475,
+      "id": "wb-ziekenwagen",
+      "createdAt": 1796900000036,
+      "ttsW": "tts/eb7692198424e044.mp3",
+      "ttsS": "tts/de9284c3bfd5cfd6.mp3"
     },
     {
       "word": "ziekte",
@@ -25207,6 +26404,23 @@
       "createdAt": 1796287161127,
       "ttsW": "tts/d71ab378fa9c22c3.mp3",
       "ttsS": "tts/62e5e1c9e5f9156b.mp3"
+    },
+    {
+      "word": "zot",
+      "article": "",
+      "theme": "woordenboek",
+      "sentence": "Dat is een zotte hoed, mevrouw!",
+      "wordFr": "fou",
+      "sentenceFr": "C'est un drôle de chapeau, madame !",
+      "wordEn": "crazy",
+      "sentenceEn": "That's a crazy hat, madam!",
+      "group": "Hoe is het? Eigenschappen",
+      "pos": "bn",
+      "order": 1480,
+      "id": "wb-zot",
+      "createdAt": 1796900000041,
+      "ttsW": "tts/c201e0731675d820.mp3",
+      "ttsS": "tts/6325752afcfde8a3.mp3"
     },
     {
       "word": "zowel … als",
@@ -25970,11 +27184,15 @@
       "sentenceEn": "The lady is on the phone with her daughter.",
       "group": "Dagelijkse handelingen",
       "soort": "handeling",
+      "syn": "opbellen",
       "order": 17,
       "id": "wdag-bellen",
       "createdAt": 1796627243667,
       "image": "media/wdag-bellen.jpg?v=41e83e87",
       "ttsW": "tts/a05ddcf0343b90c6.mp3",
+      "ttsY": {
+        "opbellen": "tts/a3de8887f9c51ab4.mp3"
+      },
       "ttsS": "tts/29a0b87b84ab0665.mp3"
     },
     {
@@ -26132,11 +27350,15 @@
       "sentenceEn": "The gentleman is crying. I give him a handkerchief.",
       "group": "Dagelijkse handelingen",
       "soort": "handeling",
+      "syn": "wenen (vaak in Vlaanderen)",
       "order": 14,
       "id": "wdag-huilen",
       "createdAt": 1796627243664,
       "image": "media/wdag-huilen.jpg?v=e1bb275b",
       "ttsW": "tts/e1b7aa5c5ae57310.mp3",
+      "ttsY": {
+        "wenen": "tts/9e9a8869971c11fb.mp3"
+      },
       "ttsS": "tts/7dbcdb003de8af29.mp3"
     },
     {
@@ -26240,11 +27462,15 @@
       "sentenceEn": "Would you like to take an apple, sir?",
       "group": "Dagelijkse handelingen",
       "soort": "handeling",
+      "syn": "pakken",
       "order": 21,
       "id": "wdag-nemen",
       "createdAt": 1796627243671,
       "image": "media/wdag-nemen.jpg?v=40a79fd7",
       "ttsW": "tts/94b92fbd8ecf9860.mp3",
+      "ttsY": {
+        "pakken": "tts/b53eab16e3fda978.mp3"
+      },
       "ttsS": "tts/cfcc15419dac52ee.mp3"
     },
     {
@@ -26258,11 +27484,16 @@
       "sentenceEn": "The gentleman opens the box.",
       "group": "Dagelijkse handelingen",
       "soort": "handeling",
+      "syn": "opendoen (vaak in Vlaanderen), openmaken",
       "order": 18,
       "id": "wdag-openen",
       "createdAt": 1796627243668,
       "image": "media/wdag-openen.jpg?v=1aff0633",
       "ttsW": "tts/34f086860a970496.mp3",
+      "ttsY": {
+        "opendoen": "tts/8549e37b235b8599.mp3",
+        "openmaken": "tts/a56e3407c1bfbab7.mp3"
+      },
       "ttsS": "tts/a4b3ae465c3a94c7.mp3"
     },
     {
@@ -26276,11 +27507,15 @@
       "sentenceEn": "I like to have a little talk with you.",
       "group": "Dagelijkse handelingen",
       "soort": "handeling",
+      "syn": "spreken",
       "order": 10,
       "id": "wdag-praten",
       "createdAt": 1796627243660,
       "image": "media/wdag-praten.jpg?v=76d08f1a",
       "ttsW": "tts/0e1678f9fe7223d6.mp3",
+      "ttsY": {
+        "spreken": "tts/65dc42ac44760c14.mp3"
+      },
       "ttsS": "tts/af306e50c4485d6c.mp3"
     },
     {
@@ -26330,11 +27565,15 @@
       "sentenceEn": "Please close the box properly.",
       "group": "Dagelijkse handelingen",
       "soort": "handeling",
+      "syn": "dichtdoen (vaak in Vlaanderen)",
       "order": 19,
       "id": "wdag-sluiten",
       "createdAt": 1796627243669,
       "image": "media/wdag-sluiten.jpg?v=09e7b500",
       "ttsW": "tts/23cf215df1cf8498.mp3",
+      "ttsY": {
+        "dichtdoen": "tts/d90479425047e357.mp3"
+      },
       "ttsS": "tts/1cce588a9a08449c.mp3"
     },
     {
@@ -26491,11 +27730,15 @@
       "wordEn": "ambulance",
       "sentenceEn": "The ambulance is on its way. I'm waiting at the door.",
       "group": "Eerste hulp",
+      "syn": "de ziekenwagen (vaak in Vlaanderen)",
       "order": 12,
       "id": "wehbo-ambulance",
       "createdAt": 1796741000001,
       "image": "media/wehbo-ambulance.jpg?v=5d962426",
       "ttsW": "tts/64feba7ccc4a0581.mp3",
+      "ttsY": {
+        "de ziekenwagen": "tts/eb7692198424e044.mp3"
+      },
       "ttsS": "tts/bab7313c40ce0ec1.mp3"
     },
     {
@@ -26732,11 +27975,15 @@
       "wordEn": "potato",
       "sentenceEn": "Would you like another potato?",
       "group": "Eten",
+      "syn": "de patat (vaak in Vlaanderen)",
       "order": 10,
       "id": "weten-aardappel",
       "createdAt": 1796400000090,
       "image": "media/weten-aardappel.jpg?v=30ec1082",
       "ttsW": "tts/89161780eb55fe20.mp3",
+      "ttsY": {
+        "de patat": "tts/7dec2bfb43ca7f46.mp3"
+      },
       "ttsS": "tts/ab225ac4919cde1d.mp3"
     },
     {
@@ -27191,11 +28438,15 @@
       "wordEn": "biscuit",
       "sentenceEn": "Would you like a biscuit with your coffee?",
       "group": "Eten",
+      "syn": "het biscuitje (vaak in Vlaanderen)",
       "order": 24,
       "id": "weten-koekje",
       "createdAt": 1796410000120,
       "image": "media/weten-koekje.jpg?v=c6acb19b",
       "ttsW": "tts/8353784192783024.mp3",
+      "ttsY": {
+        "het biscuitje": "tts/61c1fbd060124951.mp3"
+      },
       "ttsS": "tts/3bfb78ec8ab33bc3.mp3"
     },
     {
@@ -27412,11 +28663,15 @@
       "wordEn": "orange",
       "sentenceEn": "I squeeze an orange for fresh juice.",
       "group": "Fruit",
+      "syn": "de appelsien (vaak in Vlaanderen)",
       "order": 44,
       "id": "weten-sinaasappel",
       "createdAt": 1796400000303,
       "image": "media/weten-sinaasappel.jpg?v=f3ddda2d",
       "ttsW": "tts/ea969a325b5f8c14.mp3",
+      "ttsY": {
+        "de appelsien": "tts/a2c0ed5e4785177d.mp3"
+      },
       "ttsS": "tts/1fc6f82c1cb604e6.mp3"
     },
     {
@@ -27514,11 +28769,15 @@
       "wordEn": "onion",
       "sentenceEn": "I peel the onion and chop it finely.",
       "group": "Groenten",
+      "syn": "de ajuin (vaak in Vlaanderen)",
       "order": 29,
       "id": "weten-ui",
       "createdAt": 1796400000204,
       "image": "media/weten-ui.jpg?v=586de750",
       "ttsW": "tts/5fa580974375adda.mp3",
+      "ttsY": {
+        "de ajuin": "tts/e4647d7a105cd5f1.mp3"
+      },
       "ttsS": "tts/2a6ee24e842f9bde.mp3"
     },
     {
@@ -28819,10 +30078,14 @@
       "sentenceEn": "Are you scared? I'll stay with you.",
       "group": "Hoe voel je je?",
       "soort": "gevoel",
+      "syn": "angstig",
       "id": "wgev-bang",
       "createdAt": 1796626803646,
       "image": "media/wgev-bang.jpg?v=92066927",
       "ttsW": "tts/b89bae9e8181e97d.mp3",
+      "ttsY": {
+        "angstig": "tts/fe1ea10f2ff2899f.mp3"
+      },
       "ttsS": "tts/ceea1ca4ca0c8d36.mp3"
     },
     {
@@ -28870,7 +30133,7 @@
       "sentenceEn": "The gentleman is angry. I listen to him calmly.",
       "group": "Hoe voel je je?",
       "soort": "gevoel",
-      "syn": "kwaad",
+      "syn": "kwaad (vaak in Vlaanderen)",
       "id": "wgev-boos",
       "createdAt": 1796626803648,
       "image": "media/wgev-boos.jpg?v=a2097904",
@@ -28963,10 +30226,14 @@
       "sentenceEn": "The lady is satisfied: the puzzle is finished.",
       "group": "Hoe voel je je?",
       "soort": "gevoel",
+      "syn": "content (vaak in Vlaanderen)",
       "id": "wgev-tevreden",
       "createdAt": 1796626803653,
       "image": "media/wgev-tevreden.jpg?v=eec57951",
       "ttsW": "tts/717384ba39673e6f.mp3",
+      "ttsY": {
+        "content": "tts/80a7580a4a5cfcd3.mp3"
+      },
       "ttsS": "tts/d74f64bb169e7904.mp3"
     },
     {
@@ -28980,10 +30247,14 @@
       "sentenceEn": "The gentleman is proud of his medal.",
       "group": "Hoe voel je je?",
       "soort": "gevoel",
+      "syn": "fier (vaak in Vlaanderen)",
       "id": "wgev-trots",
       "createdAt": 1796626803654,
       "image": "media/wgev-trots.jpg?v=53f5f949",
       "ttsW": "tts/6bf3661761808405.mp3",
+      "ttsY": {
+        "fier": "tts/5cc38c71b8f353fd.mp3"
+      },
       "ttsS": "tts/1777c35469deb64c.mp3"
     },
     {
@@ -29472,10 +30743,14 @@
       "wordEn": "pouring",
       "sentenceEn": "I'm pouring you a glass of fruit juice.",
       "soort": "handeling",
+      "syn": "het inschenken",
       "id": "wkeuken22schenken",
       "createdAt": 1796415804813,
       "image": "media/wkeuken22schenken.jpg?v=bb8b2d80",
       "ttsW": "tts/a27dc05e08a8982f.mp3",
+      "ttsY": {
+        "het inschenken": "tts/90413ea7bc3cb8e8.mp3"
+      },
       "ttsS": "tts/5a327eebd83d3a89.mp3"
     },
     {
@@ -29848,10 +31123,14 @@
       "wordEn": "the dress",
       "sentenceEn": "You are wearing a nice dress today.",
       "group": "Kleding",
+      "syn": "het kleed (vaak in Vlaanderen)",
       "id": "wkleding-jurk",
       "createdAt": 1796290983368,
       "image": "media/wkleding-jurk.jpg?v=731d6d1d",
       "ttsW": "tts/99fd52857e109da1.mp3",
+      "ttsY": {
+        "het kleed": "tts/ff5f1b0b5a1eeb8e.mp3"
+      },
       "ttsS": "tts/ade8fb7ab838800f.mp3"
     },
     {
@@ -29944,10 +31223,14 @@
       "wordEn": "the nightdress",
       "sentenceEn": "I'm laying out your nightdress for tonight.",
       "group": "Kleding",
+      "syn": "het nachtkleed (vaak in Vlaanderen)",
       "id": "wkleding-nachtjapon",
       "createdAt": 1796290983375,
       "image": "media/wkleding-nachtjapon.jpg?v=b1bc88b5",
       "ttsW": "tts/caaf7abd0added65.mp3",
+      "ttsY": {
+        "het nachtkleed": "tts/f8e13643d4fedc23.mp3"
+      },
       "ttsS": "tts/5c82a97cbab74151.mp3"
     },
     {
@@ -30008,10 +31291,14 @@
       "wordEn": "the slippers",
       "sentenceEn": "Your slippers are next to the bed.",
       "group": "Kleding",
+      "syn": "de sloffen (vaak in Vlaanderen)",
       "id": "wkleding-pantoffels",
       "createdAt": 1796290983363,
       "image": "media/wkleding-pantoffels.jpg?v=f4cf48fa",
       "ttsW": "tts/ad18b52c694955d5.mp3",
+      "ttsY": {
+        "de sloffen": "tts/e7d1424579a5fcda.mp3"
+      },
       "ttsS": "tts/d6454345466fd9c8.mp3"
     },
     {
@@ -30152,10 +31439,14 @@
       "wordEn": "the socks",
       "sentenceEn": "I'm putting your socks on for you.",
       "group": "Kleding",
+      "syn": "de kousen (vaak in Vlaanderen)",
       "id": "wkleding-sokken",
       "createdAt": 1796290983380,
       "image": "media/wkleding-sokken.jpg?v=765a7364",
       "ttsW": "tts/36e5e17b755bc81d.mp3",
+      "ttsY": {
+        "de kousen": "tts/c12515b05ce0b384.mp3"
+      },
       "ttsS": "tts/5a61514634c66c89.mp3"
     },
     {
@@ -30168,10 +31459,14 @@
       "wordEn": "the jumper",
       "sentenceEn": "Would you like to put on a warm jumper?",
       "group": "Kleding",
+      "syn": "de pull (vaak in Vlaanderen)",
       "id": "wkleding-trui",
       "createdAt": 1796290983379,
       "image": "media/wkleding-trui.jpg?v=dbcbfe84",
       "ttsW": "tts/a4c973d0f4cabc57.mp3",
+      "ttsY": {
+        "de pull": "tts/8b51b7907aa5120c.mp3"
+      },
       "ttsS": "tts/08c5d9a71f4a9ca9.mp3"
     },
     {
@@ -30347,11 +31642,15 @@
       "sentenceEn": "The hairdresser cuts the lady's hair.",
       "group": "Mensen in het woonzorgcentrum",
       "soort": "persoon",
+      "syn": "de coiffeur (vaak in Vlaanderen)",
       "order": 20,
       "id": "wmens-kapper",
       "createdAt": 1796633421946,
       "image": "media/wmens-kapper.jpg?v=3de7bba0",
       "ttsW": "tts/c118e8eb8deac969.mp3",
+      "ttsY": {
+        "de coiffeur": "tts/8e173330dae4441e.mp3"
+      },
       "ttsS": "tts/10f51496785fc1ab.mp3"
     },
     {
@@ -30691,10 +31990,14 @@
       "wordEn": "wheelchair",
       "sentenceEn": "The resident is in a wheelchair.",
       "group": "Medische hulpmiddelen",
+      "syn": "de rolwagen (vaak in Vlaanderen)",
       "id": "wmuwuymerdk9o",
       "createdAt": 1791302001651,
       "image": "media/wmuwuymerdk9o.jpg?v=d9331d94",
       "ttsW": "tts/4933a61935723e5b.mp3",
+      "ttsY": {
+        "de rolwagen": "tts/acae69357b09632d.mp3"
+      },
       "ttsS": "tts/458d30d5ba1bdfb4.mp3"
     },
     {
@@ -31937,10 +33240,14 @@
       "wordEn": "dusting off",
       "sentenceEn": "May I dust off the photos on your cupboard?",
       "soort": "handeling",
+      "syn": "het stoffen",
       "id": "wohand-afstoffen",
       "createdAt": 1796325805927,
       "image": "media/wohand-afstoffen.jpg?v=a48e4371",
       "ttsW": "tts/1f33939d95cbaa93.mp3",
+      "ttsY": {
+        "het stoffen": "tts/789c67dff28dee66.mp3"
+      },
       "ttsS": "tts/fec56f85c4f863dd.mp3"
     },
     {
@@ -32033,10 +33340,14 @@
       "wordEn": "airing",
       "sentenceEn": "May I open the window to air your room?",
       "soort": "handeling",
+      "syn": "verluchten (vaak in Vlaanderen)",
       "id": "wohand-luchten",
       "createdAt": 1796325805940,
       "image": "media/wohand-luchten.jpg?v=53633827",
       "ttsW": "tts/9f43da0bc1c72d74.mp3",
+      "ttsY": {
+        "verluchten": "tts/d1bcf0a71acded46.mp3"
+      },
       "ttsS": "tts/d59fc62a88bf0178.mp3"
     },
     {
@@ -34277,11 +35588,15 @@
       "wordEn": "airport",
       "sentenceEn": "Your son arrives at Zaventem airport tomorrow.",
       "group": "Plaatsen en gebouwen",
+      "syn": "de luchthaven (vaak in Vlaanderen)",
       "order": 16,
       "id": "wplaats-vliegveld",
       "createdAt": 1796773000005,
       "image": "media/wplaats-vliegveld.jpg?v=29dbe151",
       "ttsW": "tts/a6f8ad3b6db152d0.mp3",
+      "ttsY": {
+        "de luchthaven": "tts/20462e67b1030d4b.mp3"
+      },
       "ttsS": "tts/7922b7a453468ea8.mp3"
     },
     {
@@ -35348,11 +36663,15 @@
       "wordEn": "email",
       "sentenceEn": "I send an email to the head nurse.",
       "group": "Communicatie en werk",
+      "syn": "de mail (vaak in Vlaanderen)",
       "order": 7,
       "id": "wwerk-emailbericht",
       "createdAt": 1796624813213,
       "image": "media/wwerk-emailbericht.jpg?v=55f09914",
       "ttsW": "tts/5660b87ec4896899.mp3",
+      "ttsY": {
+        "de mail": "tts/355ba9665c21fb94.mp3"
+      },
       "ttsS": "tts/b607396b3dd2b22a.mp3"
     },
     {
@@ -35468,11 +36787,15 @@
       "sentenceEn": "Our team works well together.",
       "group": "Communicatie en werk",
       "soort": "persoon",
+      "syn": "de ploeg (vaak in Vlaanderen)",
       "order": 4,
       "id": "wwerk-team",
       "createdAt": 1796624813210,
       "image": "media/wwerk-team.jpg?v=e3e5ff3e",
       "ttsW": "tts/2ecc33d69dd52542.mp3",
+      "ttsY": {
+        "de ploeg": "tts/1ce243b42c3a0d93.mp3"
+      },
       "ttsS": "tts/aa109501089157fa.mp3"
     },
     {
@@ -35941,12 +37264,12 @@
       "d3fbc5dd888bac973c03a1ace73bd1a4cec618697f2ac1b92a3301ad203149b9"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "88cf050f71a909e6dd976433e8441a69ed3c025af88160d40e816a41b022d567de33adedd949",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "1e0c740576a96d0c34c1827c35a5eb75d3d3ee4ed3b0088675d0dcef58be1959c77c",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "aa548bb971068fec82c48750f3493808073b2f76c07da082c0f895bc32fdb8952371d290f754bf3e3d3e439d22",
-      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "a1287545d1e36bcd508577acea18c8a8e13094bd5d2a76132cb2829a359da9399309870d557c24cd4c",
-      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "a0d1870143f23d01923a8e007e2756a274558712b8d8eeee53d475feb8ba1ecb1e43ed80090b",
-      "d3fbc5dd888bac973c03a1ace73bd1a4cec618697f2ac1b92a3301ad203149b9": "57482ec90a2ea0e6f8cbca7f61c1ab5cf63a367fd0eff19c3050cc8aa8c58a97a0c2dc2364aa696d56e3bb"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "ea37c0ab0aae0ced8150689f4d1c5f151724cbcb186c3598d3cd07bf5e3b9124de14a9913de3",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "a28cd7a618d31106783eca393f6f25b39e1e2e94058871233860c13dfe130fc345d7",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "78a3b4f68860e888c0659ea0b5510b37cff0657242bb302ba0398eaea352efe66c8dc5890d1ee9289085d57523",
+      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "61e847185d58f34b09d0d2f832f6587cf02a0273fefaba08c8ffc68eab8088eb22449339fe31ca9987",
+      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "e8c6deff8b24c67cf87d73974a7a0809571c97975410b6579aa33a568fe49fa3951ea11995a0",
+      "d3fbc5dd888bac973c03a1ace73bd1a4cec618697f2ac1b92a3301ad203149b9": "1d1d73676edbdf08a99a87caf5591fa567d3b3a8be521138f481d2e3f5ff27e7775dae32c916f14408330f"
     }
   }
 }
