@@ -31539,6 +31539,42 @@
       "ttsS": "tts/8d9134c24c1ad7b3.mp3"
     },
     {
+      "word": "been",
+      "article": "het",
+      "theme": "zorg",
+      "sentence": "Ik leg uw been op een kussen.",
+      "wordFr": "la jambe",
+      "sentenceFr": "Je pose votre jambe sur un coussin.",
+      "wordEn": "leg",
+      "sentenceEn": "I'm putting your leg on a pillow.",
+      "group": "Het lichaam",
+      "soort": "lichaamsdeel",
+      "order": 25,
+      "id": "wlichaam-been",
+      "createdAt": 1797010000000,
+      "image": "media/wlichaam-been.jpg?v=822953f2",
+      "ttsW": "tts/204f136e9834abbd.mp3",
+      "ttsS": "tts/3d439bc342444f49.mp3"
+    },
+    {
+      "word": "blaas",
+      "article": "de",
+      "theme": "zorg",
+      "sentence": "Meneer moet vaak plassen: hij heeft een zwakke blaas.",
+      "wordFr": "la vessie",
+      "sentenceFr": "Monsieur doit souvent uriner : il a une vessie faible.",
+      "wordEn": "bladder",
+      "sentenceEn": "The gentleman often needs to pee: he has a weak bladder.",
+      "group": "Het lichaam",
+      "soort": "lichaamsdeel",
+      "order": 35,
+      "id": "wlichaam-blaas",
+      "createdAt": 1797010000010,
+      "image": "media/wlichaam-blaas.jpg?v=3c19c7c4",
+      "ttsW": "tts/efc4ac7b56d90d1d.mp3",
+      "ttsS": "tts/13654bf12c4d401c.mp3"
+    },
+    {
       "word": "borst",
       "article": "de",
       "theme": "zorg",
@@ -31575,6 +31611,24 @@
       "ttsS": "tts/13d65485fd4d5c12.mp3"
     },
     {
+      "word": "darmen",
+      "article": "de",
+      "theme": "zorg",
+      "sentence": "Vezels zijn goed voor uw darmen.",
+      "wordFr": "les intestins",
+      "sentenceFr": "Les fibres sont bonnes pour vos intestins.",
+      "wordEn": "intestines",
+      "sentenceEn": "Fibre is good for your intestines.",
+      "group": "Het lichaam",
+      "soort": "lichaamsdeel",
+      "order": 36,
+      "id": "wlichaam-darmen",
+      "createdAt": 1797010000011,
+      "image": "media/wlichaam-darmen.jpg?v=cb11a3a6",
+      "ttsW": "tts/3cbad07380e74a18.mp3",
+      "ttsS": "tts/33589fd9557183b9.mp3"
+    },
+    {
       "word": "duim",
       "article": "de",
       "theme": "zorg",
@@ -31609,6 +31663,24 @@
       "image": "media/wlichaam-elleboog.jpg?v=11f8725e",
       "ttsW": "tts/78e2671be40cc38b.mp3",
       "ttsS": "tts/69061c1e63d8fda0.mp3"
+    },
+    {
+      "word": "enkel",
+      "article": "de",
+      "theme": "zorg",
+      "sentence": "Uw enkel is gezwollen, ik verwittig de verpleegkundige.",
+      "wordFr": "la cheville",
+      "sentenceFr": "Votre cheville est enflée, je préviens l'infirmière.",
+      "wordEn": "ankle",
+      "sentenceEn": "Your ankle is swollen, I'll let the nurse know.",
+      "group": "Het lichaam",
+      "soort": "lichaamsdeel",
+      "order": 27,
+      "id": "wlichaam-enkel",
+      "createdAt": 1797010000002,
+      "image": "media/wlichaam-enkel.jpg?v=5af78b76",
+      "ttsW": "tts/9127ad6e95766fb9.mp3",
+      "ttsS": "tts/660a25ad1e79fac3.mp3"
     },
     {
       "word": "gezicht",
@@ -31665,6 +31737,24 @@
       "ttsS": "tts/5b44b5ba146d3c9a.mp3"
     },
     {
+      "word": "hart",
+      "article": "het",
+      "theme": "zorg",
+      "sentence": "Uw hart klopt rustig, mevrouw.",
+      "wordFr": "le cœur",
+      "sentenceFr": "Votre cœur bat calmement, madame.",
+      "wordEn": "heart",
+      "sentenceEn": "Your heart is beating calmly, madam.",
+      "group": "Het lichaam",
+      "soort": "lichaamsdeel",
+      "order": 32,
+      "id": "wlichaam-hart",
+      "createdAt": 1797010000007,
+      "image": "media/wlichaam-hart.jpg?v=254da96d",
+      "ttsW": "tts/5b594f7bccc50d47.mp3",
+      "ttsS": "tts/e65eec5d81d93a78.mp3"
+    },
+    {
       "word": "heup",
       "article": "de",
       "theme": "zorg",
@@ -31681,6 +31771,24 @@
       "image": "media/wlichaam-heup.jpg?v=7a65e68b",
       "ttsW": "tts/4c3c06220fbab359.mp3",
       "ttsS": "tts/a16a9c0f05acf225.mp3"
+    },
+    {
+      "word": "hiel",
+      "article": "de",
+      "theme": "zorg",
+      "sentence": "Ik controleer uw hielen op rode plekken.",
+      "wordFr": "le talon",
+      "sentenceFr": "Je vérifie s'il y a des rougeurs sur vos talons.",
+      "wordEn": "heel",
+      "sentenceEn": "I'm checking your heels for red spots.",
+      "group": "Het lichaam",
+      "soort": "lichaamsdeel",
+      "order": 30,
+      "id": "wlichaam-hiel",
+      "createdAt": 1797010000005,
+      "image": "media/wlichaam-hiel.jpg?v=82824497",
+      "ttsW": "tts/8d8eaa7c7a8cf8dc.mp3",
+      "ttsS": "tts/739fa6aace6058c2.mp3"
     },
     {
       "word": "hoofd",
@@ -31701,6 +31809,24 @@
       "ttsS": "tts/b70709c3bd736b18.mp3"
     },
     {
+      "word": "huid",
+      "article": "de",
+      "theme": "zorg",
+      "sentence": "Ik smeer uw huid in met bodylotion.",
+      "wordFr": "la peau",
+      "sentenceFr": "Je vous mets de la lotion pour le corps sur la peau.",
+      "wordEn": "skin",
+      "sentenceEn": "I'm putting body lotion on your skin.",
+      "group": "Het lichaam",
+      "soort": "lichaamsdeel",
+      "order": 31,
+      "id": "wlichaam-huid",
+      "createdAt": 1797010000006,
+      "image": "media/wlichaam-huid.jpg?v=c8959998",
+      "ttsW": "tts/a1a3cdcf6aa3f720.mp3",
+      "ttsS": "tts/55eaffba548850ed.mp3"
+    },
+    {
       "word": "keel",
       "article": "de",
       "theme": "zorg",
@@ -31719,6 +31845,24 @@
       "ttsS": "tts/529cc58c4ae88b0e.mp3"
     },
     {
+      "word": "knie",
+      "article": "de",
+      "theme": "zorg",
+      "sentence": "Kunt u uw knie even buigen?",
+      "wordFr": "le genou",
+      "sentenceFr": "Pouvez-vous plier le genou ?",
+      "wordEn": "knee",
+      "sentenceEn": "Can you bend your knee?",
+      "group": "Het lichaam",
+      "soort": "lichaamsdeel",
+      "order": 26,
+      "id": "wlichaam-knie",
+      "createdAt": 1797010000001,
+      "image": "media/wlichaam-knie.jpg?v=9ca6d2e2",
+      "ttsW": "tts/136ef9750900c93d.mp3",
+      "ttsS": "tts/9f2e9c1bc8efaa70.mp3"
+    },
+    {
       "word": "lip",
       "article": "de",
       "theme": "zorg",
@@ -31735,6 +31879,42 @@
       "image": "media/wlichaam-lip.jpg?v=f5581541",
       "ttsW": "tts/9eda89daceef0dc9.mp3",
       "ttsS": "tts/1dca3188b20be371.mp3"
+    },
+    {
+      "word": "longen",
+      "article": "de",
+      "theme": "zorg",
+      "sentence": "Roken is slecht voor uw longen.",
+      "wordFr": "les poumons",
+      "sentenceFr": "Fumer est mauvais pour vos poumons.",
+      "wordEn": "lungs",
+      "sentenceEn": "Smoking is bad for your lungs.",
+      "group": "Het lichaam",
+      "soort": "lichaamsdeel",
+      "order": 33,
+      "id": "wlichaam-longen",
+      "createdAt": 1797010000008,
+      "image": "media/wlichaam-longen.jpg?v=2799c9d9",
+      "ttsW": "tts/f81ebd2d096b8009.mp3",
+      "ttsS": "tts/822c521b3a4077c0.mp3"
+    },
+    {
+      "word": "maag",
+      "article": "de",
+      "theme": "zorg",
+      "sentence": "Mevrouw heeft last van haar maag na het eten.",
+      "wordFr": "l'estomac",
+      "sentenceFr": "Madame a mal à l'estomac après le repas.",
+      "wordEn": "stomach",
+      "sentenceEn": "The lady has stomach trouble after eating.",
+      "group": "Het lichaam",
+      "soort": "lichaamsdeel",
+      "order": 34,
+      "id": "wlichaam-maag",
+      "createdAt": 1797010000009,
+      "image": "media/wlichaam-maag.jpg?v=1d018302",
+      "ttsW": "tts/addfec6e9142aa50.mp3",
+      "ttsS": "tts/6337866e8b9aedee.mp3"
     },
     {
       "word": "mond",
@@ -31917,6 +32097,24 @@
       "ttsS": "tts/5e5cdf56d0a9afff.mp3"
     },
     {
+      "word": "teen",
+      "article": "de",
+      "theme": "zorg",
+      "sentence": "Ik knip de nagel van uw grote teen.",
+      "wordFr": "l'orteil",
+      "sentenceFr": "Je coupe l'ongle de votre gros orteil.",
+      "wordEn": "toe",
+      "sentenceEn": "I'm cutting the nail of your big toe.",
+      "group": "Het lichaam",
+      "soort": "lichaamsdeel",
+      "order": 29,
+      "id": "wlichaam-teen",
+      "createdAt": 1797010000004,
+      "image": "media/wlichaam-teen.jpg?v=6be6a64b",
+      "ttsW": "tts/beca27a22fb174e4.mp3",
+      "ttsS": "tts/30e3e8bd74424fe9.mp3"
+    },
+    {
       "word": "tong",
       "article": "de",
       "theme": "zorg",
@@ -31951,6 +32149,24 @@
       "image": "media/wlichaam-vinger.jpg?v=70345972",
       "ttsW": "tts/218f4fd07d93069f.mp3",
       "ttsS": "tts/51e72f30e33395a5.mp3"
+    },
+    {
+      "word": "voet",
+      "article": "de",
+      "theme": "zorg",
+      "sentence": "Ik droog uw voeten goed af.",
+      "wordFr": "le pied",
+      "sentenceFr": "Je vous sèche bien les pieds.",
+      "wordEn": "foot",
+      "sentenceEn": "I'm drying your feet well.",
+      "group": "Het lichaam",
+      "soort": "lichaamsdeel",
+      "order": 28,
+      "id": "wlichaam-voet",
+      "createdAt": 1797010000003,
+      "image": "media/wlichaam-voet.jpg?v=75239c02",
+      "ttsW": "tts/e91a62d92cbcee13.mp3",
+      "ttsS": "tts/5ceedfab11284ba8.mp3"
     },
     {
       "word": "animator",
@@ -37849,12 +38065,12 @@
       "d3fbc5dd888bac973c03a1ace73bd1a4cec618697f2ac1b92a3301ad203149b9"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "9e20da1e6fe05ddd052a9970b1052fb01c740a1c6ea9d8aa0f9c4cac5d0c26713a3fd1f4a7a5",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "8649f49617d29b93a94c4d5151ad37dc61a1517d50cc839ecb9f41e77ea54b461298",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "a6cb765ac9f220ebead8846f793bd65be153f354187f4fe45adfa3a9878a4bbe5cf4fb96a0a8eb767c7bd75697",
-      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "136c901ecc0f3ad84b2ec9b22ade659b076b7ff4389c84a6ee4407e4c860e8288afb9d0567a65679e2",
-      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "f8f9334aca5da94c4fa5004cd4925d8df5222a1df80fa25914434f9ed51adf44c8deab1f23a5",
-      "d3fbc5dd888bac973c03a1ace73bd1a4cec618697f2ac1b92a3301ad203149b9": "311b40d047c605e4dbb7ff84aa7de455d26689e80b421684fb4ee2240f96ca8befd9458e0ef34c26dd15ea"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "b75f212ea7d86cd144ee6e33d9028c2a50fb543429050077c0d2e66a3caf456a1e1b08b861a7",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "826bcd47f64f567bdb4dce44566a626bc4af30ede866c204b368d9929813f3d821df",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "9c6238d9435b68b4b1a9599c433ef94db7d9bdb49bffbb46e8519317d7331e167ad84643239a7db214d9734e9a",
+      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "97064ac50c2deaae509cc8a51a34e623f0688d0f8322fea0329c48cf30ffec9d5c572ac8c133cf022d",
+      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "8a9e136dac7789ea021d810b46c5543494003aed37d5402f91c164abbb9b921376168956260e",
+      "d3fbc5dd888bac973c03a1ace73bd1a4cec618697f2ac1b92a3301ad203149b9": "7d397d8a27bde538a552f29f2e8ef9bb243815fc80033a215a31d8024c210f48e5d895ad6eba62281a7c9e"
     }
   }
 }
