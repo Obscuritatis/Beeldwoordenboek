@@ -2,7 +2,7 @@
 <html lang="nl" data-site="1">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nXstNwf/gmNhzV5LpuTIuPqJRVWke9djuG+4wFO0XJY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZHSPNP3eEKr5psSBOU4bUK3MGRSBp913ajNI+16kEOA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#A32035">
@@ -3219,11 +3219,25 @@ function appBack() {
   if (filter !== "all" || query) { goHome(); return true; }
   return false;
 }
+// Android/Chrome slaat geschiedenis-items over die zonder tik van de gebruiker zijn gemaakt. Daarom maken we na elke tik
+// zoveel items als er schermen terug te gaan zijn, zodat de terugknop de app niet sluit (Johan, 11 december).
+function appDepth() {
+  const vis = (id) => $(id) && !$(id).hidden;
+  if (vis("login-screen")) return 0;
+  let d = 0;
+  for (const o of ["speech-help", "view", "editor", "logins", "vt", "about", "settings", "quiz"]) if (vis(o)) d++;
+  if (vis("oefen")) d += 1 + (vis("oe-hback") ? 1 : vis("oe-back") ? (oeSec ? 2 : 1) : 0);
+  if (kind && !query && themeKinds(filter).length > 1) d++;
+  if (filter !== "all" || query) d++;
+  return Math.min(d, 8);
+}
 if (document.documentElement.dataset.site === "1") {
   try {
-    if (!history.state || !history.state.bwbTrap) history.pushState({ bwbTrap: 1 }, "", location.href);
-    addEventListener("popstate", () => { if (appBack()) history.pushState({ bwbTrap: 1 }, "", location.href); });
-    document.addEventListener("click", () => { if (!history.state || !history.state.bwbTrap) history.pushState({ bwbTrap: 1 }, "", location.href); }, true);
+    let traps = history.state && history.state.bwbTrap ? 1 : 0;
+    const arm = () => { const d = appDepth(); while (traps < d) { history.pushState({ bwbTrap: 1 }, "", location.href); traps++; } };
+    addEventListener("popstate", () => { traps = Math.max(0, traps - 1); appBack(); setTimeout(arm, 0); });
+    document.addEventListener("click", () => setTimeout(arm, 0), true);
+    document.addEventListener("keyup", () => setTimeout(arm, 0), true);
   } catch (_) {}
 }
 function goHome() { $("q").value = ""; query = ""; $("tabbar").querySelector('[data-tab="home"]').click(); }
