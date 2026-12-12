@@ -34310,6 +34310,24 @@
       "ttsS": "tts/21a9044c4cc62e66.mp3"
     },
     {
+      "word": "verlofkaart",
+      "article": "de",
+      "theme": "onderhoud",
+      "sentence": "Duid je verlofdagen aan op je verlofkaart.",
+      "wordFr": "la carte de congés",
+      "sentenceFr": "Indique tes jours de congé sur ta carte de congés.",
+      "wordEn": "leave card",
+      "sentenceEn": "Mark your days off on your leave card.",
+      "group": "Documenten",
+      "echt": true,
+      "order": 93,
+      "id": "wonderh-verlofkaart",
+      "createdAt": 1797030000001,
+      "image": "media/wonderh-verlofkaart.jpg?v=06e98f70",
+      "ttsW": "tts/4b0586754aa7fd01.mp3",
+      "ttsS": "tts/94061c2140c27a08.mp3"
+    },
+    {
       "word": "Reocis",
       "article": "",
       "theme": "onderhoud",
@@ -38189,6 +38207,11 @@
       "en": "Bags"
     },
     {
+      "nl": "Documenten",
+      "fr": "Documents",
+      "en": "Documents"
+    },
+    {
       "nl": "Hoe voel je je?",
       "fr": "Comment te sens-tu ?",
       "en": "How do you feel?"
@@ -38469,12 +38492,12 @@
       "d3fbc5dd888bac973c03a1ace73bd1a4cec618697f2ac1b92a3301ad203149b9"
     ],
     "n": {
-      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "f659a58a3c7aea04edfaf5d6ad7016fea9632f9ff0b91cf01d8d5331cafdd36e61b1e9e40335",
-      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "8319bdfb0549006c6283eb9426a59e4e597e240980a67ecaf1a7ead83dae50ad7a98",
-      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "df06bb4fda91e7e364656454d887ab0ce44675d3a6db3cfc66abb4786d3ca26c8d8d02713cf2b239bd0a6ecc2d",
-      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "47300babc2d6ebd1d92c2746653cc93aa83d7f448d8e921cca663df6e852e3739edf3c1e293a641581",
-      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "29104ec4be1a7997a6c561a9383020e98b9a540c37249137afdee8df78bcf425b5385856d523",
-      "d3fbc5dd888bac973c03a1ace73bd1a4cec618697f2ac1b92a3301ad203149b9": "84841eaf036b82475d1a87f6d8f11d1a36809920adbeb317bc187e8e3f62b1438672b4dc11433ac17c6898"
+      "6c9201c7cf75eb55b7551dbf8036140f247ccc5a550e47b11a0ce5aaf4415ba9": "3548d007353b24311196628b2f6d918d819167d919f81ab39452237f832dfc2875fe4ef6c86a",
+      "972afabec3dd214940faeed1687f3cbff4548b7f3fc9471b7fe7acc60bf0bcb7": "529a036b483096951a831467eadd10ca79512d215a26ac08d4a9ead4b0da84aa2e55",
+      "4aa3b2e1af97b02def8918d2986cccecf28962f58d29a82ce5977c74576f0259": "406f7ee9367784426adfe78477b78b9928bdd84f6db9761a35ba65bac9321f3cfe23a593a5c9c5ad357d7b688c",
+      "9fbfb54d5ed124b3e9ea53b94744b7b6f26593e2180c96c3201600695e676d6d": "4a3c59a5cf6699cb79a243fd6cf3988ac8c4dd0db0a8b8c325927b16c1870b19a9ba4861f1a64da8b0",
+      "36f5549a169eab61e148c862824933c90bdf9cb930f10bb5e4a5fc76649a5a67": "c2fde1d899c6fc8117a24719f660a84d9003e3f9c2fffa2ebb37d1023b8b4cca8b7b5b212f14",
+      "d3fbc5dd888bac973c03a1ace73bd1a4cec618697f2ac1b92a3301ad203149b9": "515475857cbc981a72ca41e18be8e269937c71ce55d1dbf3f8a4bd0993de3356a420a23a893558a98c8c4a"
     }
   }
 }
